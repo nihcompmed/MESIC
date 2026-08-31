@@ -1,0 +1,120 @@
+{
+  "step": "step05_selected_basis",
+  "inputs": {
+    "step04_model_selection_points": {
+      "path": "results/step04_rosspca_sweep/summary/combined_model_selection_points.tsv",
+      "sha256": "47fc6faf1d51e6825d95ac09141008c10b68d659df30accc7dfa2865a3977ed9",
+      "rows_including_header": 406
+    },
+    "step01_embedding_input_tsv": {
+      "path": "results/step01_ncbi_summary_texts/n21788_geneSPAR-2026-current-summary-only_no-alias-rescue_citations-kept_external-download-cleaned.tsv",
+      "n_genes": 21788,
+      "note": "Generated locally by Step01 and ignored by Git."
+    }
+  },
+  "selection_rule": {
+    "name": "auto_upper_left_random_initialized_rosspca",
+    "axis_limits": {
+      "x_min": 13.8,
+      "x_max": 34.2,
+      "y_min": 0.014,
+      "y_max": 0.057
+    },
+    "eligible_points": "random-initialized RossPCA fits only",
+    "distance": "Euclidean distance to the upper-left plot corner after normalizing median core size and retained energy by the plotted axis limits"
+  },
+  "selected_fit": {
+    "fit_tag": "k50_ls1_seed021_random_normalized",
+    "k": 50,
+    "lambda_score": 1.0,
+    "lambda_ortho": 0.1,
+    "init": "random_normalized",
+    "seed": 21,
+    "median_core_size": 18.0,
+    "median_energy_retained": 0.05057649003181808,
+    "one_time_pr_count_median": 2369.0,
+    "w_gram_fro_error_per_component": 0.02398477338647836,
+    "upper_left_distance_plot_normalized": 0.254368057332946
+  },
+  "canonical_basis_npz": {
+    "path": "results/step05_selected_basis/genespar_clean_pubmedbert_k50_selected_rosspca_basis.npz",
+    "sha256": "f10789ad34de7bd2e5543ab02f1601f0997bccbfb745ccaaa452b85b36e0d7e3",
+    "bytes": 6927874,
+    "arrays": {
+      "genes": {
+        "shape": [21788],
+        "dtype": "<U25"
+      },
+      "P": {
+        "shape": [21788, 50],
+        "dtype": "float32"
+      },
+      "Z": {
+        "shape": [21788, 50],
+        "dtype": "float32"
+      },
+      "W": {
+        "shape": [50, 768],
+        "dtype": "float32",
+        "orientation": "component_by_embedding_dimension"
+      },
+      "mean": {
+        "shape": [768],
+        "dtype": "float32"
+      }
+    },
+    "P_equals_Z": true
+  },
+  "tracked_outputs": {
+    "results/step05_selected_basis/genespar_clean_pubmedbert_k50_selected_rosspca_basis.npz": {
+      "sha256": "f10789ad34de7bd2e5543ab02f1601f0997bccbfb745ccaaa452b85b36e0d7e3",
+      "bytes": 6927874
+    },
+    "results/step05_selected_basis/selected_basis_metadata.json": {
+      "sha256": "8f89cc2fb00f30d5955723ea25e9291e4f7593180cd5c374050fc9cdd4e97a9f",
+      "bytes": 2163
+    },
+    "results/step05_selected_basis/selected_basis_model_selection_row.tsv": {
+      "sha256": "b507a0a324aaae4930a2dc9ae499b9b914cb60fdb84b2c34526def2343b4cfd4",
+      "bytes": 411,
+      "rows_including_header": 2
+    },
+    "results/step05_selected_basis/selected_basis_upper_left_distance_audit.tsv": {
+      "sha256": "882a9e8a8e4d9b6d8eed8f683238b6ff83ad38b22fcf59aa4d09e36c74d89f4b",
+      "bytes": 86925,
+      "rows_including_header": 401
+    },
+    "results/step05_selected_basis/selected_component_summary.tsv": {
+      "sha256": "d667a60865eaf72776ef69be84623e533d98f4d9e9406e388382c8d889781c79",
+      "bytes": 7346,
+      "rows_including_header": 51
+    },
+    "results/step05_selected_basis/selected_lambda_sweep_metrics.json": {
+      "sha256": "d358938a6989985530b5170dd5ad4442ca9ad39d923e838db9c769d31ca3e83d",
+      "bytes": 2345
+    },
+    "results/step05_selected_basis/selected_lambda_sweep_metrics.tsv": {
+      "sha256": "a7671b33fb90741895bef965af5a63852113ab3f262f8576e60596bc8afaba0d",
+      "bytes": 1964,
+      "rows_including_header": 2
+    },
+    "results/step05_selected_basis/selected_metadata.json": {
+      "sha256": "f7cffa613692f07e9907298055bfed63b690d712a51fb53b160e925c5ab3f036",
+      "bytes": 591
+    }
+  },
+  "generated_locally_not_tracked": {
+    "results/step05_selected_basis/k50_ls1_seed021_random_normalized_pubmedbert_ross_p.npz": {
+      "sha256": "f10789ad34de7bd2e5543ab02f1601f0997bccbfb745ccaaa452b85b36e0d7e3",
+      "reason": "Byte-identical duplicate of the canonical NPZ."
+    },
+    "results/step05_selected_basis/selected_time_v.txt": {
+      "reason": "Local runtime/timing file with machine-specific command text."
+    }
+  },
+  "upload_policy": {
+    "track_canonical_npz": true,
+    "track_duplicate_exact_npz": false,
+    "reason": "The 6.6 MB canonical basis is the downstream bridge artifact; the exact-tag copy duplicates the same bytes."
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "step": "step11_hlca_reference_projection",
+  "role": "Reference matrix handoff from Step09 plus graph-precompute specification for Step12.",
+  "source_step09_projection_summary": "results/step09_expression_projection/hlca_banovich_kropski/hlca_banovich_kropski_seed021_corefiltered_projection_summary.json",
+  "source_step09_component_overlap_tsv": "results/step09_expression_projection/hlca_banovich_kropski/hlca_banovich_kropski_seed021_corefiltered_component_core_overlap.tsv",
+  "source_step09_matched_genes_tsv": "results/step09_expression_projection/hlca_banovich_kropski/hlca_banovich_kropski_seed021_corefiltered_matched_genes.tsv",
+  "reference_npz": {
+    "path": "results/step09_expression_projection/hlca_banovich_kropski/banovich_newP_corefiltered_for_leiden_precompute.npz",
+    "tracked_by_git": false,
+    "bytes": 63430188,
+    "sha256": "2521d69023c3dc66218e7b6094f0df8807ee4a63cf702b63cde8a73d69342b80",
+    "matrix_key_for_graphs": "X_leiden",
+    "arrays": {
+      "X_leiden": {
+        "shape": [
+          121894,
+          49
+        ],
+        "dtype": "float32",
+        "min": -6.509289741516113,
+        "median": -0.01427692174911499,
+        "max": 7.09758186340332
+      },
+      "Z_cell": {
+        "shape": [
+          121894,
+          49
+        ],
+        "dtype": "float32",
+        "min": -756.0231323242188,
+        "median": -1.2858657836914062,
+        "max": 387.8509826660156
+      },
+      "cell_ids": {
+        "shape": [
+          121894
+        ],
+        "dtype": "<U23"
+      },
+      "matched_genes": {
+        "shape": [
+          17522
+        ],
+        "dtype": "<U16"
+      },
+      "z_standardize_mean": {
+        "shape": [
+          49
+        ],
+        "dtype": "float32",
+        "min": -427.1218566894531,
+        "median": -0.543556272983551,
+        "max": 168.40719604492188
+      },
+      "z_standardize_sd": {
+        "shape": [
+          49
+        ],
+        "dtype": "float32",
+        "min": 4.397905349731445,
+        "median": 13.476882934570312,
+        "max": 117.26546478271484
+      }
+    }
+  },
+  "reference_invariants": {
+    "n_cells": 121894,
+    "n_matched_genes": 17522,
+    "source_n_components": 50,
+    "retained_n_components": 49,
+    "dropped_component_1based": [
+      25
+    ],
+    "kept_component_1based": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
+    ],
+    "input_format": "csr-npz",
+    "match_order": "x",
+    "drop_zero_core_overlap": true,
+    "zero_core_overlap_component_codes": [
+      "C25"
+    ],
+    "n_components_with_sd_lt_1e-6": 0
+  },
+  "graph_precompute_parameters": {
+    "input_matrix_key": "X_leiden",
+    "metric": "euclidean",
+    "weight_mode": "exp_distance_median_scale",
+    "n_neighbors_values": [
+      10,
+      15,
+      20,
+      30,
+      40,
+      60
+    ],
+    "max_n_neighbors": 60,
+    "sample_tag_for_final_run": "nfull",
+    "default_sample_seed": 20260822
+  },
+  "generated_outputs_not_tracked": {
+    "reference_npz": "results/step09_expression_projection/hlca_banovich_kropski/banovich_newP_corefiltered_for_leiden_precompute.npz",
+    "precompute_dir": "results/step11_hlca_reference_projection/precompute/"
+  },
+  "upload_policy": {
+    "track_reference_npz": false,
+    "track_precompute_npz": false,
+    "track_compact_reference_audit": true,
+    "reason": "The Step09 HLCA reference NPZ and Step11 graph caches are regenerated local/HPC artifacts; GitHub tracks the code, input manifests, and compact audit."
+  }
+}

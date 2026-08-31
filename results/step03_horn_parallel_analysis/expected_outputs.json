@@ -1,0 +1,79 @@
+{
+  "step": "step03_horn_parallel_analysis",
+  "input_npz": {
+    "path": "results/step02_pubmedbert_embedding/genespar_2026_summary_only_external_download_cleaned_n21788_pubmedbert_dense.npz",
+    "observed_sha256": "619cb4b48c9c6fccff70da07528455d56193552b69310fa2afef0fd0aa16ced8",
+    "n_genes": 21788,
+    "embedding_dim": 768,
+    "dtype": "float32",
+    "embedding_key": "embeddings"
+  },
+  "configuration": {
+    "centering": "subtract embedding-dimension means across genes",
+    "real_spectrum": "singular values of centered M, squared",
+    "null_spectrum": "independent coordinate-wise permutation across genes",
+    "n_chunks": 20,
+    "n_perm": 200,
+    "seed": 2023,
+    "percentile": 95.0,
+    "chunking_rule": "perm_id % n_chunks == chunk_id"
+  },
+  "selection_rule": {
+    "rule": "first crossing of real eigenvalues against the 95th-percentile null eigenvalues",
+    "code": "below = np.where(real <= null_pct)[0]; k = int(below[0]) if below.size else int(real.size)",
+    "interpretation": "retain PCs with zero-based indices 0..k-1"
+  },
+  "selected_dimension": {
+    "k": 50,
+    "k_cross": 50,
+    "k_count": 50,
+    "k_mean": 50,
+    "d80": 43,
+    "d90": 99,
+    "variance_explained_by_horn_k": 0.8224591612376176
+  },
+  "tracked_outputs": {
+    "results/step03_horn_parallel_analysis/summary/pubmedbert_clean_n21788_horn_result.json": {
+      "sha256": "b7b36367bfcc972112d9829b2f486310890442acd11a59d70dab340807398c7f",
+      "bytes": 516
+    },
+    "results/step03_horn_parallel_analysis/summary/pubmedbert_clean_n21788_horn_result.tsv": {
+      "sha256": "7d7771fd60b99621a9029063340de5b2d42123749a97504a24938b29bbc4c0cd",
+      "bytes": 416
+    }
+  },
+  "generated_locally_not_tracked": {
+    "results/step03_horn_parallel_analysis/chunks/": {
+      "n_files": 20,
+      "expected_null_spectra_per_chunk": 10,
+      "array_shapes": {
+        "real_eigs": [768],
+        "null_eigs": [10, 768]
+      }
+    },
+    "results/step03_horn_parallel_analysis/summary/pubmedbert_clean_n21788_horn_result.npz": {
+      "observed_sha256": "7f063fb00c0a0775fd5e6dfcd9b914ef3e5511e06103e3e4a8c6add738b61cdb",
+      "bytes": 1174338,
+      "keys": [
+        "real_eigs",
+        "null_eigs",
+        "null_percentile",
+        "null_mean",
+        "perm_ids"
+      ],
+      "array_shapes": {
+        "real_eigs": [768],
+        "null_eigs": [200, 768],
+        "null_percentile": [768],
+        "null_mean": [768],
+        "perm_ids": [200]
+      }
+    }
+  },
+  "upload_policy": {
+    "track_summary_json_and_tsv": true,
+    "ignore_chunks": true,
+    "ignore_summary_npz": true,
+    "reason": "The JSON/TSV record the selected dimension; chunks and NPZ arrays are generated from Step02 and should be recreated locally or on Biowulf."
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "canonical_manuscript_sources": {
+    "main_pdf": "MainText260831.pdf",
+    "main_tex": "MainText260831.tex",
+    "supplement_pdf": "supp260831.pdf",
+    "supplement_tex": "supp260831.tex"
+  },
+  "description": "Manuscript-facing figure script inventory, support tables, and workflow figure assets.",
+  "figure_inventory_invariants": {
+    "n_current_tex_referenced_rows": 8,
+    "n_inventory_rows": 10,
+    "n_not_currently_referenced_rows": 2,
+    "tracked_static_assets": [
+      "figures/workflow260825.pdf"
+    ],
+    "tracked_support_table_mb": 2.8
+  },
+  "generated_outputs_not_tracked": {
+    "results/step13_hlca_multiclass_enet/figures/fig_hlca_enet_multinomial_beta2_contribution_panelB_shortnames_notitle.png": {
+      "tracked_by_git": false
+    },
+    "results/step14_hlca_unknown_transfer/figures/fig_hlca_annlevel2_unknown_newp_transfer_composition_notitle.png": {
+      "tracked_by_git": false
+    },
+    "results/step15_manuscript_figures/figures/fig_gene_type_xgb_confusion_matrices_semantic_vs_sparse_gene_embeddings.png": {
+      "tracked_by_git": false
+    },
+    "results/step15_manuscript_figures/figures/fig_go_reactome_rnacentral_newP_resolved_component_cards_7x6.png": {
+      "tracked_by_git": false
+    },
+    "results/step15_manuscript_figures/figures/fig_hcm_outliers_hcm_subset_components.png": {
+      "tracked_by_git": false
+    },
+    "results/step15_manuscript_figures/figures/fig_hlca_newp_z_umap_consensus_spectral_annlevel2_heatmap_four_panel_2x2_experiment.png": {
+      "tracked_by_git": false
+    },
+    "results/step15_manuscript_figures/figures/fig_k50_lambda_sweep_energy_size.png": {
+      "tracked_by_git": false
+    },
+    "results/step15_manuscript_figures/figures/fig_supp_cardio_top1_outlier_component_profiles.png": {
+      "tracked_by_git": false
+    },
+    "results/step15_manuscript_figures/figures/fig_supp_ncbi_summary_length_distribution.png": {
+      "tracked_by_git": false
+    }
+  },
+  "gitignored_paths_to_verify": [
+    "results/step15_manuscript_figures/figures/fig_hcm_outliers_hcm_subset_components.png",
+    "results/step15_manuscript_figures/figures/fig_hlca_newp_z_umap_consensus_spectral_annlevel2_heatmap_four_panel_2x2_experiment.png",
+    "results/step13_hlca_multiclass_enet/figures/fig_hlca_enet_multinomial_beta2_contribution_panelB_shortnames_notitle.png",
+    "results/step14_hlca_unknown_transfer/figures/fig_hlca_annlevel2_unknown_newp_transfer_composition_notitle.png"
+  ],
+  "step": "step15_manuscript_figures",
+  "tracked_inputs": {
+    "pipeline/step13_hlca_multiclass_enet/plot_step13_hlca_multiclass_enet_panel.sh": {
+      "bytes": 337,
+      "rows_including_header": 10,
+      "sha256": "88a436f49a041217ad3ade72c557709a162a8c0a0317a3db70505b3e053173c8"
+    },
+    "pipeline/step13_hlca_multiclass_enet/scripts/make_hlca_enet_multinomial_panelAB_shortnames.py": {
+      "bytes": 14289,
+      "rows_including_header": 414,
+      "sha256": "17807696df443a0cfa06dbe9a1f8a0f8460ab66a0057c9af1688f5ae41c54329"
+    },
+    "pipeline/step14_hlca_unknown_transfer/plot_step14_transfer_figures.sh": {
+      "bytes": 626,
+      "rows_including_header": 13,
+      "sha256": "c20ff45741f4f584c97a2d0b9cc64892bfdf80918a4b14a11070548edd23fd4a"
+    },
+    "pipeline/step14_hlca_unknown_transfer/scripts/plot_annlevel2_unknown_newp_transfer_composition.py": {
+      "bytes": 13413,
+      "rows_including_header": 449,
+      "sha256": "5d8ca313b1fa4551d97d580d32024c90da9d1b6ab665b020701ece60b6aa9118"
+    },
+    "pipeline/step15_manuscript_figures/README.md": {
+      "bytes": 1540,
+      "rows_including_header": 26,
+      "sha256": "16c6bc06fb4886d768f6d6de14ad85c17166913675a3cc3012a2a2a572afff76"
+    },
+    "pipeline/step15_manuscript_figures/run_step15_manuscript_figures.sh": {
+      "bytes": 1248,
+      "rows_including_header": 20,
+      "sha256": "eafa38a0ea3003474dc3a87a316b7a975f32f881114ba56125c5dbe2d6485e6b"
+    },
+    "pipeline/step15_manuscript_figures/scripts/step01_ncbi_summary_texts_plot_gene_summary_length_distribution.py": {
+      "bytes": 4474,
+      "rows_including_header": 130,
+      "sha256": "faf0295f3d18ea08ee03d24455e958390137b08ecb82733eff311e680db6b441"
+    },
+    "pipeline/step15_manuscript_figures/scripts/step04_rosspca_sweep_plot_k50_lambda_sweep.js": {
+      "bytes": 9451,
+      "rows_including_header": 326,
+      "sha256": "b6cd4c04bd7c0c28022a9ee356f238b67e04acbe98bb122d220bc32c41b6ef78"
+    },
+    "pipeline/step15_manuscript_figures/scripts/step07_gene_class_prediction/plot_gene_type_xgb_confusion_semantic_vs_sparse_gene_embeddings.py": {
+      "bytes": 9895,
+      "rows_including_header": 299,
+      "sha256": "b6d749647f67b5cf4dab3f3fe80987e48c3f2579bd7b33e0d39682b66d77f89e"
+    },
+    "pipeline/step15_manuscript_figures/scripts/step08_annotation_enrichment/plot_go_reactome_rnacentral_component_cards_7x6.py": {
+      "bytes": 40480,
+      "rows_including_header": 1200,
+      "sha256": "0dfea4116a7b4220d7ef60d770d386190338ffdbd97a076bd49634533cf97042"
+    },
+    "pipeline/step15_manuscript_figures/scripts/step10_cardiomyocyte_outliers/plot_cardio_top1_outlier_component_profiles.py": {
+      "bytes": 14725,
+      "rows_including_header": 434,
+      "sha256": "5a491becc92c949726762660e3747c6d9b1a77794809de7f47d0540320b43a14"
+    },
+    "pipeline/step15_manuscript_figures/scripts/step10_cardiomyocyte_outliers/plot_hcm_outliers_hcm_subset_components.py": {
+      "bytes": 11267,
+      "rows_including_header": 343,
+      "sha256": "316972f9c7d77ae9a1633bfb9736b68fcefd6f9da3a3bc52a1071de2bf809959"
+    },
+    "pipeline/step15_manuscript_figures/scripts/step12_hlca_leiden_consensus/make_hlca_newp_four_panel_umap_heatmap.py": {
+      "bytes": 14891,
+      "rows_including_header": 490,
+      "sha256": "d2897b6d7409cdd924b60cf7c65470262a5922ded701279b6480295f5edd3b82"
+    }
+  },
+  "tracked_outputs": {
+    "results/step15_manuscript_figures/README.md": {
+      "bytes": 822,
+      "rows_including_header": 19,
+      "sha256": "1e49af41a947fbf2f70391f7d06587ecd529fe64626d9f1dcde467cffd671670"
+    },
+    "results/step15_manuscript_figures/figure_support/component_short_labels_for_manuscript_figures.tsv": {
+      "bytes": 6114,
+      "rows_including_header": 43,
+      "sha256": "f156138d8bd078bd8b17325ad6d51b824b8e75a16272b1d7278232a4d65bbd29"
+    },
+    "results/step15_manuscript_figures/figure_support/hlca_ann_level_2_color_key.tsv": {
+      "bytes": 472,
+      "rows_including_header": 12,
+      "sha256": "8c05aa76599a4068c42cbb05f336740c7afdfe7e03ad3ec66f8787e22f308c34"
+    },
+    "results/step15_manuscript_figures/figure_support/leiden_spectral_consensus_joined_labels_umap.tsv.gz": {
+      "bytes": 2885154,
+      "sha256": "fd3ecb6bc888a39b6cf1d9e55dff39dcce98b430d7a0e3b659651fd49302bf1d"
+    },
+    "results/step15_manuscript_figures/figure_support/nn40_r0p275_consensus95_by_ann_level_2_counts_full.tsv": {
+      "bytes": 406,
+      "rows_including_header": 7,
+      "sha256": "f6be4edd48b1aa12e3d02bf509c3486ddc30b5364dea2ddad656e0eb74e26243"
+    },
+    "results/step15_manuscript_figures/figure_support/nn40_r0p275_consensus95_by_ann_level_2_counts_top9.tsv": {
+      "bytes": 339,
+      "rows_including_header": 7,
+      "sha256": "6f5b31d48704e039f2f20d944b0766dfed1ff02e1d79c7acd7ba91057e9b4cf6"
+    },
+    "results/step15_manuscript_figures/manuscript_figure_inventory.tsv": {
+      "bytes": 5425,
+      "rows_including_header": 11,
+      "sha256": "b74007b1029a687cac6e932e76f23b340385a427c6ee4c90754cb1a24033fcdd"
+    },
+    "results/step15_manuscript_figures/workflow260825.pdf": {
+      "bytes": 286785,
+      "sha256": "a4a08c1d479cc643620935a3297fcd60d0e947039d29acbc653f58d3b96c9e66"
+    },
+    "results/step15_manuscript_figures/workflow260825_editable_source.pptx": {
+      "bytes": 203984,
+      "sha256": "4939c6975cdd2c13614a9370c344c6bd814a7dfa780405ce4250b0265f0b523c"
+    }
+  },
+  "upload_policy": {
+    "track_figure_scripts": true,
+    "track_rendered_figures": false,
+    "track_small_figure_support_inputs": true,
+    "track_workflow_static_assets": true
+  }
+}

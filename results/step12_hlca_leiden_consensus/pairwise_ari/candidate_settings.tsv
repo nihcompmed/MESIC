@@ -1,0 +1,13 @@
+setting_id	n_neighbors	resolution	target_k	family	method	n_runs	n_cells	n_clusters_min	n_clusters_max	n_clusters_mode	target_k_label
+nn10_k5_r0p1_all	10	0.1	all	leiden	leiden	1000	121894	4	5	5	all
+nn10_k6_r0p225_all	10	0.225	all	leiden	leiden	1000	121894	5	7	6	all
+nn15_k5_r0p125_all	15	0.125	all	leiden	leiden	1000	121894	4	6	5	all
+nn15_k6_r0p225_all	15	0.225	all	leiden	leiden	1000	121894	5	7	6	all
+nn20_k5_r0p125_all	20	0.125	all	leiden	leiden	1000	121894	4	6	5	all
+nn20_k6_r0p25_all	20	0.25	all	leiden	leiden	1000	121894	5	6	6	all
+nn30_k5_r0p15_all	30	0.15	all	leiden	leiden	1000	121894	5	6	5	all
+nn30_k6_r0p275_all	30	0.275	all	leiden	leiden	1000	121894	5	7	6	all
+nn40_k5_r0p15_all	40	0.15	all	leiden	leiden	1000	121894	4	5	5	all
+nn40_k6_r0p275_all	40	0.275	all	leiden	leiden	1000	121894	5	6	6	all
+nn60_k5_r0p175_all	60	0.175	all	leiden	leiden	1000	121894	5	6	5	all
+nn60_k6_r0p275_all	60	0.275	all	leiden	leiden	1000	121894	5	7	6	all

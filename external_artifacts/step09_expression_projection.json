@@ -1,0 +1,58 @@
+{
+  "step": "step09_expression_projection",
+  "policy": "Large expression inputs are not tracked by Git. Place each artifact at expected_repo_location before running Step09 wrappers, or override the wrapper environment variable listed below.",
+  "large_inputs": {
+    "cardiomyocyte_h5ad": {
+      "expected_repo_location": "external_artifacts/cardiomyocyte/sample_heart_data.h5ad",
+      "override_env_var": "CARDIOMYOCYTE_H5AD",
+      "local_provenance_label": "datasets/cardiomyopathy/sample_heart_data.h5ad",
+      "public_source": {
+        "source_website_url": "https://singlecell.broadinstitute.org/single_cell/study/SCP1303/single-nuclei-profiling-of-human-dilated-and-hypertrophic-cardiomyopathy#study-download",
+        "publication_url": "https://doi.org/10.1038/s41586-022-04817-8",
+        "source_project": "Broad Single Cell Portal project SCP1303, Chaffin et al. processed single-nucleus cardiomyopathy data",
+        "source_files_used_locally": [
+          "DCM_HCM_Expression_Matrix_V1.mtx",
+          "DCM_HCM_Expression_Matrix_barcodes_V1.tsv",
+          "DCM_HCM_MetaData_V1.txt",
+          "DCM_HCM_UMAP_V1.txt"
+        ],
+        "exact_expected_artifact_status": "sample_heart_data.h5ad is a local H5AD object derived from the SCP1303 processed data, not a file we should assume is downloadable with this exact name from the portal."
+      },
+      "input_format": "h5ad",
+      "bytes": 663779091,
+      "sha256": "8e2917cf41100918ce61ca68577b565abc9f49b8971186b9621e894ecc85fdb4",
+      "matrix_shape": [
+        15846,
+        36601
+      ],
+      "gene_key": "var/_index",
+      "cell_key": "obs/_index",
+      "notes": "Used to make the cardiomyocyte 15846 x 50 Step09 Z matrix. C25 has zero matched core-gene overlap in this dataset but is retained at Step09; the downstream cardiomyocyte outlier step can decide whether to filter it."
+    },
+    "hlca_banovich_kropski_prepared_csr_npz": {
+      "expected_repo_location": "external_artifacts/hlca_banovich_kropski/banovich_hlca_log_normalized_X_matched_genes_with_annlevels_csr.npz",
+      "override_env_var": "HLCA_BANOVICH_CSR_NPZ",
+      "local_provenance_label": "prepared Banovich/Kropski HLCA log-normalized CSR matrix from upstream local preprocessing",
+      "public_source": {
+        "cellxgene_collection_url": "https://cellxgene.cziscience.com/collections/6f6d381a-7701-4781-935c-db10d30de293",
+        "hca_atlas_url": "https://data.humancellatlas.org/hca-bio-networks/lung/atlases/lung-v1-0",
+        "publication_url": "https://doi.org/10.1038/s41591-023-02327-2",
+        "source_project": "The integrated Human Lung Cell Atlas v1.0 core object from Sikkema et al.",
+        "source_file_to_download": "HLCA core .h5ad from CELLxGENE/HCA; direct signed download URLs may be temporary and should be obtained from the current download button.",
+        "exact_expected_artifact_status": "The expected CSR NPZ is a local prepared Banovich/Kropski subset extracted from the HLCA core object, not a public original file."
+      },
+      "input_format": "csr-npz",
+      "bytes": 1377033360,
+      "sha256": "888ad8489671048827e595cdf194d67695ac20c4582c2a2dd2bd31c31ae2d91a",
+      "matrix_shape": [
+        121894,
+        17522
+      ],
+      "nnz": 171578690,
+      "gene_key": "genes",
+      "cell_key": "cell_ids",
+      "notes": "Prepared Banovich/Kropski subset of HLCA used to make the 121894 x 49 core-filtered Step09 Z matrix. C25 is dropped here because it has zero matched core-gene overlap."
+    }
+  },
+  "source_status_for_submission": "Public source websites are documented. The exact Step09 artifacts still need either deposition or checked preprocessing scripts before claiming full Step09 rerun reproducibility from a public clone."
+}

@@ -1,0 +1,20 @@
+{
+  "step": "step14_prepare_annlevel2_unknown_query_cache",
+  "full_h5ad": "external_artifacts/hlca_full/hlca_lung_v1_0_full_2282447cells.h5ad",
+  "query_filter": {
+    "cell_type_col": "cell_type",
+    "cell_type_value": "unknown",
+    "label_col": "ann_level_2",
+    "unknown_value": "Unknown"
+  },
+  "embedding_key": "X_scanvi_emb",
+  "n_query_cells": 53331,
+  "metadata_tsv": "results/step14_hlca_unknown_transfer/query_cache/hlca_annlevel2_unknown_metadata.tsv.gz",
+  "scanvi_npz": "results/step14_hlca_unknown_transfer/query_cache/hlca_annlevel2_unknown_scanvi.npz",
+  "scanvi_shape": [
+    53331,
+    30
+  ],
+  "full_row_index_min": 15,
+  "full_row_index_max": 2282413
+}

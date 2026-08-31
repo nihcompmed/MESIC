@@ -1,0 +1,9 @@
+{
+  "n_top1pct_cells": 159,
+  "n_hcm_top1pct_cells": 104,
+  "row_iterpr_count_median": 5.0,
+  "row_iterpr_count_min": 1,
+  "row_iterpr_count_max": 13,
+  "row_iterpr_energy_median": 0.4317766379662752,
+  "row_iterpr_component_scale": "standardized GeneSPAR scores after dropping zero-core-overlap components"
+}

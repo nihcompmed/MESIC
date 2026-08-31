@@ -1,0 +1,15 @@
+metric	value
+n_cells	53331.0
+z_blob_confident_six	28114.0
+z_blob_confident_six_fraction	0.5271605632746432
+z_blob_confident_any_including_uncertain	29484.0
+z_blob_confident_any_including_uncertain_fraction	0.5528491871519379
+z_blob_confident_uncertain	1370.0
+x_annlevel2_confident	19044.0
+x_annlevel2_confident_fraction	0.3570906227147438
+both_x_annlevel2_and_z_six_blob_confident	9646.0
+z_six_blob_confident_x_annlevel2_not	18468.0
+x_annlevel2_confident_z_six_blob_not	9398.0
+neither_x_annlevel2_nor_z_six_blob_confident	15819.0
+pearson_uncertainty	-0.01538524247382227
+spearman_uncertainty	-0.025004563040961828

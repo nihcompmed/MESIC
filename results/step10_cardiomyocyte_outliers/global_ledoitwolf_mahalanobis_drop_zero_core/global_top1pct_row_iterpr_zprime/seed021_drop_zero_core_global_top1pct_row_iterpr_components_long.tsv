@@ -1,0 +1,810 @@
+cell_id	disease	global_mahalanobis_rank	component_0based	component_1based	component_name	rank_in_cell	zprime_score	abs_zprime_score	n_core_genes_in_heart_matched	zero_core_overlap
+TGATCTTGTTATCTTC-1-44	HCM	1	18	19	DNA recombination + regulation of double-strand break repair via nonhomologous end joining	1	6.556314945220947	6.556314945220947	12	False
+TGATCTTGTTATCTTC-1-44	HCM	1	27	28	inositol phosphate phosphatase activity	2	5.920489311218262	5.920489311218262	13	False
+TGATCTTGTTATCTTC-1-44	HCM	1	10	11	store-operated calcium entry + monoatomic cation channel activity	3	-5.196037769317627	5.196037769317627	12	False
+TGATCTTGTTATCTTC-1-44	HCM	1	14	15	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	4	-4.1164703369140625	4.1164703369140625	14	False
+GTTACCCTCTAGACAC-1-39	NF	2	49	50	structural constituent of skin epidermis + Anchoring of the basal body to the plasma membrane	1	5.1847052574157715	5.1847052574157715	10	False
+GTTACCCTCTAGACAC-1-39	NF	2	42	43	keratin filament + GTPase activator activity	2	-4.852504730224609	4.852504730224609	131	False
+GTTACCCTCTAGACAC-1-39	NF	2	40	41	GTPase regulator activity	3	-4.535062313079834	4.535062313079834	18	False
+GTTACCCTCTAGACAC-1-39	NF	2	10	11	store-operated calcium entry + monoatomic cation channel activity	4	-4.399196147918701	4.399196147918701	12	False
+GTTACCCTCTAGACAC-1-39	NF	2	19	20	sperm flagellum	5	4.193487167358398	4.193487167358398	17	False
+GTTACCCTCTAGACAC-1-39	NF	2	14	15	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	6	-3.750048875808716	3.750048875808716	14	False
+GTTACCCTCTAGACAC-1-39	NF	2	25	26	snoRNA genes	7	3.704347610473633	3.704347610473633	14	False
+GTTACCCTCTAGACAC-1-39	NF	2	8	9	hexosyltransferase activity	8	-3.6131370067596436	3.6131370067596436	10	False
+TTTACCAAGGTACATA-1-53	HCM	3	10	11	store-operated calcium entry + monoatomic cation channel activity	1	-7.039699554443359	7.039699554443359	12	False
+TTTACCAAGGTACATA-1-53	HCM	3	49	50	structural constituent of skin epidermis + Anchoring of the basal body to the plasma membrane	2	5.012814044952393	5.012814044952393	10	False
+AAGCATCTCCAAAGGG-1-5	NF	4	14	15	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	1	-5.2588582038879395	5.2588582038879395	14	False
+AAGCATCTCCAAAGGG-1-5	NF	4	49	50	structural constituent of skin epidermis + Anchoring of the basal body to the plasma membrane	2	4.896285533905029	4.896285533905029	10	False
+AAGCATCTCCAAAGGG-1-5	NF	4	40	41	GTPase regulator activity	3	-4.431914806365967	4.431914806365967	18	False
+AAGCATCTCCAAAGGG-1-5	NF	4	19	20	sperm flagellum	4	4.2544450759887695	4.2544450759887695	17	False
+AAGCATCTCCAAAGGG-1-5	NF	4	31	32	Unresolved by selected gene-set libraries	5	-4.085769176483154	4.085769176483154	18	False
+AAGCATCTCCAAAGGG-1-5	NF	4	42	43	keratin filament + GTPase activator activity	6	-4.034879207611084	4.034879207611084	131	False
+AAGCATCTCCAAAGGG-1-5	NF	4	25	26	snoRNA genes	7	4.014289379119873	4.014289379119873	14	False
+AAGCATCTCCAAAGGG-1-5	NF	4	8	9	hexosyltransferase activity	8	-3.93532657623291	3.93532657623291	10	False
+TACTGCCCAAACACCT-1-9	HCM	5	8	9	hexosyltransferase activity	1	-5.988829612731934	5.988829612731934	10	False
+TACTGCCCAAACACCT-1-9	HCM	5	25	26	snoRNA genes	2	4.615593433380127	4.615593433380127	14	False
+TACTGCCCAAACACCT-1-9	HCM	5	10	11	store-operated calcium entry + monoatomic cation channel activity	3	-4.475860118865967	4.475860118865967	12	False
+TACTGCCCAAACACCT-1-9	HCM	5	29	30	Respiratory electron transport	4	3.8790383338928223	3.8790383338928223	23	False
+GTTACGAGTTCTCGTC-1-56	HCM	6	10	11	store-operated calcium entry + monoatomic cation channel activity	1	-6.005184173583984	6.005184173583984	12	False
+GTTACGAGTTCTCGTC-1-56	HCM	6	8	9	hexosyltransferase activity	2	-4.886346340179443	4.886346340179443	10	False
+GTTACGAGTTCTCGTC-1-56	HCM	6	5	6	carboxylic acid transport + metal ion transmembrane transporter activity	3	4.675920486450195	4.675920486450195	26	False
+GTTACGAGTTCTCGTC-1-56	HCM	6	15	16	Unresolved by selected gene-set libraries	4	-4.28692626953125	4.28692626953125	9	False
+GTTACGAGTTCTCGTC-1-56	HCM	6	45	46	DNA-binding transcription repressor activity, RNA polymerase II-specific + DNA-binding transcription activator activity, RNA polymerase II-specific	5	-4.123390197753906	4.123390197753906	44	False
+CGAGGCTAGGACTAAT-1-60	NF	7	43	44	RNA catabolic process	1	-3.558664321899414	3.558664321899414	25	False
+CGAGGCTAGGACTAAT-1-60	NF	7	16	17	Unresolved by selected gene-set libraries	2	3.421854257583618	3.421854257583618	48	False
+CGAGGCTAGGACTAAT-1-60	NF	7	14	15	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	3	-3.3212356567382812	3.3212356567382812	14	False
+CGAGGCTAGGACTAAT-1-60	NF	7	10	11	store-operated calcium entry + monoatomic cation channel activity	4	-2.941042423248291	2.941042423248291	12	False
+CGAGGCTAGGACTAAT-1-60	NF	7	8	9	hexosyltransferase activity	5	-2.928560495376587	2.928560495376587	10	False
+CGAGGCTAGGACTAAT-1-60	NF	7	29	30	Respiratory electron transport	6	2.584233522415161	2.584233522415161	23	False
+CGAGGCTAGGACTAAT-1-60	NF	7	2	3	regulation of innate immune response + defense response to Gram-negative bacterium	7	-2.3648171424865723	2.3648171424865723	12	False
+TACCTCGTCGTTAGTG-1-3	HCM	8	10	11	store-operated calcium entry + monoatomic cation channel activity	1	-5.103116035461426	5.103116035461426	12	False
+TACCTCGTCGTTAGTG-1-3	HCM	8	2	3	regulation of innate immune response + defense response to Gram-negative bacterium	2	-3.4975767135620117	3.4975767135620117	12	False
+CATACAGAGAACAGGA-1-32	HCM	9	10	11	store-operated calcium entry + monoatomic cation channel activity	1	-5.543351650238037	5.543351650238037	12	False
+CATACAGAGAACAGGA-1-32	HCM	9	42	43	keratin filament + GTPase activator activity	2	4.532114028930664	4.532114028930664	131	False
+CATACAGAGAACAGGA-1-32	HCM	9	34	35	microtubule polymerization or depolymerization + centriolar satellite	3	-3.971759557723999	3.971759557723999	13	False
+CATACAGAGAACAGGA-1-32	HCM	9	5	6	carboxylic acid transport + metal ion transmembrane transporter activity	4	3.6171607971191406	3.6171607971191406	26	False
+CTGTACCTCCATATGG-1-42	HCM	10	8	9	hexosyltransferase activity	1	-6.835204124450684	6.835204124450684	10	False
+CTGTACCTCCATATGG-1-42	HCM	10	25	26	snoRNA genes	2	4.680966377258301	4.680966377258301	14	False
+TCGGATAGTGTACAGG-1-10	NF	11	25	26	snoRNA genes	1	4.441006183624268	4.441006183624268	14	False
+TCGGATAGTGTACAGG-1-10	NF	11	42	43	keratin filament + GTPase activator activity	2	-3.8550078868865967	3.8550078868865967	131	False
+TCGGATAGTGTACAGG-1-10	NF	11	40	41	GTPase regulator activity	3	-3.774980068206787	3.774980068206787	18	False
+TCGGATAGTGTACAGG-1-10	NF	11	19	20	sperm flagellum	4	3.1410648822784424	3.1410648822784424	17	False
+TCGGATAGTGTACAGG-1-10	NF	11	14	15	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	5	-3.099904775619507	3.099904775619507	14	False
+AGTAGTCCACTACTTT-1-13	HCM	12	40	41	GTPase regulator activity	1	-4.664730548858643	4.664730548858643	18	False
+AGTAGTCCACTACTTT-1-13	HCM	12	10	11	store-operated calcium entry + monoatomic cation channel activity	2	-4.064410209655762	4.064410209655762	12	False
+AGTAGTCCACTACTTT-1-13	HCM	12	14	15	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	3	-3.2699074745178223	3.2699074745178223	14	False
+AGTAGTCCACTACTTT-1-13	HCM	12	25	26	snoRNA genes	4	3.16324520111084	3.16324520111084	14	False
+ATTCATCAGTAGGCCA-1-15	NF	13	27	28	inositol phosphate phosphatase activity	1	6.608378887176514	6.608378887176514	13	False
+ATTCATCAGTAGGCCA-1-15	NF	13	10	11	store-operated calcium entry + monoatomic cation channel activity	2	-6.499459743499756	6.499459743499756	12	False
+ATTCATCAGTAGGCCA-1-15	NF	13	14	15	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	3	-3.880249261856079	3.880249261856079	14	False
+TTCGATTTCACCCTCA-1-5	NF	14	49	50	structural constituent of skin epidermis + Anchoring of the basal body to the plasma membrane	1	4.6538166999816895	4.6538166999816895	10	False
+TTCGATTTCACCCTCA-1-5	NF	14	34	35	microtubule polymerization or depolymerization + centriolar satellite	2	-3.0862364768981934	3.0862364768981934	13	False
+CAACGGCTCCGATAGT-1-3	HCM	15	5	6	carboxylic acid transport + metal ion transmembrane transporter activity	1	5.811516284942627	5.811516284942627	26	False
+CAACGGCTCCGATAGT-1-3	HCM	15	33	34	intracellular protein transport + translation factor activity, RNA binding	2	-3.3532044887542725	3.3532044887542725	9	False
+CCCTCAACACGAGAAC-1-21	HCM	16	34	35	microtubule polymerization or depolymerization + centriolar satellite	1	-6.321547985076904	6.321547985076904	13	False
+CCCTCAACACGAGAAC-1-21	HCM	16	14	15	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	2	-5.284794807434082	5.284794807434082	14	False
+CCCTCAACACGAGAAC-1-21	HCM	16	27	28	inositol phosphate phosphatase activity	3	5.27989387512207	5.27989387512207	13	False
+CCCTCAACACGAGAAC-1-21	HCM	16	39	40	Mitochondrial ribosome-associated quality control + androgen biosynthetic process	4	-4.436993598937988	4.436993598937988	53	False
+CCCTCAACACGAGAAC-1-21	HCM	16	25	26	snoRNA genes	5	-4.077546119689941	4.077546119689941	14	False
+ATTGGGTAGCCAGTAG-1-42	HCM	17	10	11	store-operated calcium entry + monoatomic cation channel activity	1	-6.4542975425720215	6.4542975425720215	12	False
+ATTGGGTAGCCAGTAG-1-42	HCM	17	41	42	structural constituent of chromatin + endoplasmic reticulum to Golgi vesicle-mediated transport	2	-4.61106014251709	4.61106014251709	9	False
+ATTGGGTAGCCAGTAG-1-42	HCM	17	35	36	methyltransferase activity	3	4.02077054977417	4.02077054977417	9	False
+GGTGGCTAGCAATAAC-1-59	HCM	18	5	6	carboxylic acid transport + metal ion transmembrane transporter activity	1	5.2911882400512695	5.2911882400512695	26	False
+GGTGGCTAGCAATAAC-1-59	HCM	18	10	11	store-operated calcium entry + monoatomic cation channel activity	2	-4.655620574951172	4.655620574951172	12	False
+GGTGGCTAGCAATAAC-1-59	HCM	18	45	46	DNA-binding transcription repressor activity, RNA polymerase II-specific + DNA-binding transcription activator activity, RNA polymerase II-specific	3	-4.19466495513916	4.19466495513916	44	False
+GGTGGCTAGCAATAAC-1-59	HCM	18	19	20	sperm flagellum	4	-4.0354156494140625	4.0354156494140625	17	False
+GGTGGCTAGCAATAAC-1-59	HCM	18	46	47	segmentation + DNA-binding transcription repressor activity, RNA polymerase II-specific	5	-3.400564193725586	3.400564193725586	7	False
+AACGAAACAGTCCGTG-1-32	HCM	19	39	40	Mitochondrial ribosome-associated quality control + androgen biosynthetic process	1	-5.754574775695801	5.754574775695801	53	False
+AACGAAACAGTCCGTG-1-32	HCM	19	14	15	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	2	-5.169394493103027	5.169394493103027	14	False
+AACGAAACAGTCCGTG-1-32	HCM	19	27	28	inositol phosphate phosphatase activity	3	4.634360313415527	4.634360313415527	13	False
+AACGAAACAGTCCGTG-1-32	HCM	19	18	19	DNA recombination + regulation of double-strand break repair via nonhomologous end joining	4	3.1122682094573975	3.1122682094573975	12	False
+ATTCGTTTCTCGGGAC-1-44	HCM	20	5	6	carboxylic acid transport + metal ion transmembrane transporter activity	1	4.881721496582031	4.881721496582031	26	False
+ATTCGTTTCTCGGGAC-1-44	HCM	20	45	46	DNA-binding transcription repressor activity, RNA polymerase II-specific + DNA-binding transcription activator activity, RNA polymerase II-specific	2	-4.539259910583496	4.539259910583496	44	False
+ATTCGTTTCTCGGGAC-1-44	HCM	20	43	44	RNA catabolic process	3	4.150034427642822	4.150034427642822	25	False
+ATTCGTTTCTCGGGAC-1-44	HCM	20	10	11	store-operated calcium entry + monoatomic cation channel activity	4	-2.6595842838287354	2.6595842838287354	12	False
+AGTCTCCGTTAGGGTG-1-69	DCM	21	5	6	carboxylic acid transport + metal ion transmembrane transporter activity	1	5.364683151245117	5.364683151245117	26	False
+AGTCTCCGTTAGGGTG-1-69	DCM	21	19	20	sperm flagellum	2	-4.129194736480713	4.129194736480713	17	False
+AGTCTCCGTTAGGGTG-1-69	DCM	21	3	4	serine-type endopeptidase activity + serine-type endopeptidase inhibitor activity	3	-3.500809907913208	3.500809907913208	16	False
+ATCACGATCAGTCCGG-1-32	HCM	22	10	11	store-operated calcium entry + monoatomic cation channel activity	1	-4.808970928192139	4.808970928192139	12	False
+ATCACGATCAGTCCGG-1-32	HCM	22	27	28	inositol phosphate phosphatase activity	2	4.618671417236328	4.618671417236328	13	False
+AACCCAATCATCGCAA-1-14	NF	23	49	50	structural constituent of skin epidermis + Anchoring of the basal body to the plasma membrane	1	5.517272472381592	5.517272472381592	10	False
+AACCCAATCATCGCAA-1-14	NF	23	8	9	hexosyltransferase activity	2	-4.104996204376221	4.104996204376221	10	False
+AACCCAATCATCGCAA-1-14	NF	23	29	30	Respiratory electron transport	3	3.913818836212158	3.913818836212158	23	False
+AACCCAATCATCGCAA-1-14	NF	23	10	11	store-operated calcium entry + monoatomic cation channel activity	4	-3.710942029953003	3.710942029953003	12	False
+TAAGCCAGTCGTCAGC-1-67	DCM	24	5	6	carboxylic acid transport + metal ion transmembrane transporter activity	1	3.8289639949798584	3.8289639949798584	26	False
+TAAGCCAGTCGTCAGC-1-67	DCM	24	45	46	DNA-binding transcription repressor activity, RNA polymerase II-specific + DNA-binding transcription activator activity, RNA polymerase II-specific	2	-3.7650113105773926	3.7650113105773926	44	False
+TAAGCCAGTCGTCAGC-1-67	DCM	24	3	4	serine-type endopeptidase activity + serine-type endopeptidase inhibitor activity	3	-3.7389581203460693	3.7389581203460693	16	False
+TAAGCCAGTCGTCAGC-1-67	DCM	24	42	43	keratin filament + GTPase activator activity	4	3.5971920490264893	3.5971920490264893	131	False
+TAAGCCAGTCGTCAGC-1-67	DCM	24	28	29	nuclear-transcribed mRNA catabolic process + response to heat	5	-3.4223337173461914	3.4223337173461914	20	False
+TAAGCCAGTCGTCAGC-1-67	DCM	24	8	9	hexosyltransferase activity	6	-3.3567733764648438	3.3567733764648438	10	False
+TAAGCCAGTCGTCAGC-1-67	DCM	24	22	23	regulation of feeding behavior	7	-3.227091073989868	3.227091073989868	42	False
+TAAGCCAGTCGTCAGC-1-67	DCM	24	25	26	snoRNA genes	8	3.171625852584839	3.171625852584839	14	False
+TAAGCCAGTCGTCAGC-1-67	DCM	24	10	11	store-operated calcium entry + monoatomic cation channel activity	9	-3.094054937362671	3.094054937362671	12	False
+TAAGCCAGTCGTCAGC-1-67	DCM	24	35	36	methyltransferase activity	10	-3.065810441970825	3.065810441970825	9	False
+TAAGCCAGTCGTCAGC-1-67	DCM	24	33	34	intracellular protein transport + translation factor activity, RNA binding	11	-3.0625133514404297	3.0625133514404297	9	False
+TAAGCCAGTCGTCAGC-1-67	DCM	24	21	22	protein serine/threonine kinase activity + phosphate-containing compound metabolic process	12	-2.8465065956115723	2.8465065956115723	14	False
+TAAGCCAGTCGTCAGC-1-67	DCM	24	46	47	segmentation + DNA-binding transcription repressor activity, RNA polymerase II-specific	13	-2.838731288909912	2.838731288909912	7	False
+GTCATGACACAGTCGC-1-16	NF	25	10	11	store-operated calcium entry + monoatomic cation channel activity	1	-4.841830253601074	4.841830253601074	12	False
+GTCATGACACAGTCGC-1-16	NF	25	49	50	structural constituent of skin epidermis + Anchoring of the basal body to the plasma membrane	2	4.138208389282227	4.138208389282227	10	False
+GTCATGACACAGTCGC-1-16	NF	25	40	41	GTPase regulator activity	3	-4.108213424682617	4.108213424682617	18	False
+GTCATGACACAGTCGC-1-16	NF	25	9	10	Unresolved by selected gene-set libraries	4	4.014071941375732	4.014071941375732	11	False
+GTCATGACACAGTCGC-1-16	NF	25	14	15	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	5	-3.352419137954712	3.352419137954712	14	False
+GTCATGACACAGTCGC-1-16	NF	25	8	9	hexosyltransferase activity	6	-3.1352736949920654	3.1352736949920654	10	False
+TTGCATTCACCTGTCT-1-28	NF	26	14	15	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	1	-4.897039413452148	4.897039413452148	14	False
+TTGCATTCACCTGTCT-1-28	NF	26	5	6	carboxylic acid transport + metal ion transmembrane transporter activity	2	-4.4771881103515625	4.4771881103515625	26	False
+TTGCATTCACCTGTCT-1-28	NF	26	8	9	hexosyltransferase activity	3	-4.107973098754883	4.107973098754883	10	False
+TTGCATTCACCTGTCT-1-28	NF	26	31	32	Unresolved by selected gene-set libraries	4	-3.4352900981903076	3.4352900981903076	18	False
+TTGCATTCACCTGTCT-1-28	NF	26	19	20	sperm flagellum	5	3.325174331665039	3.325174331665039	17	False
+GTTAGTGTCCCAGGCA-1-75	DCM	27	5	6	carboxylic acid transport + metal ion transmembrane transporter activity	1	4.409729480743408	4.409729480743408	26	False
+GTTAGTGTCCCAGGCA-1-75	DCM	27	39	40	Mitochondrial ribosome-associated quality control + androgen biosynthetic process	2	4.308844566345215	4.308844566345215	53	False
+GTTAGTGTCCCAGGCA-1-75	DCM	27	33	34	intracellular protein transport + translation factor activity, RNA binding	3	-3.5516061782836914	3.5516061782836914	9	False
+GTTAGTGTCCCAGGCA-1-75	DCM	27	25	26	snoRNA genes	4	2.736989974975586	2.736989974975586	14	False
+CATGCAAGTTCTCCTG-1-30	HCM	28	10	11	store-operated calcium entry + monoatomic cation channel activity	1	-4.066313743591309	4.066313743591309	12	False
+CATGCAAGTTCTCCTG-1-30	HCM	28	25	26	snoRNA genes	2	3.5457775592803955	3.5457775592803955	14	False
+CATGCAAGTTCTCCTG-1-30	HCM	28	29	30	Respiratory electron transport	3	3.360844135284424	3.360844135284424	23	False
+CATGCAAGTTCTCCTG-1-30	HCM	28	31	32	Unresolved by selected gene-set libraries	4	-3.326887607574463	3.326887607574463	18	False
+CATGCAAGTTCTCCTG-1-30	HCM	28	8	9	hexosyltransferase activity	5	-3.316420555114746	3.316420555114746	10	False
+CATGCAAGTTCTCCTG-1-30	HCM	28	49	50	structural constituent of skin epidermis + Anchoring of the basal body to the plasma membrane	6	3.3155481815338135	3.3155481815338135	10	False
+CATGCAAGTTCTCCTG-1-30	HCM	28	47	48	protein O-linked glycosylation via xylose + catalytic activity, acting on a tRNA	7	-2.810007095336914	2.810007095336914	16	False
+CATGCAAGTTCTCCTG-1-30	HCM	28	6	7	snRNA genes + 3'-5' exonuclease activity	8	-2.766815662384033	2.766815662384033	8	False
+TCATCATTCCGGACGT-1-57	HCM	29	46	47	segmentation + DNA-binding transcription repressor activity, RNA polymerase II-specific	1	-4.970811367034912	4.970811367034912	7	False
+TCATCATTCCGGACGT-1-57	HCM	29	10	11	store-operated calcium entry + monoatomic cation channel activity	2	-4.24899435043335	4.24899435043335	12	False
+TCATCATTCCGGACGT-1-57	HCM	29	8	9	hexosyltransferase activity	3	-3.650550127029419	3.650550127029419	10	False
+TCATCATTCCGGACGT-1-57	HCM	29	3	4	serine-type endopeptidase activity + serine-type endopeptidase inhibitor activity	4	-3.633265495300293	3.633265495300293	16	False
+TCATCATTCCGGACGT-1-57	HCM	29	22	23	regulation of feeding behavior	5	-3.3111350536346436	3.3111350536346436	42	False
+TTCGATTCACGTAACT-1-61	HCM	30	5	6	carboxylic acid transport + metal ion transmembrane transporter activity	1	6.104180335998535	6.104180335998535	26	False
+TCCTAATTCCTCTCGA-1-42	HCM	31	10	11	store-operated calcium entry + monoatomic cation channel activity	1	-5.788007736206055	5.788007736206055	12	False
+TCCTAATTCCTCTCGA-1-42	HCM	31	34	35	microtubule polymerization or depolymerization + centriolar satellite	2	-3.0276567935943604	3.0276567935943604	13	False
+GGGCGTTTCGTCAAAC-1-42	HCM	32	10	11	store-operated calcium entry + monoatomic cation channel activity	1	-5.419489860534668	5.419489860534668	12	False
+GGGCGTTTCGTCAAAC-1-42	HCM	32	43	44	RNA catabolic process	2	-4.147029876708984	4.147029876708984	25	False
+GGGCGTTTCGTCAAAC-1-42	HCM	32	33	34	intracellular protein transport + translation factor activity, RNA binding	3	3.844852924346924	3.844852924346924	9	False
+GGGCGTTTCGTCAAAC-1-42	HCM	32	41	42	structural constituent of chromatin + endoplasmic reticulum to Golgi vesicle-mediated transport	4	-3.519430637359619	3.519430637359619	9	False
+TGTCAGACATCGTGCG-1-9	HCM	33	5	6	carboxylic acid transport + metal ion transmembrane transporter activity	1	4.939927577972412	4.939927577972412	26	False
+TGTCAGACATCGTGCG-1-9	HCM	33	8	9	hexosyltransferase activity	2	-3.866468667984009	3.866468667984009	10	False
+TGTCAGACATCGTGCG-1-9	HCM	33	42	43	keratin filament + GTPase activator activity	3	3.7477595806121826	3.7477595806121826	131	False
+TGTCAGACATCGTGCG-1-9	HCM	33	29	30	Respiratory electron transport	4	3.567272901535034	3.567272901535034	23	False
+GCTGGGTTCCCAAGTA-1-51	DCM	34	45	46	DNA-binding transcription repressor activity, RNA polymerase II-specific + DNA-binding transcription activator activity, RNA polymerase II-specific	1	6.156567573547363	6.156567573547363	44	False
+GCTGGGTTCCCAAGTA-1-51	DCM	34	49	50	structural constituent of skin epidermis + Anchoring of the basal body to the plasma membrane	2	4.692561626434326	4.692561626434326	10	False
+GCTGGGTTCCCAAGTA-1-51	DCM	34	39	40	Mitochondrial ribosome-associated quality control + androgen biosynthetic process	3	-4.276464462280273	4.276464462280273	53	False
+GCTGGGTTCCCAAGTA-1-51	DCM	34	14	15	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	4	-4.109038829803467	4.109038829803467	14	False
+TCTAACTAGTCCTGCG-1-43	HCM	35	8	9	hexosyltransferase activity	1	-3.768681287765503	3.768681287765503	10	False
+TCTAACTAGTCCTGCG-1-43	HCM	35	19	20	sperm flagellum	2	-3.606215000152588	3.606215000152588	17	False
+TCTAACTAGTCCTGCG-1-43	HCM	35	25	26	snoRNA genes	3	3.1117501258850098	3.1117501258850098	14	False
+TCTAACTAGTCCTGCG-1-43	HCM	35	10	11	store-operated calcium entry + monoatomic cation channel activity	4	-3.102648973464966	3.102648973464966	12	False
+TCTAACTAGTCCTGCG-1-43	HCM	35	5	6	carboxylic acid transport + metal ion transmembrane transporter activity	5	3.0293362140655518	3.0293362140655518	26	False
+TCTAACTAGTCCTGCG-1-43	HCM	35	37	38	choline transmembrane transporter activity	6	-3.0097689628601074	3.0097689628601074	205	False
+TCTAACTAGTCCTGCG-1-43	HCM	35	42	43	keratin filament + GTPase activator activity	7	2.944227695465088	2.944227695465088	131	False
+TCTAACTAGTCCTGCG-1-43	HCM	35	33	34	intracellular protein transport + translation factor activity, RNA binding	8	-2.8288686275482178	2.8288686275482178	9	False
+TCTAACTAGTCCTGCG-1-43	HCM	35	36	37	phosphatidylinositol binding + phosphotyrosine residue binding	9	2.4626822471618652	2.4626822471618652	57	False
+TGCACGGCATTCAGGT-1-13	HCM	36	14	15	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	1	3.368446111679077	3.368446111679077	14	False
+TGCACGGCATTCAGGT-1-13	HCM	36	45	46	DNA-binding transcription repressor activity, RNA polymerase II-specific + DNA-binding transcription activator activity, RNA polymerase II-specific	2	-2.9818074703216553	2.9818074703216553	44	False
+TGCACGGCATTCAGGT-1-13	HCM	36	15	16	Unresolved by selected gene-set libraries	3	-2.555293321609497	2.555293321609497	9	False
+TGCACGGCATTCAGGT-1-13	HCM	36	8	9	hexosyltransferase activity	4	-2.152306079864502	2.152306079864502	10	False
+CGTAGTAAGGAGCTGT-1-73	NF	37	10	11	store-operated calcium entry + monoatomic cation channel activity	1	-3.7056760787963867	3.7056760787963867	12	False
+CGTAGTAAGGAGCTGT-1-73	NF	37	45	46	DNA-binding transcription repressor activity, RNA polymerase II-specific + DNA-binding transcription activator activity, RNA polymerase II-specific	2	-3.077889919281006	3.077889919281006	44	False
+CGTAGTAAGGAGCTGT-1-73	NF	37	35	36	methyltransferase activity	3	-2.4745757579803467	2.4745757579803467	9	False
+CGTAGTAAGGAGCTGT-1-73	NF	37	27	28	inositol phosphate phosphatase activity	4	2.3788533210754395	2.3788533210754395	13	False
+GAGAAATTCGAATCCA-1-37	DCM	38	10	11	store-operated calcium entry + monoatomic cation channel activity	1	-4.768192768096924	4.768192768096924	12	False
+GAGAAATTCGAATCCA-1-37	DCM	38	3	4	serine-type endopeptidase activity + serine-type endopeptidase inhibitor activity	2	-3.741861343383789	3.741861343383789	16	False
+GAGAAATTCGAATCCA-1-37	DCM	38	29	30	Respiratory electron transport	3	3.3464860916137695	3.3464860916137695	23	False
+GAGAAATTCGAATCCA-1-37	DCM	38	44	45	mitotic cell cycle process + fibrillar center	4	-3.324544906616211	3.324544906616211	50	False
+AGCCAGCAGGACACTG-1-21	HCM	39	10	11	store-operated calcium entry + monoatomic cation channel activity	1	-4.056387424468994	4.056387424468994	12	False
+AGCCAGCAGGACACTG-1-21	HCM	39	47	48	protein O-linked glycosylation via xylose + catalytic activity, acting on a tRNA	2	-3.015268087387085	3.015268087387085	16	False
+AGCCAGCAGGACACTG-1-21	HCM	39	43	44	RNA catabolic process	3	-2.9956817626953125	2.9956817626953125	25	False
+AGCCAGCAGGACACTG-1-21	HCM	39	36	37	phosphatidylinositol binding + phosphotyrosine residue binding	4	2.832634210586548	2.832634210586548	57	False
+AGCCAGCAGGACACTG-1-21	HCM	39	25	26	snoRNA genes	5	2.7354137897491455	2.7354137897491455	14	False
+TCCGTGTCAATCACGT-1-42	HCM	40	41	42	structural constituent of chromatin + endoplasmic reticulum to Golgi vesicle-mediated transport	1	-4.183892250061035	4.183892250061035	9	False
+TCCGTGTCAATCACGT-1-42	HCM	40	45	46	DNA-binding transcription repressor activity, RNA polymerase II-specific + DNA-binding transcription activator activity, RNA polymerase II-specific	2	-3.4794750213623047	3.4794750213623047	44	False
+TCCGTGTCAATCACGT-1-42	HCM	40	30	31	Chromatin organization + Epigenetic regulation of gene expression	3	-2.704329013824463	2.704329013824463	40	False
+CCTGCATTCGACCCAG-1-65	HCM	41	30	31	Chromatin organization + Epigenetic regulation of gene expression	1	-3.186169385910034	3.186169385910034	40	False
+CCTGCATTCGACCCAG-1-65	HCM	41	46	47	segmentation + DNA-binding transcription repressor activity, RNA polymerase II-specific	2	-3.1372931003570557	3.1372931003570557	7	False
+CCTGCATTCGACCCAG-1-65	HCM	41	21	22	protein serine/threonine kinase activity + phosphate-containing compound metabolic process	3	-2.88856840133667	2.88856840133667	14	False
+CCTGCATTCGACCCAG-1-65	HCM	41	13	14	centriolar satellite	4	2.815438747406006	2.815438747406006	77	False
+CCTGCATTCGACCCAG-1-65	HCM	41	20	21	immunoglobulin complex + peptide antigen binding	5	2.785668134689331	2.785668134689331	125	False
+CCTGCATTCGACCCAG-1-65	HCM	41	47	48	protein O-linked glycosylation via xylose + catalytic activity, acting on a tRNA	6	-2.600696563720703	2.600696563720703	16	False
+CCTGCATTCGACCCAG-1-65	HCM	41	8	9	hexosyltransferase activity	7	-2.4315457344055176	2.4315457344055176	10	False
+CCTGCATTCGACCCAG-1-65	HCM	41	29	30	Respiratory electron transport	8	2.3604602813720703	2.3604602813720703	23	False
+CCTGCATTCGACCCAG-1-65	HCM	41	14	15	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	9	-2.180323600769043	2.180323600769043	14	False
+TCGCTTGGTCATGGCC-1-36	NF	42	7	8	fatty acid metabolic process	1	-5.473503112792969	5.473503112792969	8	False
+TCGCTTGGTCATGGCC-1-36	NF	42	31	32	Unresolved by selected gene-set libraries	2	4.4150495529174805	4.4150495529174805	18	False
+TCGCTTGGTCATGGCC-1-36	NF	42	14	15	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	3	-3.431245803833008	3.431245803833008	14	False
+CGGTCAGCAGCTGTTA-1-18	DCM	43	45	46	DNA-binding transcription repressor activity, RNA polymerase II-specific + DNA-binding transcription activator activity, RNA polymerase II-specific	1	4.381419658660889	4.381419658660889	44	False
+CGGTCAGCAGCTGTTA-1-18	DCM	43	36	37	phosphatidylinositol binding + phosphotyrosine residue binding	2	4.150544166564941	4.150544166564941	57	False
+CGGTCAGCAGCTGTTA-1-18	DCM	43	10	11	store-operated calcium entry + monoatomic cation channel activity	3	-4.060714244842529	4.060714244842529	12	False
+CGGTCAGCAGCTGTTA-1-18	DCM	43	6	7	snRNA genes + 3'-5' exonuclease activity	4	3.282367706298828	3.282367706298828	8	False
+CGGTCAGCAGCTGTTA-1-18	DCM	43	18	19	DNA recombination + regulation of double-strand break repair via nonhomologous end joining	5	2.8401577472686768	2.8401577472686768	12	False
+GACATCAGTCGCCACA-1-13	HCM	44	10	11	store-operated calcium entry + monoatomic cation channel activity	1	-3.5619099140167236	3.5619099140167236	12	False
+GACATCAGTCGCCACA-1-13	HCM	44	8	9	hexosyltransferase activity	2	-3.422384738922119	3.422384738922119	10	False
+GACATCAGTCGCCACA-1-13	HCM	44	46	47	segmentation + DNA-binding transcription repressor activity, RNA polymerase II-specific	3	-3.3120408058166504	3.3120408058166504	7	False
+GACATCAGTCGCCACA-1-13	HCM	44	30	31	Chromatin organization + Epigenetic regulation of gene expression	4	-2.94313383102417	2.94313383102417	40	False
+GACATCAGTCGCCACA-1-13	HCM	44	42	43	keratin filament + GTPase activator activity	5	2.6350677013397217	2.6350677013397217	131	False
+TCTTTGATCATTATCC-1-3	HCM	45	42	43	keratin filament + GTPase activator activity	1	4.216705799102783	4.216705799102783	131	False
+TCTTTGATCATTATCC-1-3	HCM	45	10	11	store-operated calcium entry + monoatomic cation channel activity	2	-3.9858479499816895	3.9858479499816895	12	False
+TCTTTGATCATTATCC-1-3	HCM	45	36	37	phosphatidylinositol binding + phosphotyrosine residue binding	3	3.653310775756836	3.653310775756836	57	False
+TCTTTGATCATTATCC-1-3	HCM	45	19	20	sperm flagellum	4	-3.2040579319000244	3.2040579319000244	17	False
+TCTTTGATCATTATCC-1-3	HCM	45	27	28	inositol phosphate phosphatase activity	5	3.069221258163452	3.069221258163452	13	False
+TCTTTGATCATTATCC-1-3	HCM	45	5	6	carboxylic acid transport + metal ion transmembrane transporter activity	6	2.8002092838287354	2.8002092838287354	26	False
+CCTCAGTTCGATACTG-1-41	DCM	46	47	48	protein O-linked glycosylation via xylose + catalytic activity, acting on a tRNA	1	-4.066929340362549	4.066929340362549	16	False
+CCTCAGTTCGATACTG-1-41	DCM	46	7	8	fatty acid metabolic process	2	-3.1101577281951904	3.1101577281951904	8	False
+CCTCAGTTCGATACTG-1-41	DCM	46	27	28	inositol phosphate phosphatase activity	3	2.839158773422241	2.839158773422241	13	False
+CCTCAGTTCGATACTG-1-41	DCM	46	46	47	segmentation + DNA-binding transcription repressor activity, RNA polymerase II-specific	4	-2.7151095867156982	2.7151095867156982	7	False
+CTATCCGGTCATTCCC-1-59	HCM	47	13	14	centriolar satellite	1	-4.606449604034424	4.606449604034424	77	False
+CTATCCGGTCATTCCC-1-59	HCM	47	10	11	store-operated calcium entry + monoatomic cation channel activity	2	-3.6763241291046143	3.6763241291046143	12	False
+CTATCCGGTCATTCCC-1-59	HCM	47	49	50	structural constituent of skin epidermis + Anchoring of the basal body to the plasma membrane	3	-3.0942983627319336	3.0942983627319336	10	False
+GTGCAGCAGGTTGACG-1-48	HCM	48	45	46	DNA-binding transcription repressor activity, RNA polymerase II-specific + DNA-binding transcription activator activity, RNA polymerase II-specific	1	-3.998016119003296	3.998016119003296	44	False
+GTGCAGCAGGTTGACG-1-48	HCM	48	8	9	hexosyltransferase activity	2	-3.8433456420898438	3.8433456420898438	10	False
+GTGCAGCAGGTTGACG-1-48	HCM	48	25	26	snoRNA genes	3	3.129613161087036	3.129613161087036	14	False
+GTGCAGCAGGTTGACG-1-48	HCM	48	41	42	structural constituent of chromatin + endoplasmic reticulum to Golgi vesicle-mediated transport	4	-2.7535839080810547	2.7535839080810547	9	False
+AACCACAGTCCAGAAG-1-36	NF	49	14	15	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	1	-4.025044918060303	4.025044918060303	14	False
+AACCACAGTCCAGAAG-1-36	NF	49	9	10	Unresolved by selected gene-set libraries	2	-3.3225111961364746	3.3225111961364746	11	False
+AACCACAGTCCAGAAG-1-36	NF	49	43	44	RNA catabolic process	3	-3.043447494506836	3.043447494506836	25	False
+AACCACAGTCCAGAAG-1-36	NF	49	36	37	phosphatidylinositol binding + phosphotyrosine residue binding	4	2.9287662506103516	2.9287662506103516	57	False
+AACCACAGTCCAGAAG-1-36	NF	49	34	35	microtubule polymerization or depolymerization + centriolar satellite	5	-2.90842342376709	2.90842342376709	13	False
+AACCACAGTCCAGAAG-1-36	NF	49	10	11	store-operated calcium entry + monoatomic cation channel activity	6	-2.8454642295837402	2.8454642295837402	12	False
+TTGCGTCTCCCTCTAG-1-36	NF	50	7	8	fatty acid metabolic process	1	-3.482465982437134	3.482465982437134	8	False
+TTGCGTCTCCCTCTAG-1-36	NF	50	34	35	microtubule polymerization or depolymerization + centriolar satellite	2	-3.3156087398529053	3.3156087398529053	13	False
+TTGCGTCTCCCTCTAG-1-36	NF	50	4	5	GTPase activator activity	3	-3.266383647918701	3.266383647918701	11	False
+TTGCGTCTCCCTCTAG-1-36	NF	50	2	3	regulation of innate immune response + defense response to Gram-negative bacterium	4	-3.183920383453369	3.183920383453369	12	False
+TTGCGTCTCCCTCTAG-1-36	NF	50	10	11	store-operated calcium entry + monoatomic cation channel activity	5	-3.0035996437072754	3.0035996437072754	12	False
+TTGCGTCTCCCTCTAG-1-36	NF	50	35	36	methyltransferase activity	6	-2.7559001445770264	2.7559001445770264	9	False
+TTGCGTCTCCCTCTAG-1-36	NF	50	42	43	keratin filament + GTPase activator activity	7	-2.593381643295288	2.593381643295288	131	False
+TTGCGTCTCCCTCTAG-1-36	NF	50	48	49	cullin-RING ubiquitin ligase complex	8	2.4738612174987793	2.4738612174987793	18	False
+CCTCATGCACGCGGTT-1-12	NF	51	10	11	store-operated calcium entry + monoatomic cation channel activity	1	-4.180707931518555	4.180707931518555	12	False
+CCTCATGCACGCGGTT-1-12	NF	51	45	46	DNA-binding transcription repressor activity, RNA polymerase II-specific + DNA-binding transcription activator activity, RNA polymerase II-specific	2	-3.4140000343322754	3.4140000343322754	44	False
+CCTCATGCACGCGGTT-1-12	NF	51	8	9	hexosyltransferase activity	3	-3.327857732772827	3.327857732772827	10	False
+CCTCATGCACGCGGTT-1-12	NF	51	33	34	intracellular protein transport + translation factor activity, RNA binding	4	-3.1131980419158936	3.1131980419158936	9	False
+TCAGTTTAGCTGTTAC-1-21	HCM	52	43	44	RNA catabolic process	1	-4.52603816986084	4.52603816986084	25	False
+TCAGTTTAGCTGTTAC-1-21	HCM	52	5	6	carboxylic acid transport + metal ion transmembrane transporter activity	2	-3.234426736831665	3.234426736831665	26	False
+TCAGTTTAGCTGTTAC-1-21	HCM	52	42	43	keratin filament + GTPase activator activity	3	-3.140672445297241	3.140672445297241	131	False
+TCAGTTTAGCTGTTAC-1-21	HCM	52	40	41	GTPase regulator activity	4	-3.003394603729248	3.003394603729248	18	False
+CGAGTGCGTGTCATGT-1-71	HCM	53	31	32	Unresolved by selected gene-set libraries	1	3.2634453773498535	3.2634453773498535	18	False
+CGAGTGCGTGTCATGT-1-71	HCM	53	47	48	protein O-linked glycosylation via xylose + catalytic activity, acting on a tRNA	2	-2.6782660484313965	2.6782660484313965	16	False
+CGAGTGCGTGTCATGT-1-71	HCM	53	35	36	methyltransferase activity	3	-2.5767180919647217	2.5767180919647217	9	False
+CGAGTGCGTGTCATGT-1-71	HCM	53	41	42	structural constituent of chromatin + endoplasmic reticulum to Golgi vesicle-mediated transport	4	2.566398859024048	2.566398859024048	9	False
+CGAGTGCGTGTCATGT-1-71	HCM	53	34	35	microtubule polymerization or depolymerization + centriolar satellite	5	2.450455904006958	2.450455904006958	13	False
+CGAGTGCGTGTCATGT-1-71	HCM	53	14	15	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	6	-2.2870235443115234	2.2870235443115234	14	False
+CGAGTGCGTGTCATGT-1-71	HCM	53	46	47	segmentation + DNA-binding transcription repressor activity, RNA polymerase II-specific	7	-2.207444906234741	2.207444906234741	7	False
+ACAACCACAGCTACAT-1-14	NF	54	25	26	snoRNA genes	1	-4.771568298339844	4.771568298339844	14	False
+ACAACCACAGCTACAT-1-14	NF	54	40	41	GTPase regulator activity	2	2.8778133392333984	2.8778133392333984	18	False
+CACGAATCATTGGCAT-1-48	HCM	55	18	19	DNA recombination + regulation of double-strand break repair via nonhomologous end joining	1	-3.7159745693206787	3.7159745693206787	12	False
+CACGAATCATTGGCAT-1-48	HCM	55	8	9	hexosyltransferase activity	2	-3.654820680618286	3.654820680618286	10	False
+CACGAATCATTGGCAT-1-48	HCM	55	37	38	choline transmembrane transporter activity	3	-3.4495620727539062	3.4495620727539062	205	False
+CACGAATCATTGGCAT-1-48	HCM	55	34	35	microtubule polymerization or depolymerization + centriolar satellite	4	-3.4444446563720703	3.4444446563720703	13	False
+CACGAATCATTGGCAT-1-48	HCM	55	44	45	mitotic cell cycle process + fibrillar center	5	-3.2852835655212402	3.2852835655212402	50	False
+CACGAATCATTGGCAT-1-48	HCM	55	23	24	ubiquitin protein ligase activity	6	-3.1774466037750244	3.1774466037750244	14	False
+CACGAATCATTGGCAT-1-48	HCM	55	6	7	snRNA genes + 3'-5' exonuclease activity	7	-2.9860830307006836	2.9860830307006836	8	False
+CACGAATCATTGGCAT-1-48	HCM	55	28	29	nuclear-transcribed mRNA catabolic process + response to heat	8	-2.8359200954437256	2.8359200954437256	20	False
+CACGAATCATTGGCAT-1-48	HCM	55	21	22	protein serine/threonine kinase activity + phosphate-containing compound metabolic process	9	-2.706089973449707	2.706089973449707	14	False
+AGCGCTGGTACGCTAT-1-47	DCM	56	5	6	carboxylic acid transport + metal ion transmembrane transporter activity	1	4.14458703994751	4.14458703994751	26	False
+AGCGCTGGTACGCTAT-1-47	DCM	56	45	46	DNA-binding transcription repressor activity, RNA polymerase II-specific + DNA-binding transcription activator activity, RNA polymerase II-specific	2	-3.515045642852783	3.515045642852783	44	False
+AGCGCTGGTACGCTAT-1-47	DCM	56	10	11	store-operated calcium entry + monoatomic cation channel activity	3	-3.3977415561676025	3.3977415561676025	12	False
+AGCGCTGGTACGCTAT-1-47	DCM	56	15	16	Unresolved by selected gene-set libraries	4	-3.1879019737243652	3.1879019737243652	9	False
+AGCGCTGGTACGCTAT-1-47	DCM	56	27	28	inositol phosphate phosphatase activity	5	3.1702942848205566	3.1702942848205566	13	False
+AGCGCTGGTACGCTAT-1-47	DCM	56	19	20	sperm flagellum	6	-2.8930299282073975	2.8930299282073975	17	False
+AGCGCTGGTACGCTAT-1-47	DCM	56	33	34	intracellular protein transport + translation factor activity, RNA binding	7	-2.7533700466156006	2.7533700466156006	9	False
+GTTACAGTCAACTACG-1-17	NF	57	10	11	store-operated calcium entry + monoatomic cation channel activity	1	-4.42620849609375	4.42620849609375	12	False
+GTTACAGTCAACTACG-1-17	NF	57	49	50	structural constituent of skin epidermis + Anchoring of the basal body to the plasma membrane	2	3.3185760974884033	3.3185760974884033	10	False
+GTTACAGTCAACTACG-1-17	NF	57	40	41	GTPase regulator activity	3	-2.826099157333374	2.826099157333374	18	False
+CTCATTACATCATCCC-1-32	HCM	58	43	44	RNA catabolic process	1	-5.004782199859619	5.004782199859619	25	False
+CTCATTACATCATCCC-1-32	HCM	58	10	11	store-operated calcium entry + monoatomic cation channel activity	2	-3.7434070110321045	3.7434070110321045	12	False
+CTCATTACATCATCCC-1-32	HCM	58	8	9	hexosyltransferase activity	3	-3.7114477157592773	3.7114477157592773	10	False
+CTCATTACATCATCCC-1-32	HCM	58	40	41	GTPase regulator activity	4	-3.5660181045532227	3.5660181045532227	18	False
+CTCATTACATCATCCC-1-32	HCM	58	23	24	ubiquitin protein ligase activity	5	3.3690357208251953	3.3690357208251953	14	False
+GAGTTGTTCGGTTCAA-1-30	HCM	59	15	16	Unresolved by selected gene-set libraries	1	-3.124448776245117	3.124448776245117	9	False
+GAGTTGTTCGGTTCAA-1-30	HCM	59	13	14	centriolar satellite	2	-2.8710849285125732	2.8710849285125732	77	False
+GAGTTGTTCGGTTCAA-1-30	HCM	59	17	18	steroid metabolic process	3	-2.711054801940918	2.711054801940918	10	False
+GAGTTGTTCGGTTCAA-1-30	HCM	59	1	2	all-trans retinal binding	4	2.4960169792175293	2.4960169792175293	6	False
+GAGTTGTTCGGTTCAA-1-30	HCM	59	7	8	fatty acid metabolic process	5	-2.423978090286255	2.423978090286255	8	False
+GAGTTGTTCGGTTCAA-1-30	HCM	59	18	19	DNA recombination + regulation of double-strand break repair via nonhomologous end joining	6	-2.390596628189087	2.390596628189087	12	False
+GAGTTGTTCGGTTCAA-1-30	HCM	59	36	37	phosphatidylinositol binding + phosphotyrosine residue binding	7	2.359009027481079	2.359009027481079	57	False
+GAGTTGTTCGGTTCAA-1-30	HCM	59	29	30	Respiratory electron transport	8	2.2901926040649414	2.2901926040649414	23	False
+GTTACAGGTTAGGGAC-1-57	HCM	60	6	7	snRNA genes + 3'-5' exonuclease activity	1	3.743229627609253	3.743229627609253	8	False
+GTTACAGGTTAGGGAC-1-57	HCM	60	15	16	Unresolved by selected gene-set libraries	2	-2.84710431098938	2.84710431098938	9	False
+GTTACAGGTTAGGGAC-1-57	HCM	60	42	43	keratin filament + GTPase activator activity	3	2.7819998264312744	2.7819998264312744	131	False
+GTTACAGGTTAGGGAC-1-57	HCM	60	22	23	regulation of feeding behavior	4	-2.5827701091766357	2.5827701091766357	42	False
+GTGCTTCTCAATCAGC-1-43	HCM	61	14	15	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	1	-4.474828720092773	4.474828720092773	14	False
+GTGCTTCTCAATCAGC-1-43	HCM	61	32	33	Unresolved by selected gene-set libraries	2	-3.6442527770996094	3.6442527770996094	31	False
+GTGCTTCTCAATCAGC-1-43	HCM	61	27	28	inositol phosphate phosphatase activity	3	3.518430709838867	3.518430709838867	13	False
+GTGCTTCTCAATCAGC-1-43	HCM	61	10	11	store-operated calcium entry + monoatomic cation channel activity	4	-3.4970195293426514	3.4970195293426514	12	False
+GTGCTTCTCAATCAGC-1-43	HCM	61	46	47	segmentation + DNA-binding transcription repressor activity, RNA polymerase II-specific	5	-3.1559674739837646	3.1559674739837646	7	False
+GTGCTTCTCAATCAGC-1-43	HCM	61	17	18	steroid metabolic process	6	-2.9827167987823486	2.9827167987823486	10	False
+GGAGCAAAGCTCGTGC-1-65	HCM	62	10	11	store-operated calcium entry + monoatomic cation channel activity	1	-5.36711311340332	5.36711311340332	12	False
+GGAGCAAAGCTCGTGC-1-65	HCM	62	8	9	hexosyltransferase activity	2	-3.896211862564087	3.896211862564087	10	False
+CGTGATAAGTCCTGCG-1-28	NF	63	19	20	sperm flagellum	1	3.681021213531494	3.681021213531494	17	False
+CGTGATAAGTCCTGCG-1-28	NF	63	14	15	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	2	-3.4495599269866943	3.4495599269866943	14	False
+CGTGATAAGTCCTGCG-1-28	NF	63	49	50	structural constituent of skin epidermis + Anchoring of the basal body to the plasma membrane	3	3.2159225940704346	3.2159225940704346	10	False
+CGTGATAAGTCCTGCG-1-28	NF	63	8	9	hexosyltransferase activity	4	-2.578172445297241	2.578172445297241	10	False
+CGTGATAAGTCCTGCG-1-28	NF	63	5	6	carboxylic acid transport + metal ion transmembrane transporter activity	5	-2.362488031387329	2.362488031387329	26	False
+CCCGAAGAGCGTTCAT-1-18	DCM	64	0	1	Unresolved by selected gene-set libraries	1	-5.254920482635498	5.254920482635498	14	False
+CCCGAAGAGCGTTCAT-1-18	DCM	64	5	6	carboxylic acid transport + metal ion transmembrane transporter activity	2	3.015888214111328	3.015888214111328	26	False
+TCCTCCCGTAAGCGGT-1-43	HCM	65	10	11	store-operated calcium entry + monoatomic cation channel activity	1	-5.050790309906006	5.050790309906006	12	False
+TCCTCCCGTAAGCGGT-1-43	HCM	65	46	47	segmentation + DNA-binding transcription repressor activity, RNA polymerase II-specific	2	-3.9577672481536865	3.9577672481536865	7	False
+TCCTCCCGTAAGCGGT-1-43	HCM	65	7	8	fatty acid metabolic process	3	-3.190760850906372	3.190760850906372	8	False
+ATCTTCAGTTTACACG-1-56	HCM	66	45	46	DNA-binding transcription repressor activity, RNA polymerase II-specific + DNA-binding transcription activator activity, RNA polymerase II-specific	1	4.059083461761475	4.059083461761475	44	False
+ATCTTCAGTTTACACG-1-56	HCM	66	10	11	store-operated calcium entry + monoatomic cation channel activity	2	-3.6981518268585205	3.6981518268585205	12	False
+ATCTTCAGTTTACACG-1-56	HCM	66	25	26	snoRNA genes	3	-3.333247661590576	3.333247661590576	14	False
+ATCTTCAGTTTACACG-1-56	HCM	66	30	31	Chromatin organization + Epigenetic regulation of gene expression	4	-3.0162363052368164	3.0162363052368164	40	False
+ATCTTCAGTTTACACG-1-56	HCM	66	27	28	inositol phosphate phosphatase activity	5	2.938838243484497	2.938838243484497	13	False
+CTGGACGGTACGCGTC-1-13	HCM	67	8	9	hexosyltransferase activity	1	-3.6612160205841064	3.6612160205841064	10	False
+CTGGACGGTACGCGTC-1-13	HCM	67	10	11	store-operated calcium entry + monoatomic cation channel activity	2	-3.576414108276367	3.576414108276367	12	False
+CTGGACGGTACGCGTC-1-13	HCM	67	45	46	DNA-binding transcription repressor activity, RNA polymerase II-specific + DNA-binding transcription activator activity, RNA polymerase II-specific	3	-2.289233446121216	2.289233446121216	44	False
+GGAGGATAGGTGAGAA-1-42	HCM	68	42	43	keratin filament + GTPase activator activity	1	3.4426753520965576	3.4426753520965576	131	False
+GGAGGATAGGTGAGAA-1-42	HCM	68	45	46	DNA-binding transcription repressor activity, RNA polymerase II-specific + DNA-binding transcription activator activity, RNA polymerase II-specific	2	3.3580713272094727	3.3580713272094727	44	False
+GGAGGATAGGTGAGAA-1-42	HCM	68	5	6	carboxylic acid transport + metal ion transmembrane transporter activity	3	2.8026509284973145	2.8026509284973145	26	False
+GGAGGATAGGTGAGAA-1-42	HCM	68	9	10	Unresolved by selected gene-set libraries	4	2.5109975337982178	2.5109975337982178	11	False
+GGAGGATAGGTGAGAA-1-42	HCM	68	14	15	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	5	-2.3347573280334473	2.3347573280334473	14	False
+CGGAACCTCTGGGCGT-1-9	HCM	69	10	11	store-operated calcium entry + monoatomic cation channel activity	1	-5.1419901847839355	5.1419901847839355	12	False
+CGGAACCTCTGGGCGT-1-9	HCM	69	46	47	segmentation + DNA-binding transcription repressor activity, RNA polymerase II-specific	2	-3.60907244682312	3.60907244682312	7	False
+CGGAACCTCTGGGCGT-1-9	HCM	69	29	30	Respiratory electron transport	3	3.4467577934265137	3.4467577934265137	23	False
+TTACGCCAGTCGCCAC-1-14	NF	70	32	33	Unresolved by selected gene-set libraries	1	-2.9563941955566406	2.9563941955566406	31	False
+TTACGCCAGTCGCCAC-1-14	NF	70	15	16	Unresolved by selected gene-set libraries	2	2.7825491428375244	2.7825491428375244	9	False
+TTACGCCAGTCGCCAC-1-14	NF	70	11	12	Unresolved by selected gene-set libraries	3	2.7535557746887207	2.7535557746887207	10	False
+TTACGCCAGTCGCCAC-1-14	NF	70	10	11	store-operated calcium entry + monoatomic cation channel activity	4	-2.620126247406006	2.620126247406006	12	False
+TTACGCCAGTCGCCAC-1-14	NF	70	41	42	structural constituent of chromatin + endoplasmic reticulum to Golgi vesicle-mediated transport	5	2.5685439109802246	2.5685439109802246	9	False
+TTACGCCAGTCGCCAC-1-14	NF	70	8	9	hexosyltransferase activity	6	-2.484361171722412	2.484361171722412	10	False
+TTACGCCAGTCGCCAC-1-14	NF	70	28	29	nuclear-transcribed mRNA catabolic process + response to heat	7	-2.353893518447876	2.353893518447876	20	False
+TTACGCCAGTCGCCAC-1-14	NF	70	20	21	immunoglobulin complex + peptide antigen binding	8	2.3318233489990234	2.3318233489990234	125	False
+TTACGCCAGTCGCCAC-1-14	NF	70	40	41	GTPase regulator activity	9	2.3106014728546143	2.3106014728546143	18	False
+TTACGCCAGTCGCCAC-1-14	NF	70	3	4	serine-type endopeptidase activity + serine-type endopeptidase inhibitor activity	10	-2.293027877807617	2.293027877807617	16	False
+TTACGCCAGTCGCCAC-1-14	NF	70	38	39	Unresolved by selected gene-set libraries	11	2.2470903396606445	2.2470903396606445	14	False
+TTACGCCAGTCGCCAC-1-14	NF	70	23	24	ubiquitin protein ligase activity	12	-2.1678214073181152	2.1678214073181152	14	False
+TGAGGTTTCTGTGCTC-1-23	DCM	71	5	6	carboxylic acid transport + metal ion transmembrane transporter activity	1	3.3049066066741943	3.3049066066741943	26	False
+TGAGGTTTCTGTGCTC-1-23	DCM	71	13	14	centriolar satellite	2	-3.190554141998291	3.190554141998291	77	False
+TGAGGTTTCTGTGCTC-1-23	DCM	71	21	22	protein serine/threonine kinase activity + phosphate-containing compound metabolic process	3	-3.1788949966430664	3.1788949966430664	14	False
+TGAGGTTTCTGTGCTC-1-23	DCM	71	37	38	choline transmembrane transporter activity	4	-2.900552272796631	2.900552272796631	205	False
+TGAGGTTTCTGTGCTC-1-23	DCM	71	27	28	inositol phosphate phosphatase activity	5	2.4989614486694336	2.4989614486694336	13	False
+TGAGGTTTCTGTGCTC-1-23	DCM	71	18	19	DNA recombination + regulation of double-strand break repair via nonhomologous end joining	6	-2.441229820251465	2.441229820251465	12	False
+TGAGGTTTCTGTGCTC-1-23	DCM	71	43	44	RNA catabolic process	7	2.34734845161438	2.34734845161438	25	False
+TACTGCCCATAGACTC-1-42	HCM	72	42	43	keratin filament + GTPase activator activity	1	5.271661758422852	5.271661758422852	131	False
+TACTGCCCATAGACTC-1-42	HCM	72	5	6	carboxylic acid transport + metal ion transmembrane transporter activity	2	4.0265069007873535	4.0265069007873535	26	False
+TCGCTTGAGGAAGTGA-1-43	HCM	73	10	11	store-operated calcium entry + monoatomic cation channel activity	1	-4.9576616287231445	4.9576616287231445	12	False
+TCGCTTGAGGAAGTGA-1-43	HCM	73	19	20	sperm flagellum	2	-3.8440699577331543	3.8440699577331543	17	False
+TCGCTTGAGGAAGTGA-1-43	HCM	73	27	28	inositol phosphate phosphatase activity	3	3.265592098236084	3.265592098236084	13	False
+GACCTTCAGCCACTCG-1-2	HCM	74	10	11	store-operated calcium entry + monoatomic cation channel activity	1	-3.773571014404297	3.773571014404297	12	False
+GACCTTCAGCCACTCG-1-2	HCM	74	29	30	Respiratory electron transport	2	3.4287660121917725	3.4287660121917725	23	False
+GACCTTCAGCCACTCG-1-2	HCM	74	8	9	hexosyltransferase activity	3	-3.2105069160461426	3.2105069160461426	10	False
+GACCTTCAGCCACTCG-1-2	HCM	74	49	50	structural constituent of skin epidermis + Anchoring of the basal body to the plasma membrane	4	3.2063093185424805	3.2063093185424805	10	False
+GACCTTCAGCCACTCG-1-2	HCM	74	39	40	Mitochondrial ribosome-associated quality control + androgen biosynthetic process	5	2.96586537361145	2.96586537361145	53	False
+GACCTTCAGCCACTCG-1-2	HCM	74	47	48	protein O-linked glycosylation via xylose + catalytic activity, acting on a tRNA	6	-2.896711587905884	2.896711587905884	16	False
+GACCTTCAGCCACTCG-1-2	HCM	74	19	20	sperm flagellum	7	2.753216505050659	2.753216505050659	17	False
+GACCTTCAGCCACTCG-1-2	HCM	74	40	41	GTPase regulator activity	8	-2.4729623794555664	2.4729623794555664	18	False
+TGACAGTGTACTAAGA-1-48	HCM	75	4	5	GTPase activator activity	1	-3.787532091140747	3.787532091140747	11	False
+TGACAGTGTACTAAGA-1-48	HCM	75	39	40	Mitochondrial ribosome-associated quality control + androgen biosynthetic process	2	-2.741065263748169	2.741065263748169	53	False
+TGACAGTGTACTAAGA-1-48	HCM	75	0	1	Unresolved by selected gene-set libraries	3	-2.6832661628723145	2.6832661628723145	14	False
+GTGCAGCAGCTTAAGA-1-71	HCM	76	34	35	microtubule polymerization or depolymerization + centriolar satellite	1	-4.419378757476807	4.419378757476807	13	False
+GTGCAGCAGCTTAAGA-1-71	HCM	76	9	10	Unresolved by selected gene-set libraries	2	-3.528141498565674	3.528141498565674	11	False
+GTGCAGCAGCTTAAGA-1-71	HCM	76	0	1	Unresolved by selected gene-set libraries	3	-3.2303757667541504	3.2303757667541504	14	False
+CCTCTAGCAGACAAGC-1-7	HCM	77	6	7	snRNA genes + 3'-5' exonuclease activity	1	-3.2400522232055664	3.2400522232055664	8	False
+CCTCTAGCAGACAAGC-1-7	HCM	77	2	3	regulation of innate immune response + defense response to Gram-negative bacterium	2	-2.996309757232666	2.996309757232666	12	False
+CCTCTAGCAGACAAGC-1-7	HCM	77	49	50	structural constituent of skin epidermis + Anchoring of the basal body to the plasma membrane	3	2.3536481857299805	2.3536481857299805	10	False
+CCTCTAGCAGACAAGC-1-7	HCM	77	35	36	methyltransferase activity	4	-2.1292593479156494	2.1292593479156494	9	False
+TCCTCCCCAAATGGAT-1-40	HCM	78	10	11	store-operated calcium entry + monoatomic cation channel activity	1	-4.9998579025268555	4.9998579025268555	12	False
+TCCTCCCCAAATGGAT-1-40	HCM	78	14	15	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	2	-4.018961429595947	4.018961429595947	14	False
+GCTCAAACAACACGAG-1-20	DCM	79	10	11	store-operated calcium entry + monoatomic cation channel activity	1	-4.392906188964844	4.392906188964844	12	False
+ACTTTCACATGGGTTT-1-42	HCM	80	14	15	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	1	-4.906578540802002	4.906578540802002	14	False
+ACTTTCACATGGGTTT-1-42	HCM	80	27	28	inositol phosphate phosphatase activity	2	4.3979573249816895	4.3979573249816895	13	False
+ACTTTCACATGGGTTT-1-42	HCM	80	49	50	structural constituent of skin epidermis + Anchoring of the basal body to the plasma membrane	3	3.443803071975708	3.443803071975708	10	False
+ACTTTCACATGGGTTT-1-42	HCM	80	10	11	store-operated calcium entry + monoatomic cation channel activity	4	-3.222700357437134	3.222700357437134	12	False
+GATTCTTGTACATACC-1-64	HCM	81	7	8	fatty acid metabolic process	1	-3.9896037578582764	3.9896037578582764	8	False
+GATTCTTGTACATACC-1-64	HCM	81	9	10	Unresolved by selected gene-set libraries	2	-3.4253721237182617	3.4253721237182617	11	False
+GATTCTTGTACATACC-1-64	HCM	81	18	19	DNA recombination + regulation of double-strand break repair via nonhomologous end joining	3	-3.365017890930176	3.365017890930176	12	False
+GATTCTTGTACATACC-1-64	HCM	81	48	49	cullin-RING ubiquitin ligase complex	4	2.8442187309265137	2.8442187309265137	18	False
+GATTCTTGTACATACC-1-64	HCM	81	38	39	Unresolved by selected gene-set libraries	5	2.6980366706848145	2.6980366706848145	14	False
+CAAGACTCAGTCGCAC-1-57	HCM	82	10	11	store-operated calcium entry + monoatomic cation channel activity	1	-5.8480939865112305	5.8480939865112305	12	False
+CAAGACTCAGTCGCAC-1-57	HCM	82	46	47	segmentation + DNA-binding transcription repressor activity, RNA polymerase II-specific	2	-3.156191349029541	3.156191349029541	7	False
+AACAGGGAGACTCGAG-1-73	NF	83	37	38	choline transmembrane transporter activity	1	-3.0093913078308105	3.0093913078308105	205	False
+AACAGGGAGACTCGAG-1-73	NF	83	36	37	phosphatidylinositol binding + phosphotyrosine residue binding	2	2.490978240966797	2.490978240966797	57	False
+AACAGGGAGACTCGAG-1-73	NF	83	28	29	nuclear-transcribed mRNA catabolic process + response to heat	3	-2.2722203731536865	2.2722203731536865	20	False
+AACAGGGAGACTCGAG-1-73	NF	83	35	36	methyltransferase activity	4	2.2103395462036133	2.2103395462036133	9	False
+AACAGGGAGACTCGAG-1-73	NF	83	6	7	snRNA genes + 3'-5' exonuclease activity	5	-2.160033941268921	2.160033941268921	8	False
+TCATCCGAGCAACCAG-1-64	HCM	84	36	37	phosphatidylinositol binding + phosphotyrosine residue binding	1	4.138398170471191	4.138398170471191	57	False
+TCATCCGAGCAACCAG-1-64	HCM	84	35	36	methyltransferase activity	2	-3.4326205253601074	3.4326205253601074	9	False
+TCATCCGAGCAACCAG-1-64	HCM	84	10	11	store-operated calcium entry + monoatomic cation channel activity	3	-3.298090934753418	3.298090934753418	12	False
+TCATCCGAGCAACCAG-1-64	HCM	84	3	4	serine-type endopeptidase activity + serine-type endopeptidase inhibitor activity	4	-3.1454241275787354	3.1454241275787354	16	False
+TCATCCGAGCAACCAG-1-64	HCM	84	0	1	Unresolved by selected gene-set libraries	5	-3.0338082313537598	3.0338082313537598	14	False
+TCATCCGAGCAACCAG-1-64	HCM	84	27	28	inositol phosphate phosphatase activity	6	2.597476005554199	2.597476005554199	13	False
+CTGCCATCACTGTTCC-1-34	NF	85	33	34	intracellular protein transport + translation factor activity, RNA binding	1	-3.3653476238250732	3.3653476238250732	9	False
+CTGCCATCACTGTTCC-1-34	NF	85	8	9	hexosyltransferase activity	2	-3.230346441268921	3.230346441268921	10	False
+CTGCCATCACTGTTCC-1-34	NF	85	4	5	GTPase activator activity	3	-2.835057497024536	2.835057497024536	11	False
+CTGCCATCACTGTTCC-1-34	NF	85	37	38	choline transmembrane transporter activity	4	-2.5735347270965576	2.5735347270965576	205	False
+CTGCCATCACTGTTCC-1-34	NF	85	34	35	microtubule polymerization or depolymerization + centriolar satellite	5	-2.5016047954559326	2.5016047954559326	13	False
+CTGCCATCACTGTTCC-1-34	NF	85	42	43	keratin filament + GTPase activator activity	6	2.496450185775757	2.496450185775757	131	False
+CTGCCATCACTGTTCC-1-34	NF	85	10	11	store-operated calcium entry + monoatomic cation channel activity	7	-2.3070685863494873	2.3070685863494873	12	False
+GTCTACCTCCTGATAG-1-41	DCM	86	34	35	microtubule polymerization or depolymerization + centriolar satellite	1	3.7333292961120605	3.7333292961120605	13	False
+GTCTACCTCCTGATAG-1-41	DCM	86	47	48	protein O-linked glycosylation via xylose + catalytic activity, acting on a tRNA	2	-3.6607182025909424	3.6607182025909424	16	False
+GTCTACCTCCTGATAG-1-41	DCM	86	8	9	hexosyltransferase activity	3	-3.568927764892578	3.568927764892578	10	False
+GTCTACCTCCTGATAG-1-41	DCM	86	10	11	store-operated calcium entry + monoatomic cation channel activity	4	-2.82354474067688	2.82354474067688	12	False
+GTCTACCTCCTGATAG-1-41	DCM	86	29	30	Respiratory electron transport	5	2.464059352874756	2.464059352874756	23	False
+TCCTGCATCGCTTAAG-1-59	HCM	87	10	11	store-operated calcium entry + monoatomic cation channel activity	1	-4.65572452545166	4.65572452545166	12	False
+TCCTGCATCGCTTAAG-1-59	HCM	87	34	35	microtubule polymerization or depolymerization + centriolar satellite	2	-2.674102306365967	2.674102306365967	13	False
+GTTACGATCGCACGAC-1-15	NF	88	34	35	microtubule polymerization or depolymerization + centriolar satellite	1	-3.864840507507324	3.864840507507324	13	False
+GTTACGATCGCACGAC-1-15	NF	88	15	16	Unresolved by selected gene-set libraries	2	-3.186471700668335	3.186471700668335	9	False
+GTTACGATCGCACGAC-1-15	NF	88	9	10	Unresolved by selected gene-set libraries	3	3.1644833087921143	3.1644833087921143	11	False
+GTTACGATCGCACGAC-1-15	NF	88	19	20	sperm flagellum	4	-2.7677297592163086	2.7677297592163086	17	False
+GTTACGATCGCACGAC-1-15	NF	88	29	30	Respiratory electron transport	5	2.4819085597991943	2.4819085597991943	23	False
+TTGGTTTAGCTACAAA-1-58	HCM	89	35	36	methyltransferase activity	1	3.313843250274658	3.313843250274658	9	False
+TTGGTTTAGCTACAAA-1-58	HCM	89	10	11	store-operated calcium entry + monoatomic cation channel activity	2	-3.03780460357666	3.03780460357666	12	False
+TTGGTTTAGCTACAAA-1-58	HCM	89	19	20	sperm flagellum	3	-2.7463297843933105	2.7463297843933105	17	False
+TTGGTTTAGCTACAAA-1-58	HCM	89	43	44	RNA catabolic process	4	-2.549602746963501	2.549602746963501	25	False
+TTGGTTTAGCTACAAA-1-58	HCM	89	11	12	Unresolved by selected gene-set libraries	5	2.543586492538452	2.543586492538452	10	False
+TTGGTTTAGCTACAAA-1-58	HCM	89	30	31	Chromatin organization + Epigenetic regulation of gene expression	6	-2.2992100715637207	2.2992100715637207	40	False
+CTTCTAATCCCGTGAG-1-71	HCM	90	40	41	GTPase regulator activity	1	-2.773414134979248	2.773414134979248	18	False
+CTTCTAATCCCGTGAG-1-71	HCM	90	23	24	ubiquitin protein ligase activity	2	2.5404415130615234	2.5404415130615234	14	False
+CTTCTAATCCCGTGAG-1-71	HCM	90	5	6	carboxylic acid transport + metal ion transmembrane transporter activity	3	-2.409371852874756	2.409371852874756	26	False
+CTTCTAATCCCGTGAG-1-71	HCM	90	36	37	phosphatidylinositol binding + phosphotyrosine residue binding	4	2.397177219390869	2.397177219390869	57	False
+CTTCTAATCCCGTGAG-1-71	HCM	90	49	50	structural constituent of skin epidermis + Anchoring of the basal body to the plasma membrane	5	2.134121894836426	2.134121894836426	10	False
+CTTCTAATCCCGTGAG-1-71	HCM	90	18	19	DNA recombination + regulation of double-strand break repair via nonhomologous end joining	6	-1.8836694955825806	1.8836694955825806	12	False
+CTTCTAATCCCGTGAG-1-71	HCM	90	10	11	store-operated calcium entry + monoatomic cation channel activity	7	-1.8508542776107788	1.8508542776107788	12	False
+TCGTCCATCAATCGGT-1-8	DCM	91	49	50	structural constituent of skin epidermis + Anchoring of the basal body to the plasma membrane	1	2.5341196060180664	2.5341196060180664	10	False
+TCGTCCATCAATCGGT-1-8	DCM	91	29	30	Respiratory electron transport	2	2.400603771209717	2.400603771209717	23	False
+TCGTCCATCAATCGGT-1-8	DCM	91	2	3	regulation of innate immune response + defense response to Gram-negative bacterium	3	-2.355465888977051	2.355465888977051	12	False
+TCGTCCATCAATCGGT-1-8	DCM	91	14	15	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	4	-2.3516440391540527	2.3516440391540527	14	False
+TCGTCCATCAATCGGT-1-8	DCM	91	27	28	inositol phosphate phosphatase activity	5	2.259505271911621	2.259505271911621	13	False
+TCGTCCATCAATCGGT-1-8	DCM	91	32	33	Unresolved by selected gene-set libraries	6	1.814967393875122	1.814967393875122	31	False
+TCGTCCATCAATCGGT-1-8	DCM	91	25	26	snoRNA genes	7	-1.747674584388733	1.747674584388733	14	False
+GAAGGACTCCGATCGG-1-48	HCM	92	36	37	phosphatidylinositol binding + phosphotyrosine residue binding	1	4.116765022277832	4.116765022277832	57	False
+GAAGGACTCCGATCGG-1-48	HCM	92	49	50	structural constituent of skin epidermis + Anchoring of the basal body to the plasma membrane	2	3.431166648864746	3.431166648864746	10	False
+GAAGGACTCCGATCGG-1-48	HCM	92	37	38	choline transmembrane transporter activity	3	-3.2230989933013916	3.2230989933013916	205	False
+GAAGGACTCCGATCGG-1-48	HCM	92	35	36	methyltransferase activity	4	-2.9976937770843506	2.9976937770843506	9	False
+GAAGGACTCCGATCGG-1-48	HCM	92	42	43	keratin filament + GTPase activator activity	5	2.944826126098633	2.944826126098633	131	False
+GAAGGACTCCGATCGG-1-48	HCM	92	13	14	centriolar satellite	6	-2.750795602798462	2.750795602798462	77	False
+CCCGAAGAGTTGTAAG-1-13	HCM	93	10	11	store-operated calcium entry + monoatomic cation channel activity	1	-3.419772148132324	3.419772148132324	12	False
+CCCGAAGAGTTGTAAG-1-13	HCM	93	11	12	Unresolved by selected gene-set libraries	2	2.9529640674591064	2.9529640674591064	10	False
+CCCGAAGAGTTGTAAG-1-13	HCM	93	0	1	Unresolved by selected gene-set libraries	3	-2.756357431411743	2.756357431411743	14	False
+CCCGAAGAGTTGTAAG-1-13	HCM	93	28	29	nuclear-transcribed mRNA catabolic process + response to heat	4	-2.338005542755127	2.338005542755127	20	False
+CCCGAAGAGTTGTAAG-1-13	HCM	93	13	14	centriolar satellite	5	-2.2880585193634033	2.2880585193634033	77	False
+CTCAGTCAGCAAATGT-1-44	HCM	94	13	14	centriolar satellite	1	-4.607274532318115	4.607274532318115	77	False
+CTCAGTCAGCAAATGT-1-44	HCM	94	0	1	Unresolved by selected gene-set libraries	2	-3.03804612159729	3.03804612159729	14	False
+TTACCATGTAGATGTA-1-36	NF	95	7	8	fatty acid metabolic process	1	-3.088688850402832	3.088688850402832	8	False
+TTACCATGTAGATGTA-1-36	NF	95	47	48	protein O-linked glycosylation via xylose + catalytic activity, acting on a tRNA	2	-2.8857669830322266	2.8857669830322266	16	False
+TTACCATGTAGATGTA-1-36	NF	95	23	24	ubiquitin protein ligase activity	3	-2.798985481262207	2.798985481262207	14	False
+TTACCATGTAGATGTA-1-36	NF	95	27	28	inositol phosphate phosphatase activity	4	2.675382137298584	2.675382137298584	13	False
+TTACCATGTAGATGTA-1-36	NF	95	14	15	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	5	-2.5340240001678467	2.5340240001678467	14	False
+TTACCATGTAGATGTA-1-36	NF	95	10	11	store-operated calcium entry + monoatomic cation channel activity	6	-2.4581449031829834	2.4581449031829834	12	False
+TTACCATGTAGATGTA-1-36	NF	95	1	2	all-trans retinal binding	7	2.4096198081970215	2.4096198081970215	6	False
+TTACCATGTAGATGTA-1-36	NF	95	46	47	segmentation + DNA-binding transcription repressor activity, RNA polymerase II-specific	8	-2.2671825885772705	2.2671825885772705	7	False
+TTACCATGTAGATGTA-1-36	NF	95	13	14	centriolar satellite	9	2.0587286949157715	2.0587286949157715	77	False
+CTCAAGAGTCTGTAAC-1-59	HCM	96	27	28	inositol phosphate phosphatase activity	1	3.512526035308838	3.512526035308838	13	False
+CTCAAGAGTCTGTAAC-1-59	HCM	96	41	42	structural constituent of chromatin + endoplasmic reticulum to Golgi vesicle-mediated transport	2	-3.4493260383605957	3.4493260383605957	9	False
+CTCAAGAGTCTGTAAC-1-59	HCM	96	5	6	carboxylic acid transport + metal ion transmembrane transporter activity	3	2.97983980178833	2.97983980178833	26	False
+CTCAAGAGTCTGTAAC-1-59	HCM	96	0	1	Unresolved by selected gene-set libraries	4	-2.5325448513031006	2.5325448513031006	14	False
+TGAATCGGTGTTCATG-1-53	HCM	97	10	11	store-operated calcium entry + monoatomic cation channel activity	1	-3.5518784523010254	3.5518784523010254	12	False
+TGAATCGGTGTTCATG-1-53	HCM	97	19	20	sperm flagellum	2	-3.282726287841797	3.282726287841797	17	False
+TGAATCGGTGTTCATG-1-53	HCM	97	33	34	intracellular protein transport + translation factor activity, RNA binding	3	-2.836500883102417	2.836500883102417	9	False
+TGAATCGGTGTTCATG-1-53	HCM	97	30	31	Chromatin organization + Epigenetic regulation of gene expression	4	-2.6554648876190186	2.6554648876190186	40	False
+TGAATCGGTGTTCATG-1-53	HCM	97	45	46	DNA-binding transcription repressor activity, RNA polymerase II-specific + DNA-binding transcription activator activity, RNA polymerase II-specific	5	-2.642096519470215	2.642096519470215	44	False
+TGAATCGGTGTTCATG-1-53	HCM	97	22	23	regulation of feeding behavior	6	-2.258300304412842	2.258300304412842	42	False
+AGTAGTCAGCTACTAC-1-63	NF	98	11	12	Unresolved by selected gene-set libraries	1	3.025683879852295	3.025683879852295	10	False
+AGTAGTCAGCTACTAC-1-63	NF	98	7	8	fatty acid metabolic process	2	-2.886622428894043	2.886622428894043	8	False
+AGTAGTCAGCTACTAC-1-63	NF	98	49	50	structural constituent of skin epidermis + Anchoring of the basal body to the plasma membrane	3	-2.7581582069396973	2.7581582069396973	10	False
+AGTAGTCAGCTACTAC-1-63	NF	98	13	14	centriolar satellite	4	-2.7570576667785645	2.7570576667785645	77	False
+AGTAGTCAGCTACTAC-1-63	NF	98	19	20	sperm flagellum	5	-2.737821102142334	2.737821102142334	17	False
+AGTAGTCAGCTACTAC-1-63	NF	98	22	23	regulation of feeding behavior	6	-2.2638580799102783	2.2638580799102783	42	False
+AGTAGTCAGCTACTAC-1-63	NF	98	37	38	choline transmembrane transporter activity	7	-1.9372245073318481	1.9372245073318481	205	False
+CTCAGTCGTAACATCC-1-50	HCM	99	39	40	Mitochondrial ribosome-associated quality control + androgen biosynthetic process	1	-4.8138580322265625	4.8138580322265625	53	False
+CTCAGTCGTAACATCC-1-50	HCM	99	45	46	DNA-binding transcription repressor activity, RNA polymerase II-specific + DNA-binding transcription activator activity, RNA polymerase II-specific	2	4.002003192901611	4.002003192901611	44	False
+CTCAGTCGTAACATCC-1-50	HCM	99	25	26	snoRNA genes	3	-3.7698802947998047	3.7698802947998047	14	False
+CTCAGTCGTAACATCC-1-50	HCM	99	34	35	microtubule polymerization or depolymerization + centriolar satellite	4	-3.620724678039551	3.620724678039551	13	False
+CTCAGTCGTAACATCC-1-50	HCM	99	14	15	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	5	-3.3731143474578857	3.3731143474578857	14	False
+CTCAGTCGTAACATCC-1-50	HCM	99	6	7	snRNA genes + 3'-5' exonuclease activity	6	-3.288350820541382	3.288350820541382	8	False
+GGGATCCGTCAGGTGA-1-56	HCM	100	31	32	Unresolved by selected gene-set libraries	1	2.974857807159424	2.974857807159424	18	False
+GGGATCCGTCAGGTGA-1-56	HCM	100	9	10	Unresolved by selected gene-set libraries	2	2.736769676208496	2.736769676208496	11	False
+GGGATCCGTCAGGTGA-1-56	HCM	100	49	50	structural constituent of skin epidermis + Anchoring of the basal body to the plasma membrane	3	2.253479242324829	2.253479242324829	10	False
+GGGATCCGTCAGGTGA-1-56	HCM	100	36	37	phosphatidylinositol binding + phosphotyrosine residue binding	4	1.9648221731185913	1.9648221731185913	57	False
+GCCCAGACACCCTGAG-1-42	HCM	101	14	15	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	1	3.491466999053955	3.491466999053955	14	False
+GCCCAGACACCCTGAG-1-42	HCM	101	5	6	carboxylic acid transport + metal ion transmembrane transporter activity	2	3.120051145553589	3.120051145553589	26	False
+GCCCAGACACCCTGAG-1-42	HCM	101	10	11	store-operated calcium entry + monoatomic cation channel activity	3	-3.0680055618286133	3.0680055618286133	12	False
+GCCCAGACACCCTGAG-1-42	HCM	101	42	43	keratin filament + GTPase activator activity	4	2.8690145015716553	2.8690145015716553	131	False
+GCCCAGACACCCTGAG-1-42	HCM	101	8	9	hexosyltransferase activity	5	-2.7758734226226807	2.7758734226226807	10	False
+GCCCAGACACCCTGAG-1-42	HCM	101	7	8	fatty acid metabolic process	6	-2.4307026863098145	2.4307026863098145	8	False
+GCCCAGACACCCTGAG-1-42	HCM	101	39	40	Mitochondrial ribosome-associated quality control + androgen biosynthetic process	7	2.233029842376709	2.233029842376709	53	False
+TCACTCGAGAATACAC-1-36	NF	102	49	50	structural constituent of skin epidermis + Anchoring of the basal body to the plasma membrane	1	3.210834264755249	3.210834264755249	10	False
+TCACTCGAGAATACAC-1-36	NF	102	39	40	Mitochondrial ribosome-associated quality control + androgen biosynthetic process	2	3.0294456481933594	3.0294456481933594	53	False
+TCACTCGAGAATACAC-1-36	NF	102	2	3	regulation of innate immune response + defense response to Gram-negative bacterium	3	-2.6838274002075195	2.6838274002075195	12	False
+TCACTCGAGAATACAC-1-36	NF	102	13	14	centriolar satellite	4	2.6660265922546387	2.6660265922546387	77	False
+TCACTCGAGAATACAC-1-36	NF	102	4	5	GTPase activator activity	5	-2.527113199234009	2.527113199234009	11	False
+TCACTCGAGAATACAC-1-36	NF	102	17	18	steroid metabolic process	6	-2.349940776824951	2.349940776824951	10	False
+TCACTCGAGAATACAC-1-36	NF	102	27	28	inositol phosphate phosphatase activity	7	2.2014009952545166	2.2014009952545166	13	False
+CGTGATAAGCAATTCC-1-13	HCM	103	6	7	snRNA genes + 3'-5' exonuclease activity	1	-2.8346006870269775	2.8346006870269775	8	False
+CGTGATAAGCAATTCC-1-13	HCM	103	17	18	steroid metabolic process	2	2.6766610145568848	2.6766610145568848	10	False
+CGTGATAAGCAATTCC-1-13	HCM	103	36	37	phosphatidylinositol binding + phosphotyrosine residue binding	3	-2.3664169311523438	2.3664169311523438	57	False
+CGTGATAAGCAATTCC-1-13	HCM	103	31	32	Unresolved by selected gene-set libraries	4	2.2158994674682617	2.2158994674682617	18	False
+CGTGATAAGCAATTCC-1-13	HCM	103	25	26	snoRNA genes	5	-2.2083897590637207	2.2083897590637207	14	False
+CGTGATAAGCAATTCC-1-13	HCM	103	10	11	store-operated calcium entry + monoatomic cation channel activity	6	2.19427227973938	2.19427227973938	12	False
+CGTGATAAGCAATTCC-1-13	HCM	103	18	19	DNA recombination + regulation of double-strand break repair via nonhomologous end joining	7	-1.9663053750991821	1.9663053750991821	12	False
+GGGTCTGGTGGTAACG-1-48	HCM	104	10	11	store-operated calcium entry + monoatomic cation channel activity	1	-3.610212802886963	3.610212802886963	12	False
+GGGTCTGGTGGTAACG-1-48	HCM	104	14	15	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	2	-3.543755292892456	3.543755292892456	14	False
+GGGTCTGGTGGTAACG-1-48	HCM	104	17	18	steroid metabolic process	3	-3.2616710662841797	3.2616710662841797	10	False
+GGGTCTGGTGGTAACG-1-48	HCM	104	18	19	DNA recombination + regulation of double-strand break repair via nonhomologous end joining	4	3.1651885509490967	3.1651885509490967	12	False
+GGGTCTGGTGGTAACG-1-48	HCM	104	2	3	regulation of innate immune response + defense response to Gram-negative bacterium	5	-2.833543539047241	2.833543539047241	12	False
+GGGTCTGGTGGTAACG-1-48	HCM	104	27	28	inositol phosphate phosphatase activity	6	2.4543471336364746	2.4543471336364746	13	False
+GCCAACGCATCGATGT-1-32	HCM	105	45	46	DNA-binding transcription repressor activity, RNA polymerase II-specific + DNA-binding transcription activator activity, RNA polymerase II-specific	1	-3.6902413368225098	3.6902413368225098	44	False
+GCCAACGCATCGATGT-1-32	HCM	105	42	43	keratin filament + GTPase activator activity	2	2.9650871753692627	2.9650871753692627	131	False
+GCCAACGCATCGATGT-1-32	HCM	105	30	31	Chromatin organization + Epigenetic regulation of gene expression	3	-2.603505849838257	2.603505849838257	40	False
+GCCAACGCATCGATGT-1-32	HCM	105	16	17	Unresolved by selected gene-set libraries	4	-2.504307985305786	2.504307985305786	48	False
+CCCTAACCAGAATCGG-1-44	HCM	106	14	15	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	1	-3.829192876815796	3.829192876815796	14	False
+CCCTAACCAGAATCGG-1-44	HCM	106	39	40	Mitochondrial ribosome-associated quality control + androgen biosynthetic process	2	-3.729428291320801	3.729428291320801	53	False
+CCCTAACCAGAATCGG-1-44	HCM	106	10	11	store-operated calcium entry + monoatomic cation channel activity	3	-3.387040376663208	3.387040376663208	12	False
+CCCTAACCAGAATCGG-1-44	HCM	106	27	28	inositol phosphate phosphatase activity	4	3.281829357147217	3.281829357147217	13	False
+CCCTAACCAGAATCGG-1-44	HCM	106	18	19	DNA recombination + regulation of double-strand break repair via nonhomologous end joining	5	3.2287261486053467	3.2287261486053467	12	False
+CCCTAACCAGAATCGG-1-44	HCM	106	25	26	snoRNA genes	6	-2.721186876296997	2.721186876296997	14	False
+CCCTAACCAGAATCGG-1-44	HCM	106	29	30	Respiratory electron transport	7	2.5849947929382324	2.5849947929382324	23	False
+GTTGCTCTCCTCCACA-1-36	NF	107	9	10	Unresolved by selected gene-set libraries	1	-3.361011505126953	3.361011505126953	11	False
+GTTGCTCTCCTCCACA-1-36	NF	107	14	15	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	2	-3.021939754486084	3.021939754486084	14	False
+GTTGCTCTCCTCCACA-1-36	NF	107	8	9	hexosyltransferase activity	3	-2.742649555206299	2.742649555206299	10	False
+GTTGCTCTCCTCCACA-1-36	NF	107	35	36	methyltransferase activity	4	-2.5937094688415527	2.5937094688415527	9	False
+GTTGCTCTCCTCCACA-1-36	NF	107	22	23	regulation of feeding behavior	5	-2.5101535320281982	2.5101535320281982	42	False
+GTTGCTCTCCTCCACA-1-36	NF	107	23	24	ubiquitin protein ligase activity	6	-2.3163976669311523	2.3163976669311523	14	False
+GTTGCTCTCCTCCACA-1-36	NF	107	5	6	carboxylic acid transport + metal ion transmembrane transporter activity	7	-2.295778512954712	2.295778512954712	26	False
+CGCGTGAGTCGCGTTG-1-56	HCM	108	10	11	store-operated calcium entry + monoatomic cation channel activity	1	-5.137772560119629	5.137772560119629	12	False
+CGCGTGAGTCGCGTTG-1-56	HCM	108	27	28	inositol phosphate phosphatase activity	2	4.408435344696045	4.408435344696045	13	False
+CGCGTGAGTCGCGTTG-1-56	HCM	108	8	9	hexosyltransferase activity	3	-4.156277179718018	4.156277179718018	10	False
+GTCATGATCTCGTGAA-1-7	HCM	109	49	50	structural constituent of skin epidermis + Anchoring of the basal body to the plasma membrane	1	-3.184439182281494	3.184439182281494	10	False
+GTCATGATCTCGTGAA-1-7	HCM	109	8	9	hexosyltransferase activity	2	-2.3631253242492676	2.3631253242492676	10	False
+GTCATGATCTCGTGAA-1-7	HCM	109	6	7	snRNA genes + 3'-5' exonuclease activity	3	2.0441534519195557	2.0441534519195557	8	False
+CTGCATCTCTGCTGAA-1-36	NF	110	36	37	phosphatidylinositol binding + phosphotyrosine residue binding	1	4.705465793609619	4.705465793609619	57	False
+CTGCATCTCTGCTGAA-1-36	NF	110	10	11	store-operated calcium entry + monoatomic cation channel activity	2	-3.6331124305725098	3.6331124305725098	12	False
+CTGCATCTCTGCTGAA-1-36	NF	110	29	30	Respiratory electron transport	3	3.072831869125366	3.072831869125366	23	False
+TCGTCCATCAGGACAG-1-2	HCM	111	10	11	store-operated calcium entry + monoatomic cation channel activity	1	-2.6767125129699707	2.6767125129699707	12	False
+TCGTCCATCAGGACAG-1-2	HCM	111	14	15	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	2	-2.6556246280670166	2.6556246280670166	14	False
+TCGTCCATCAGGACAG-1-2	HCM	111	46	47	segmentation + DNA-binding transcription repressor activity, RNA polymerase II-specific	3	-2.427605628967285	2.427605628967285	7	False
+TCGTCCATCAGGACAG-1-2	HCM	111	5	6	carboxylic acid transport + metal ion transmembrane transporter activity	4	2.2840137481689453	2.2840137481689453	26	False
+TCGTCCATCAGGACAG-1-2	HCM	111	42	43	keratin filament + GTPase activator activity	5	2.25226092338562	2.25226092338562	131	False
+TCGTCCATCAGGACAG-1-2	HCM	111	34	35	microtubule polymerization or depolymerization + centriolar satellite	6	-2.1331512928009033	2.1331512928009033	13	False
+TCGTCCATCAGGACAG-1-2	HCM	111	23	24	ubiquitin protein ligase activity	7	2.04017972946167	2.04017972946167	14	False
+TCGTCCATCAGGACAG-1-2	HCM	111	21	22	protein serine/threonine kinase activity + phosphate-containing compound metabolic process	8	-1.9943712949752808	1.9943712949752808	14	False
+AGGATAAGTTTGCCGG-1-36	NF	112	7	8	fatty acid metabolic process	1	-3.75008487701416	3.75008487701416	8	False
+AGGATAAGTTTGCCGG-1-36	NF	112	21	22	protein serine/threonine kinase activity + phosphate-containing compound metabolic process	2	-3.212690591812134	3.212690591812134	14	False
+AGGATAAGTTTGCCGG-1-36	NF	112	4	5	GTPase activator activity	3	-2.746457576751709	2.746457576751709	11	False
+AGGATAAGTTTGCCGG-1-36	NF	112	1	2	all-trans retinal binding	4	2.5521609783172607	2.5521609783172607	6	False
+GTCTACCGTTAAGACA-1-13	HCM	113	10	11	store-operated calcium entry + monoatomic cation channel activity	1	-3.553978681564331	3.553978681564331	12	False
+GTCTACCGTTAAGACA-1-13	HCM	113	45	46	DNA-binding transcription repressor activity, RNA polymerase II-specific + DNA-binding transcription activator activity, RNA polymerase II-specific	2	-3.388065814971924	3.388065814971924	44	False
+GTCTACCGTTAAGACA-1-13	HCM	113	42	43	keratin filament + GTPase activator activity	3	3.254392385482788	3.254392385482788	131	False
+GTCTACCGTTAAGACA-1-13	HCM	113	33	34	intracellular protein transport + translation factor activity, RNA binding	4	-2.975527286529541	2.975527286529541	9	False
+GTCTACCGTTAAGACA-1-13	HCM	113	8	9	hexosyltransferase activity	5	-2.9340603351593018	2.9340603351593018	10	False
+GTCTACCGTTAAGACA-1-13	HCM	113	49	50	structural constituent of skin epidermis + Anchoring of the basal body to the plasma membrane	6	2.325610876083374	2.325610876083374	10	False
+CCTTTGGAGCAGGTCA-1-9	HCM	114	49	50	structural constituent of skin epidermis + Anchoring of the basal body to the plasma membrane	1	3.594672441482544	3.594672441482544	10	False
+CCTTTGGAGCAGGTCA-1-9	HCM	114	17	18	steroid metabolic process	2	-3.0162413120269775	3.0162413120269775	10	False
+CCTTTGGAGCAGGTCA-1-9	HCM	114	14	15	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	3	-2.8237626552581787	2.8237626552581787	14	False
+CCTTTGGAGCAGGTCA-1-9	HCM	114	1	2	all-trans retinal binding	4	2.6916089057922363	2.6916089057922363	6	False
+CCTTTGGAGCAGGTCA-1-9	HCM	114	47	48	protein O-linked glycosylation via xylose + catalytic activity, acting on a tRNA	5	-2.5993666648864746	2.5993666648864746	16	False
+CCTTTGGAGCAGGTCA-1-9	HCM	114	33	34	intracellular protein transport + translation factor activity, RNA binding	6	-2.441558361053467	2.441558361053467	9	False
+TCTGGCTCAAACTGCT-1-70	DCM	115	0	1	Unresolved by selected gene-set libraries	1	-5.694390773773193	5.694390773773193	14	False
+CTACTATTCGAGTGGA-1-36	NF	116	14	15	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	1	-3.699418306350708	3.699418306350708	14	False
+CTACTATTCGAGTGGA-1-36	NF	116	10	11	store-operated calcium entry + monoatomic cation channel activity	2	-3.3879928588867188	3.3879928588867188	12	False
+CTACTATTCGAGTGGA-1-36	NF	116	2	3	regulation of innate immune response + defense response to Gram-negative bacterium	3	-3.090759515762329	3.090759515762329	12	False
+CTACTATTCGAGTGGA-1-36	NF	116	1	2	all-trans retinal binding	4	2.924602746963501	2.924602746963501	6	False
+CTACTATTCGAGTGGA-1-36	NF	116	48	49	cullin-RING ubiquitin ligase complex	5	2.782412528991699	2.782412528991699	18	False
+CTACTATTCGAGTGGA-1-36	NF	116	27	28	inositol phosphate phosphatase activity	6	2.550783634185791	2.550783634185791	13	False
+TGCACGGTCCAGGACC-1-59	HCM	117	29	30	Respiratory electron transport	1	3.0712790489196777	3.0712790489196777	23	False
+TGCACGGTCCAGGACC-1-59	HCM	117	27	28	inositol phosphate phosphatase activity	2	3.003741979598999	3.003741979598999	13	False
+TGCACGGTCCAGGACC-1-59	HCM	117	16	17	Unresolved by selected gene-set libraries	3	2.6030757427215576	2.6030757427215576	48	False
+TGCACGGTCCAGGACC-1-59	HCM	117	45	46	DNA-binding transcription repressor activity, RNA polymerase II-specific + DNA-binding transcription activator activity, RNA polymerase II-specific	4	2.486295700073242	2.486295700073242	44	False
+TGCACGGTCCAGGACC-1-59	HCM	117	9	10	Unresolved by selected gene-set libraries	5	2.4604406356811523	2.4604406356811523	11	False
+TGCACGGTCCAGGACC-1-59	HCM	117	14	15	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	6	-2.4078927040100098	2.4078927040100098	14	False
+TGCACGGTCCAGGACC-1-59	HCM	117	47	48	protein O-linked glycosylation via xylose + catalytic activity, acting on a tRNA	7	-2.38692307472229	2.38692307472229	16	False
+TGCACGGTCCAGGACC-1-59	HCM	117	7	8	fatty acid metabolic process	8	-2.2255520820617676	2.2255520820617676	8	False
+ACGGTTAGTAGTCACT-1-9	HCM	118	49	50	structural constituent of skin epidermis + Anchoring of the basal body to the plasma membrane	1	-3.5357866287231445	3.5357866287231445	10	False
+ACGGTTAGTAGTCACT-1-9	HCM	118	23	24	ubiquitin protein ligase activity	2	-2.6453754901885986	2.6453754901885986	14	False
+ACGGTTAGTAGTCACT-1-9	HCM	118	4	5	GTPase activator activity	3	-2.4783971309661865	2.4783971309661865	11	False
+TCGGGTGGTCGGTGTC-1-40	HCM	119	8	9	hexosyltransferase activity	1	-3.6659905910491943	3.6659905910491943	10	False
+TCGGGTGGTCGGTGTC-1-40	HCM	119	10	11	store-operated calcium entry + monoatomic cation channel activity	2	-3.268066883087158	3.268066883087158	12	False
+TCGGGTGGTCGGTGTC-1-40	HCM	119	9	10	Unresolved by selected gene-set libraries	3	2.973045587539673	2.973045587539673	11	False
+TCGGGTGGTCGGTGTC-1-40	HCM	119	42	43	keratin filament + GTPase activator activity	4	2.3255481719970703	2.3255481719970703	131	False
+GAAGCCCAGTCACGCC-1-65	HCM	120	15	16	Unresolved by selected gene-set libraries	1	-3.0009267330169678	3.0009267330169678	9	False
+GAAGCCCAGTCACGCC-1-65	HCM	120	37	38	choline transmembrane transporter activity	2	-2.9477627277374268	2.9477627277374268	205	False
+GAAGCCCAGTCACGCC-1-65	HCM	120	43	44	RNA catabolic process	3	2.7812583446502686	2.7812583446502686	25	False
+GAAGCCCAGTCACGCC-1-65	HCM	120	4	5	GTPase activator activity	4	-2.629781723022461	2.629781723022461	11	False
+GAAGCCCAGTCACGCC-1-65	HCM	120	11	12	Unresolved by selected gene-set libraries	5	2.526527166366577	2.526527166366577	10	False
+GAAGCCCAGTCACGCC-1-65	HCM	120	31	32	Unresolved by selected gene-set libraries	6	2.516146659851074	2.516146659851074	18	False
+GAAGCCCAGTCACGCC-1-65	HCM	120	33	34	intracellular protein transport + translation factor activity, RNA binding	7	-2.508272409439087	2.508272409439087	9	False
+GAAGCCCAGTCACGCC-1-65	HCM	120	12	13	structural constituent of eye lens + peptide antigen binding	8	-2.424483299255371	2.424483299255371	77	False
+GAAGCCCAGTCACGCC-1-65	HCM	120	49	50	structural constituent of skin epidermis + Anchoring of the basal body to the plasma membrane	9	-2.2892861366271973	2.2892861366271973	10	False
+GAAGCCCAGTCACGCC-1-65	HCM	120	2	3	regulation of innate immune response + defense response to Gram-negative bacterium	10	-2.096179962158203	2.096179962158203	12	False
+TTAATCCTCGGACTGC-1-7	HCM	121	32	33	Unresolved by selected gene-set libraries	1	-3.9180068969726562	3.9180068969726562	31	False
+TTAATCCTCGGACTGC-1-7	HCM	121	46	47	segmentation + DNA-binding transcription repressor activity, RNA polymerase II-specific	2	-3.4394497871398926	3.4394497871398926	7	False
+TTAATCCTCGGACTGC-1-7	HCM	121	0	1	Unresolved by selected gene-set libraries	3	-3.0180394649505615	3.0180394649505615	14	False
+TTAATCCTCGGACTGC-1-7	HCM	121	10	11	store-operated calcium entry + monoatomic cation channel activity	4	-3.009105682373047	3.009105682373047	12	False
+TTAATCCTCGGACTGC-1-7	HCM	121	33	34	intracellular protein transport + translation factor activity, RNA binding	5	-2.755120038986206	2.755120038986206	9	False
+TTAATCCTCGGACTGC-1-7	HCM	121	22	23	regulation of feeding behavior	6	-2.6190576553344727	2.6190576553344727	42	False
+TCTTCCTGTTTCCCAC-1-2	HCM	122	7	8	fatty acid metabolic process	1	-3.2107229232788086	3.2107229232788086	8	False
+TCTTCCTGTTTCCCAC-1-2	HCM	122	32	33	Unresolved by selected gene-set libraries	2	-2.8989875316619873	2.8989875316619873	31	False
+TCTTCCTGTTTCCCAC-1-2	HCM	122	36	37	phosphatidylinositol binding + phosphotyrosine residue binding	3	2.8248839378356934	2.8248839378356934	57	False
+TCTTCCTGTTTCCCAC-1-2	HCM	122	5	6	carboxylic acid transport + metal ion transmembrane transporter activity	4	-2.6344990730285645	2.6344990730285645	26	False
+TCTTCCTGTTTCCCAC-1-2	HCM	122	10	11	store-operated calcium entry + monoatomic cation channel activity	5	-2.604570150375366	2.604570150375366	12	False
+TCTTCCTGTTTCCCAC-1-2	HCM	122	3	4	serine-type endopeptidase activity + serine-type endopeptidase inhibitor activity	6	-2.598430633544922	2.598430633544922	16	False
+TCTTCCTGTTTCCCAC-1-2	HCM	122	0	1	Unresolved by selected gene-set libraries	7	-2.5897135734558105	2.5897135734558105	14	False
+TCTTCCTGTTTCCCAC-1-2	HCM	122	39	40	Mitochondrial ribosome-associated quality control + androgen biosynthetic process	8	-2.2858526706695557	2.2858526706695557	53	False
+TCTTCCTGTTTCCCAC-1-2	HCM	122	41	42	structural constituent of chromatin + endoplasmic reticulum to Golgi vesicle-mediated transport	9	2.1787304878234863	2.1787304878234863	9	False
+TGTTCTACACTACAGT-1-29	DCM	123	16	17	Unresolved by selected gene-set libraries	1	-3.597996473312378	3.597996473312378	48	False
+TGTTCTACACTACAGT-1-29	DCM	123	31	32	Unresolved by selected gene-set libraries	2	3.527017831802368	3.527017831802368	18	False
+TGTTCTACACTACAGT-1-29	DCM	123	3	4	serine-type endopeptidase activity + serine-type endopeptidase inhibitor activity	3	-3.3866138458251953	3.3866138458251953	16	False
+TGTTCTACACTACAGT-1-29	DCM	123	9	10	Unresolved by selected gene-set libraries	4	-3.2755727767944336	3.2755727767944336	11	False
+TGTTCTACACTACAGT-1-29	DCM	123	29	30	Respiratory electron transport	5	2.648381471633911	2.648381471633911	23	False
+TGTTCTACACTACAGT-1-29	DCM	123	4	5	GTPase activator activity	6	-2.6108152866363525	2.6108152866363525	11	False
+CCGATGGGTCGTTATG-1-23	DCM	124	10	11	store-operated calcium entry + monoatomic cation channel activity	1	-3.32222318649292	3.32222318649292	12	False
+CCGATGGGTCGTTATG-1-23	DCM	124	13	14	centriolar satellite	2	-3.2934281826019287	3.2934281826019287	77	False
+CCGATGGGTCGTTATG-1-23	DCM	124	32	33	Unresolved by selected gene-set libraries	3	-3.176086187362671	3.176086187362671	31	False
+CCGATGGGTCGTTATG-1-23	DCM	124	31	32	Unresolved by selected gene-set libraries	4	2.9684946537017822	2.9684946537017822	18	False
+CCGATGGGTCGTTATG-1-23	DCM	124	22	23	regulation of feeding behavior	5	-2.450376272201538	2.450376272201538	42	False
+CCGATGGGTCGTTATG-1-23	DCM	124	15	16	Unresolved by selected gene-set libraries	6	-2.416306734085083	2.416306734085083	9	False
+CCGATGGGTCGTTATG-1-23	DCM	124	3	4	serine-type endopeptidase activity + serine-type endopeptidase inhibitor activity	7	-2.3594202995300293	2.3594202995300293	16	False
+TCATTCAAGTCATCCA-1-45	HCM	125	42	43	keratin filament + GTPase activator activity	1	3.319885015487671	3.319885015487671	131	False
+TCATTCAAGTCATCCA-1-45	HCM	125	5	6	carboxylic acid transport + metal ion transmembrane transporter activity	2	3.305778741836548	3.305778741836548	26	False
+TCATTCAAGTCATCCA-1-45	HCM	125	29	30	Respiratory electron transport	3	2.8007283210754395	2.8007283210754395	23	False
+TCATTCAAGTCATCCA-1-45	HCM	125	8	9	hexosyltransferase activity	4	-2.442443370819092	2.442443370819092	10	False
+CGGGTGTTCTGGACTA-1-7	HCM	126	6	7	snRNA genes + 3'-5' exonuclease activity	1	-3.9738049507141113	3.9738049507141113	8	False
+CGGGTGTTCTGGACTA-1-7	HCM	126	7	8	fatty acid metabolic process	2	-3.0772454738616943	3.0772454738616943	8	False
+CGGGTGTTCTGGACTA-1-7	HCM	126	35	36	methyltransferase activity	3	-3.0097107887268066	3.0097107887268066	9	False
+CGGGTGTTCTGGACTA-1-7	HCM	126	31	32	Unresolved by selected gene-set libraries	4	-2.474370241165161	2.474370241165161	18	False
+ATTCACTAGGCCCAAA-1-14	NF	127	21	22	protein serine/threonine kinase activity + phosphate-containing compound metabolic process	1	-3.145618200302124	3.145618200302124	14	False
+ATTCACTAGGCCCAAA-1-14	NF	127	7	8	fatty acid metabolic process	2	-3.0395190715789795	3.0395190715789795	8	False
+ATTCACTAGGCCCAAA-1-14	NF	127	29	30	Respiratory electron transport	3	2.8119561672210693	2.8119561672210693	23	False
+ATTCACTAGGCCCAAA-1-14	NF	127	48	49	cullin-RING ubiquitin ligase complex	4	2.730950355529785	2.730950355529785	18	False
+ATTCACTAGGCCCAAA-1-14	NF	127	0	1	Unresolved by selected gene-set libraries	5	-2.6249098777770996	2.6249098777770996	14	False
+ATTCACTAGGCCCAAA-1-14	NF	127	12	13	structural constituent of eye lens + peptide antigen binding	6	-2.5880284309387207	2.5880284309387207	77	False
+ATTCACTAGGCCCAAA-1-14	NF	127	22	23	regulation of feeding behavior	7	-2.57817006111145	2.57817006111145	42	False
+ATTCACTAGGCCCAAA-1-14	NF	127	3	4	serine-type endopeptidase activity + serine-type endopeptidase inhibitor activity	8	-2.2818644046783447	2.2818644046783447	16	False
+ATTCACTAGGCCCAAA-1-14	NF	127	14	15	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	9	-2.250256061553955	2.250256061553955	14	False
+ATTCACTAGGCCCAAA-1-14	NF	127	26	27	detection of chemical stimulus	10	-2.2466001510620117	2.2466001510620117	343	False
+GTCCCATCACCTATCC-1-44	HCM	128	30	31	Chromatin organization + Epigenetic regulation of gene expression	1	-3.3038482666015625	3.3038482666015625	40	False
+GTCCCATCACCTATCC-1-44	HCM	128	35	36	methyltransferase activity	2	-2.759408950805664	2.759408950805664	9	False
+GTCCCATCACCTATCC-1-44	HCM	128	10	11	store-operated calcium entry + monoatomic cation channel activity	3	-2.588239908218384	2.588239908218384	12	False
+GTCCCATCACCTATCC-1-44	HCM	128	7	8	fatty acid metabolic process	4	-2.313836097717285	2.313836097717285	8	False
+GTCCCATCACCTATCC-1-44	HCM	128	46	47	segmentation + DNA-binding transcription repressor activity, RNA polymerase II-specific	5	-2.2076187133789062	2.2076187133789062	7	False
+AGAACAACACATATGC-1-43	HCM	129	10	11	store-operated calcium entry + monoatomic cation channel activity	1	-3.6896350383758545	3.6896350383758545	12	False
+AGAACAACACATATGC-1-43	HCM	129	17	18	steroid metabolic process	2	-2.746901512145996	2.746901512145996	10	False
+AGAACAACACATATGC-1-43	HCM	129	15	16	Unresolved by selected gene-set libraries	3	-2.573215961456299	2.573215961456299	9	False
+TCCTCCCCAGCACAGA-1-14	NF	130	14	15	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	1	-4.350942134857178	4.350942134857178	14	False
+TCCTCCCCAGCACAGA-1-14	NF	130	29	30	Respiratory electron transport	2	3.3972668647766113	3.3972668647766113	23	False
+TCCTCCCCAGCACAGA-1-14	NF	130	2	3	regulation of innate immune response + defense response to Gram-negative bacterium	3	-3.2336390018463135	3.2336390018463135	12	False
+TCCTCCCCAGCACAGA-1-14	NF	130	32	33	Unresolved by selected gene-set libraries	4	-3.1845312118530273	3.1845312118530273	31	False
+TCCTCCCCAGCACAGA-1-14	NF	130	49	50	structural constituent of skin epidermis + Anchoring of the basal body to the plasma membrane	5	3.163381338119507	3.163381338119507	10	False
+TCCTCCCCAGCACAGA-1-14	NF	130	4	5	GTPase activator activity	6	-3.0598843097686768	3.0598843097686768	11	False
+CTCAAGACAACGTATC-1-30	HCM	131	49	50	structural constituent of skin epidermis + Anchoring of the basal body to the plasma membrane	1	3.2853150367736816	3.2853150367736816	10	False
+CTCAAGACAACGTATC-1-30	HCM	131	35	36	methyltransferase activity	2	-3.045546054840088	3.045546054840088	9	False
+CTCAAGACAACGTATC-1-30	HCM	131	40	41	GTPase regulator activity	3	-2.5374698638916016	2.5374698638916016	18	False
+CTCAAGACAACGTATC-1-30	HCM	131	41	42	structural constituent of chromatin + endoplasmic reticulum to Golgi vesicle-mediated transport	4	2.0352509021759033	2.0352509021759033	9	False
+GCGTGCATCCTCTTTC-1-9	HCM	132	8	9	hexosyltransferase activity	1	-4.428056240081787	4.428056240081787	10	False
+GCGTGCATCCTCTTTC-1-9	HCM	132	45	46	DNA-binding transcription repressor activity, RNA polymerase II-specific + DNA-binding transcription activator activity, RNA polymerase II-specific	2	-4.118292808532715	4.118292808532715	44	False
+GCGTGCATCCTCTTTC-1-9	HCM	132	19	20	sperm flagellum	3	-3.8805148601531982	3.8805148601531982	17	False
+GCGTGCATCCTCTTTC-1-9	HCM	132	46	47	segmentation + DNA-binding transcription repressor activity, RNA polymerase II-specific	4	-3.374164581298828	3.374164581298828	7	False
+GCGTGCATCCTCTTTC-1-9	HCM	132	3	4	serine-type endopeptidase activity + serine-type endopeptidase inhibitor activity	5	-3.16668438911438	3.16668438911438	16	False
+GCGTGCATCCTCTTTC-1-9	HCM	132	6	7	snRNA genes + 3'-5' exonuclease activity	6	3.0936758518218994	3.0936758518218994	8	False
+ATGATCGTCACTCTTA-1-71	HCM	133	5	6	carboxylic acid transport + metal ion transmembrane transporter activity	1	3.2802810668945312	3.2802810668945312	26	False
+ATGATCGTCACTCTTA-1-71	HCM	133	15	16	Unresolved by selected gene-set libraries	2	-2.6457958221435547	2.6457958221435547	9	False
+ATGATCGTCACTCTTA-1-71	HCM	133	30	31	Chromatin organization + Epigenetic regulation of gene expression	3	-2.449738025665283	2.449738025665283	40	False
+ATGATCGTCACTCTTA-1-71	HCM	133	45	46	DNA-binding transcription repressor activity, RNA polymerase II-specific + DNA-binding transcription activator activity, RNA polymerase II-specific	4	-2.0517642498016357	2.0517642498016357	44	False
+CACTAAGGTTGCTCCT-1-42	HCM	134	10	11	store-operated calcium entry + monoatomic cation channel activity	1	-4.263003349304199	4.263003349304199	12	False
+CACTAAGGTTGCTCCT-1-42	HCM	134	49	50	structural constituent of skin epidermis + Anchoring of the basal body to the plasma membrane	2	2.6737136840820312	2.6737136840820312	10	False
+GATCAGTCATGTTACG-1-48	HCM	135	25	26	snoRNA genes	1	-3.110504388809204	3.110504388809204	14	False
+GATCAGTCATGTTACG-1-48	HCM	135	27	28	inositol phosphate phosphatase activity	2	2.9247469902038574	2.9247469902038574	13	False
+GATCAGTCATGTTACG-1-48	HCM	135	38	39	Unresolved by selected gene-set libraries	3	2.7687013149261475	2.7687013149261475	14	False
+GATCAGTCATGTTACG-1-48	HCM	135	9	10	Unresolved by selected gene-set libraries	4	-2.696355104446411	2.696355104446411	11	False
+GATCAGTCATGTTACG-1-48	HCM	135	10	11	store-operated calcium entry + monoatomic cation channel activity	5	-2.561657190322876	2.561657190322876	12	False
+GATCAGTCATGTTACG-1-48	HCM	135	49	50	structural constituent of skin epidermis + Anchoring of the basal body to the plasma membrane	6	-2.5573463439941406	2.5573463439941406	10	False
+GATCAGTCATGTTACG-1-48	HCM	135	26	27	detection of chemical stimulus	7	-2.502873659133911	2.502873659133911	343	False
+GATCAGTCATGTTACG-1-48	HCM	135	23	24	ubiquitin protein ligase activity	8	-2.375272512435913	2.375272512435913	14	False
+GATCAGTCATGTTACG-1-48	HCM	135	2	3	regulation of innate immune response + defense response to Gram-negative bacterium	9	-2.338804006576538	2.338804006576538	12	False
+GATCAGTCATGTTACG-1-48	HCM	135	15	16	Unresolved by selected gene-set libraries	10	2.2458248138427734	2.2458248138427734	9	False
+GATCAGTCATGTTACG-1-48	HCM	135	46	47	segmentation + DNA-binding transcription repressor activity, RNA polymerase II-specific	11	-2.1952297687530518	2.1952297687530518	7	False
+ATTTCTGCAGGTGAGT-1-48	HCM	136	14	15	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	1	-3.108860492706299	3.108860492706299	14	False
+ATTTCTGCAGGTGAGT-1-48	HCM	136	27	28	inositol phosphate phosphatase activity	2	2.757032632827759	2.757032632827759	13	False
+ATTTCTGCAGGTGAGT-1-48	HCM	136	39	40	Mitochondrial ribosome-associated quality control + androgen biosynthetic process	3	-2.570746660232544	2.570746660232544	53	False
+ATTTCTGCAGGTGAGT-1-48	HCM	136	11	12	Unresolved by selected gene-set libraries	4	2.480736017227173	2.480736017227173	10	False
+ATTTCTGCAGGTGAGT-1-48	HCM	136	16	17	Unresolved by selected gene-set libraries	5	2.4390475749969482	2.4390475749969482	48	False
+ATTTCTGCAGGTGAGT-1-48	HCM	136	32	33	Unresolved by selected gene-set libraries	6	-2.3984992504119873	2.3984992504119873	31	False
+ATTTCTGCAGGTGAGT-1-48	HCM	136	10	11	store-operated calcium entry + monoatomic cation channel activity	7	-2.2306926250457764	2.2306926250457764	12	False
+ATTTCTGCAGGTGAGT-1-48	HCM	136	29	30	Respiratory electron transport	8	2.2161710262298584	2.2161710262298584	23	False
+ATTTCTGCAGGTGAGT-1-48	HCM	136	38	39	Unresolved by selected gene-set libraries	9	2.202111005783081	2.202111005783081	14	False
+ACTTTGTCAAATCGGG-1-59	HCM	137	34	35	microtubule polymerization or depolymerization + centriolar satellite	1	-3.904550790786743	3.904550790786743	13	False
+ACTTTGTCAAATCGGG-1-59	HCM	137	16	17	Unresolved by selected gene-set libraries	2	3.4937973022460938	3.4937973022460938	48	False
+ACTTTGTCAAATCGGG-1-59	HCM	137	27	28	inositol phosphate phosphatase activity	3	3.071242332458496	3.071242332458496	13	False
+ACTTTGTCAAATCGGG-1-59	HCM	137	14	15	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	4	-2.965207815170288	2.965207815170288	14	False
+ACTTTGTCAAATCGGG-1-59	HCM	137	17	18	steroid metabolic process	5	-2.829535722732544	2.829535722732544	10	False
+ACTTTGTCAAATCGGG-1-59	HCM	137	2	3	regulation of innate immune response + defense response to Gram-negative bacterium	6	-2.6647603511810303	2.6647603511810303	12	False
+CCTTCAGAGCTTCTAG-1-12	NF	138	17	18	steroid metabolic process	1	-3.7288360595703125	3.7288360595703125	10	False
+CCTTCAGAGCTTCTAG-1-12	NF	138	39	40	Mitochondrial ribosome-associated quality control + androgen biosynthetic process	2	3.344803810119629	3.344803810119629	53	False
+CCTTCAGAGCTTCTAG-1-12	NF	138	5	6	carboxylic acid transport + metal ion transmembrane transporter activity	3	2.777360677719116	2.777360677719116	26	False
+CCTTCAGAGCTTCTAG-1-12	NF	138	41	42	structural constituent of chromatin + endoplasmic reticulum to Golgi vesicle-mediated transport	4	2.4437038898468018	2.4437038898468018	9	False
+GCAACCGCATTGAGCT-1-71	HCM	139	46	47	segmentation + DNA-binding transcription repressor activity, RNA polymerase II-specific	1	-3.6835453510284424	3.6835453510284424	7	False
+GCAACCGCATTGAGCT-1-71	HCM	139	10	11	store-operated calcium entry + monoatomic cation channel activity	2	-3.0743632316589355	3.0743632316589355	12	False
+GCAACCGCATTGAGCT-1-71	HCM	139	15	16	Unresolved by selected gene-set libraries	3	-3.040670871734619	3.040670871734619	9	False
+GCAACCGCATTGAGCT-1-71	HCM	139	29	30	Respiratory electron transport	4	2.979917526245117	2.979917526245117	23	False
+GCAACCGCATTGAGCT-1-71	HCM	139	27	28	inositol phosphate phosphatase activity	5	2.9136085510253906	2.9136085510253906	13	False
+GCAACCGCATTGAGCT-1-71	HCM	139	3	4	serine-type endopeptidase activity + serine-type endopeptidase inhibitor activity	6	-2.295497179031372	2.295497179031372	16	False
+GCATTAGAGTGAGTGC-1-70	DCM	140	36	37	phosphatidylinositol binding + phosphotyrosine residue binding	1	2.7106754779815674	2.7106754779815674	57	False
+GCATTAGAGTGAGTGC-1-70	DCM	140	14	15	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	2	-2.6061978340148926	2.6061978340148926	14	False
+GCATTAGAGTGAGTGC-1-70	DCM	140	34	35	microtubule polymerization or depolymerization + centriolar satellite	3	-2.1407272815704346	2.1407272815704346	13	False
+GCATTAGAGTGAGTGC-1-70	DCM	140	21	22	protein serine/threonine kinase activity + phosphate-containing compound metabolic process	4	-1.923874020576477	1.923874020576477	14	False
+CCACTTGAGACTCTTG-1-5	NF	141	49	50	structural constituent of skin epidermis + Anchoring of the basal body to the plasma membrane	1	-3.2848100662231445	3.2848100662231445	10	False
+CCACTTGAGACTCTTG-1-5	NF	141	19	20	sperm flagellum	2	-3.0994362831115723	3.0994362831115723	17	False
+CCACTTGAGACTCTTG-1-5	NF	141	20	21	immunoglobulin complex + peptide antigen binding	3	2.9365522861480713	2.9365522861480713	125	False
+CCACTTGAGACTCTTG-1-5	NF	141	12	13	structural constituent of eye lens + peptide antigen binding	4	-2.923868417739868	2.923868417739868	77	False
+CCACTTGAGACTCTTG-1-5	NF	141	41	42	structural constituent of chromatin + endoplasmic reticulum to Golgi vesicle-mediated transport	5	2.7739973068237305	2.7739973068237305	9	False
+CCACTTGAGACTCTTG-1-5	NF	141	37	38	choline transmembrane transporter activity	6	-2.7412610054016113	2.7412610054016113	205	False
+CCACTTGAGACTCTTG-1-5	NF	141	35	36	methyltransferase activity	7	-2.6104636192321777	2.6104636192321777	9	False
+CCACTTGAGACTCTTG-1-5	NF	141	48	49	cullin-RING ubiquitin ligase complex	8	2.604102373123169	2.604102373123169	18	False
+CCACTTGAGACTCTTG-1-5	NF	141	21	22	protein serine/threonine kinase activity + phosphate-containing compound metabolic process	9	-2.037248134613037	2.037248134613037	14	False
+CATTGAGGTACAAGCG-1-43	HCM	142	6	7	snRNA genes + 3'-5' exonuclease activity	1	3.384622812271118	3.384622812271118	8	False
+CATTGAGGTACAAGCG-1-43	HCM	142	16	17	Unresolved by selected gene-set libraries	2	-2.9820618629455566	2.9820618629455566	48	False
+CATTGAGGTACAAGCG-1-43	HCM	142	43	44	RNA catabolic process	3	-2.064116954803467	2.064116954803467	25	False
+CCACCATAGGAGATAG-1-70	DCM	143	29	30	Respiratory electron transport	1	3.0888772010803223	3.0888772010803223	23	False
+CCACCATAGGAGATAG-1-70	DCM	143	30	31	Chromatin organization + Epigenetic regulation of gene expression	2	2.751188039779663	2.751188039779663	40	False
+CCACCATAGGAGATAG-1-70	DCM	143	35	36	methyltransferase activity	3	-2.3226046562194824	2.3226046562194824	9	False
+CCACCATAGGAGATAG-1-70	DCM	143	9	10	Unresolved by selected gene-set libraries	4	-2.0605878829956055	2.0605878829956055	11	False
+CTGCGAGAGGACGCAT-1-36	NF	144	19	20	sperm flagellum	1	-4.2763471603393555	4.2763471603393555	17	False
+CTGCGAGAGGACGCAT-1-36	NF	144	25	26	snoRNA genes	2	-3.3007969856262207	3.3007969856262207	14	False
+CTGCGAGAGGACGCAT-1-36	NF	144	3	4	serine-type endopeptidase activity + serine-type endopeptidase inhibitor activity	3	-3.188427686691284	3.188427686691284	16	False
+CTGCGAGAGGACGCAT-1-36	NF	144	47	48	protein O-linked glycosylation via xylose + catalytic activity, acting on a tRNA	4	-3.020331621170044	3.020331621170044	16	False
+CTGCGAGAGGACGCAT-1-36	NF	144	32	33	Unresolved by selected gene-set libraries	5	-2.9983887672424316	2.9983887672424316	31	False
+CAGATTGTCCGACGGT-1-67	DCM	145	37	38	choline transmembrane transporter activity	1	-3.290120840072632	3.290120840072632	205	False
+CAGATTGTCCGACGGT-1-67	DCM	145	5	6	carboxylic acid transport + metal ion transmembrane transporter activity	2	2.550084352493286	2.550084352493286	26	False
+CAGATTGTCCGACGGT-1-67	DCM	145	10	11	store-operated calcium entry + monoatomic cation channel activity	3	-2.5239932537078857	2.5239932537078857	12	False
+CAGATTGTCCGACGGT-1-67	DCM	145	36	37	phosphatidylinositol binding + phosphotyrosine residue binding	4	-2.1117444038391113	2.1117444038391113	57	False
+TGTACAGGTGGCTTAT-1-65	HCM	146	5	6	carboxylic acid transport + metal ion transmembrane transporter activity	1	-2.940387725830078	2.940387725830078	26	False
+TGTACAGGTGGCTTAT-1-65	HCM	146	39	40	Mitochondrial ribosome-associated quality control + androgen biosynthetic process	2	2.477764368057251	2.477764368057251	53	False
+TGTACAGGTGGCTTAT-1-65	HCM	146	14	15	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	3	-2.406503200531006	2.406503200531006	14	False
+TGTACAGGTGGCTTAT-1-65	HCM	146	8	9	hexosyltransferase activity	4	-2.3999717235565186	2.3999717235565186	10	False
+TGTACAGGTGGCTTAT-1-65	HCM	146	19	20	sperm flagellum	5	-2.110564947128296	2.110564947128296	17	False
+TGTACAGGTGGCTTAT-1-65	HCM	146	38	39	Unresolved by selected gene-set libraries	6	2.0547690391540527	2.0547690391540527	14	False
+TGTACAGGTGGCTTAT-1-65	HCM	146	27	28	inositol phosphate phosphatase activity	7	2.041141986846924	2.041141986846924	13	False
+CTCCATGTCCCAAGTA-1-61	HCM	147	45	46	DNA-binding transcription repressor activity, RNA polymerase II-specific + DNA-binding transcription activator activity, RNA polymerase II-specific	1	-3.337235450744629	3.337235450744629	44	False
+CTCCATGTCCCAAGTA-1-61	HCM	147	37	38	choline transmembrane transporter activity	2	-3.0099289417266846	3.0099289417266846	205	False
+CTCCATGTCCCAAGTA-1-61	HCM	147	10	11	store-operated calcium entry + monoatomic cation channel activity	3	-2.659087896347046	2.659087896347046	12	False
+CTCCATGTCCCAAGTA-1-61	HCM	147	48	49	cullin-RING ubiquitin ligase complex	4	2.5274243354797363	2.5274243354797363	18	False
+CTCCATGTCCCAAGTA-1-61	HCM	147	29	30	Respiratory electron transport	5	2.450167179107666	2.450167179107666	23	False
+CTCCATGTCCCAAGTA-1-61	HCM	147	14	15	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	6	2.356964349746704	2.356964349746704	14	False
+CTCCATGTCCCAAGTA-1-61	HCM	147	16	17	Unresolved by selected gene-set libraries	7	-2.324585437774658	2.324585437774658	48	False
+AGAACAAGTTTGGGAG-1-9	HCM	148	8	9	hexosyltransferase activity	1	-4.987901210784912	4.987901210784912	10	False
+AGAACAAGTTTGGGAG-1-9	HCM	148	47	48	protein O-linked glycosylation via xylose + catalytic activity, acting on a tRNA	2	-3.156566858291626	3.156566858291626	16	False
+CCTCAACTCCTCTTTC-1-53	HCM	149	39	40	Mitochondrial ribosome-associated quality control + androgen biosynthetic process	1	-4.138268947601318	4.138268947601318	53	False
+CCTCAACTCCTCTTTC-1-53	HCM	149	6	7	snRNA genes + 3'-5' exonuclease activity	2	-2.9611456394195557	2.9611456394195557	8	False
+CGGAACCAGGTCCTGC-1-14	NF	150	37	38	choline transmembrane transporter activity	1	-3.149275064468384	3.149275064468384	205	False
+CGGAACCAGGTCCTGC-1-14	NF	150	18	19	DNA recombination + regulation of double-strand break repair via nonhomologous end joining	2	-2.9222373962402344	2.9222373962402344	12	False
+CGGAACCAGGTCCTGC-1-14	NF	150	14	15	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	3	-2.854262113571167	2.854262113571167	14	False
+CGGAACCAGGTCCTGC-1-14	NF	150	15	16	Unresolved by selected gene-set libraries	4	2.821408987045288	2.821408987045288	9	False
+CGGAACCAGGTCCTGC-1-14	NF	150	23	24	ubiquitin protein ligase activity	5	-2.8034937381744385	2.8034937381744385	14	False
+CGGAACCAGGTCCTGC-1-14	NF	150	16	17	Unresolved by selected gene-set libraries	6	-2.7792904376983643	2.7792904376983643	48	False
+CGGAACCAGGTCCTGC-1-14	NF	150	2	3	regulation of innate immune response + defense response to Gram-negative bacterium	7	-2.5543713569641113	2.5543713569641113	12	False
+CGGAACCAGGTCCTGC-1-14	NF	150	48	49	cullin-RING ubiquitin ligase complex	8	2.5210745334625244	2.5210745334625244	18	False
+CGGAACCAGGTCCTGC-1-14	NF	150	1	2	all-trans retinal binding	9	2.314152479171753	2.314152479171753	6	False
+CGGAACCAGGTCCTGC-1-14	NF	150	0	1	Unresolved by selected gene-set libraries	10	-2.20641827583313	2.20641827583313	14	False
+CACCGTTTCGTCCTTG-1-22	HCM	151	10	11	store-operated calcium entry + monoatomic cation channel activity	1	-3.902637243270874	3.902637243270874	12	False
+CACCGTTTCGTCCTTG-1-22	HCM	151	1	2	all-trans retinal binding	2	3.4192512035369873	3.4192512035369873	6	False
+CACCGTTTCGTCCTTG-1-22	HCM	151	27	28	inositol phosphate phosphatase activity	3	3.325167655944824	3.325167655944824	13	False
+CACCGTTTCGTCCTTG-1-22	HCM	151	33	34	intracellular protein transport + translation factor activity, RNA binding	4	-3.226536273956299	3.226536273956299	9	False
+CACCGTTTCGTCCTTG-1-22	HCM	151	14	15	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	5	-2.968383550643921	2.968383550643921	14	False
+CACCGTTTCGTCCTTG-1-22	HCM	151	26	27	detection of chemical stimulus	6	-2.8467650413513184	2.8467650413513184	343	False
+CACCGTTTCGTCCTTG-1-22	HCM	151	38	39	Unresolved by selected gene-set libraries	7	2.7271997928619385	2.7271997928619385	14	False
+CACCGTTTCGTCCTTG-1-22	HCM	151	44	45	mitotic cell cycle process + fibrillar center	8	-2.684265375137329	2.684265375137329	50	False
+GGTTGTAAGAGCAACC-1-19	HCM	152	36	37	phosphatidylinositol binding + phosphotyrosine residue binding	1	3.194643259048462	3.194643259048462	57	False
+GGTTGTAAGAGCAACC-1-19	HCM	152	45	46	DNA-binding transcription repressor activity, RNA polymerase II-specific + DNA-binding transcription activator activity, RNA polymerase II-specific	2	-2.993950128555298	2.993950128555298	44	False
+GGTTGTAAGAGCAACC-1-19	HCM	152	15	16	Unresolved by selected gene-set libraries	3	-2.630707025527954	2.630707025527954	9	False
+GGTTGTAAGAGCAACC-1-19	HCM	152	17	18	steroid metabolic process	4	1.9327512979507446	1.9327512979507446	10	False
+GCCAGTGAGGATTTCC-1-48	HCM	153	43	44	RNA catabolic process	1	-2.8190672397613525	2.8190672397613525	25	False
+GCCAGTGAGGATTTCC-1-48	HCM	153	4	5	GTPase activator activity	2	-2.3323123455047607	2.3323123455047607	11	False
+GCCAGTGAGGATTTCC-1-48	HCM	153	1	2	all-trans retinal binding	3	2.0934293270111084	2.0934293270111084	6	False
+GCCAGTGAGGATTTCC-1-48	HCM	153	0	1	Unresolved by selected gene-set libraries	4	-2.0863614082336426	2.0863614082336426	14	False
+GCCAGTGAGGATTTCC-1-48	HCM	153	40	41	GTPase regulator activity	5	1.9814602136611938	1.9814602136611938	18	False
+GCCAGTGAGGATTTCC-1-48	HCM	153	42	43	keratin filament + GTPase activator activity	6	-1.877881407737732	1.877881407737732	131	False
+GCACTAACATTCAGCA-1-57	HCM	154	46	47	segmentation + DNA-binding transcription repressor activity, RNA polymerase II-specific	1	-3.3642964363098145	3.3642964363098145	7	False
+GCACTAACATTCAGCA-1-57	HCM	154	45	46	DNA-binding transcription repressor activity, RNA polymerase II-specific + DNA-binding transcription activator activity, RNA polymerase II-specific	2	-3.3091535568237305	3.3091535568237305	44	False
+GCACTAACATTCAGCA-1-57	HCM	154	27	28	inositol phosphate phosphatase activity	3	3.002981424331665	3.002981424331665	13	False
+GCACTAACATTCAGCA-1-57	HCM	154	8	9	hexosyltransferase activity	4	-2.787104368209839	2.787104368209839	10	False
+GCACTAACATTCAGCA-1-57	HCM	154	10	11	store-operated calcium entry + monoatomic cation channel activity	5	-2.7850396633148193	2.7850396633148193	12	False
+GCACTAACATTCAGCA-1-57	HCM	154	3	4	serine-type endopeptidase activity + serine-type endopeptidase inhibitor activity	6	-2.5553135871887207	2.5553135871887207	16	False
+GCACTAACATTCAGCA-1-57	HCM	154	16	17	Unresolved by selected gene-set libraries	7	-2.47613787651062	2.47613787651062	48	False
+GCACTAACATTCAGCA-1-57	HCM	154	33	34	intracellular protein transport + translation factor activity, RNA binding	8	-2.324406623840332	2.324406623840332	9	False
+TAAGCGTTCGGACTTA-1-65	HCM	155	8	9	hexosyltransferase activity	1	-3.56620717048645	3.56620717048645	10	False
+TAAGCGTTCGGACTTA-1-65	HCM	155	0	1	Unresolved by selected gene-set libraries	2	-2.9128289222717285	2.9128289222717285	14	False
+TAAGCGTTCGGACTTA-1-65	HCM	155	46	47	segmentation + DNA-binding transcription repressor activity, RNA polymerase II-specific	3	-2.820667028427124	2.820667028427124	7	False
+TAAGCGTTCGGACTTA-1-65	HCM	155	10	11	store-operated calcium entry + monoatomic cation channel activity	4	-2.316335678100586	2.316335678100586	12	False
+TGTTGGAAGTGCAGGT-1-48	HCM	156	1	2	all-trans retinal binding	1	2.6474039554595947	2.6474039554595947	6	False
+TGTTGGAAGTGCAGGT-1-48	HCM	156	41	42	structural constituent of chromatin + endoplasmic reticulum to Golgi vesicle-mediated transport	2	2.3439688682556152	2.3439688682556152	9	False
+TGTTGGAAGTGCAGGT-1-48	HCM	156	14	15	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	3	2.24137282371521	2.24137282371521	14	False
+TGTTGGAAGTGCAGGT-1-48	HCM	156	37	38	choline transmembrane transporter activity	4	-1.9833579063415527	1.9833579063415527	205	False
+TGTTGGAAGTGCAGGT-1-48	HCM	156	46	47	segmentation + DNA-binding transcription repressor activity, RNA polymerase II-specific	5	-1.8436927795410156	1.8436927795410156	7	False
+TGTTGGAAGTGCAGGT-1-48	HCM	156	29	30	Respiratory electron transport	6	1.7973380088806152	1.7973380088806152	23	False
+ACCAACATCGTGCATA-1-64	HCM	157	30	31	Chromatin organization + Epigenetic regulation of gene expression	1	-3.246609926223755	3.246609926223755	40	False
+ACCAACATCGTGCATA-1-64	HCM	157	45	46	DNA-binding transcription repressor activity, RNA polymerase II-specific + DNA-binding transcription activator activity, RNA polymerase II-specific	2	-3.0050675868988037	3.0050675868988037	44	False
+ACCAACATCGTGCATA-1-64	HCM	157	40	41	GTPase regulator activity	3	-2.8823137283325195	2.8823137283325195	18	False
+ACCAACATCGTGCATA-1-64	HCM	157	39	40	Mitochondrial ribosome-associated quality control + androgen biosynthetic process	4	2.6485536098480225	2.6485536098480225	53	False
+ACCAACATCGTGCATA-1-64	HCM	157	0	1	Unresolved by selected gene-set libraries	5	-2.4682669639587402	2.4682669639587402	14	False
+ACCAACATCGTGCATA-1-64	HCM	157	36	37	phosphatidylinositol binding + phosphotyrosine residue binding	6	2.3645567893981934	2.3645567893981934	57	False
+ACCAACATCGTGCATA-1-64	HCM	157	41	42	structural constituent of chromatin + endoplasmic reticulum to Golgi vesicle-mediated transport	7	-2.273953437805176	2.273953437805176	9	False
+CCTCTCCTCACTGTCC-1-14	NF	158	8	9	hexosyltransferase activity	1	-3.2069239616394043	3.2069239616394043	10	False
+CCTCTCCTCACTGTCC-1-14	NF	158	3	4	serine-type endopeptidase activity + serine-type endopeptidase inhibitor activity	2	-3.1370224952697754	3.1370224952697754	16	False
+CCTCTCCTCACTGTCC-1-14	NF	158	21	22	protein serine/threonine kinase activity + phosphate-containing compound metabolic process	3	-2.909431219100952	2.909431219100952	14	False
+CCTCTCCTCACTGTCC-1-14	NF	158	6	7	snRNA genes + 3'-5' exonuclease activity	4	-2.8893637657165527	2.8893637657165527	8	False
+CCTCTCCTCACTGTCC-1-14	NF	158	23	24	ubiquitin protein ligase activity	5	-2.790785312652588	2.790785312652588	14	False
+CCTCTCCTCACTGTCC-1-14	NF	158	11	12	Unresolved by selected gene-set libraries	6	2.654684066772461	2.654684066772461	10	False
+CCTCTCCTCACTGTCC-1-14	NF	158	25	26	snoRNA genes	7	-2.4875333309173584	2.4875333309173584	14	False
+CCTCTCCTCACTGTCC-1-14	NF	158	14	15	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	8	-2.4061191082000732	2.4061191082000732	14	False
+CCTCTCCTCACTGTCC-1-14	NF	158	20	21	immunoglobulin complex + peptide antigen binding	9	2.312878131866455	2.312878131866455	125	False
+GGGCTACTCTAAGCCA-1-35	NF	159	15	16	Unresolved by selected gene-set libraries	1	-3.0502872467041016	3.0502872467041016	9	False
+GGGCTACTCTAAGCCA-1-35	NF	159	7	8	fatty acid metabolic process	2	-2.845024824142456	2.845024824142456	8	False
+GGGCTACTCTAAGCCA-1-35	NF	159	18	19	DNA recombination + regulation of double-strand break repair via nonhomologous end joining	3	-2.677335262298584	2.677335262298584	12	False
+GGGCTACTCTAAGCCA-1-35	NF	159	34	35	microtubule polymerization or depolymerization + centriolar satellite	4	-2.533439874649048	2.533439874649048	13	False
+GGGCTACTCTAAGCCA-1-35	NF	159	14	15	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	5	-2.239870548248291	2.239870548248291	14	False
+GGGCTACTCTAAGCCA-1-35	NF	159	35	36	methyltransferase activity	6	-2.0099852085113525	2.0099852085113525	9	False

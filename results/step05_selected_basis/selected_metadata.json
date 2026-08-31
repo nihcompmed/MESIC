@@ -1,0 +1,19 @@
+{
+  "model": "pubmedbert_clean",
+  "method": "rosspca",
+  "embedding_path": "results/step02_pubmedbert_embedding/genespar_2026_summary_only_external_download_cleaned_n21788_pubmedbert_dense.npz",
+  "embedding_key": "embeddings",
+  "n_genes": 21788,
+  "embedding_dim": 768,
+  "k": 50,
+  "k_source": "Step03 cleaned PubMedBERT Horn result",
+  "init": "random_normalized",
+  "seed": 21,
+  "lambda_score": 1.0,
+  "lambda_ortho": 0.1,
+  "total_steps": 5000,
+  "batch_size": null,
+  "subsample_fraction": 0.05,
+  "pca_recon_loss": 0.24508090210239214,
+  "fit_elapsed_seconds": 677.4124686717987
+}

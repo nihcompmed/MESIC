@@ -1,0 +1,128 @@
+{
+  "core_genes_tsv": "results/step06_component_core_genes/selected_component_core_genes_long.tsv",
+  "core_overlap_zero_flag_counts": {
+    "False": 49,
+    "True": 1
+  },
+  "drop_zero_core_overlap": false,
+  "dropped_component_1based": [],
+  "dropped_component_codes": [],
+  "dropped_due_zero_core_overlap": 0,
+  "generated_npz": {
+    "arrays": {
+      "X_leiden": {
+        "dtype": "float32",
+        "max": 6.608378887176514,
+        "median": 0.03192703053355217,
+        "min": -7.039699554443359,
+        "shape": [
+          15846,
+          50
+        ]
+      },
+      "Z_cell": {
+        "dtype": "float32",
+        "max": 480.80230712890625,
+        "median": 11.619482040405273,
+        "min": -745.9425659179688,
+        "shape": [
+          15846,
+          50
+        ]
+      },
+      "cell_ids": {
+        "dtype": "<U21",
+        "shape": [
+          15846
+        ]
+      },
+      "matched_genes": {
+        "dtype": "<U13",
+        "shape": [
+          18558
+        ]
+      },
+      "z_standardize_mean": {
+        "dtype": "float64",
+        "max": 267.192100112728,
+        "median": 12.555172253647296,
+        "min": -455.0648775938478,
+        "shape": [
+          50
+        ]
+      },
+      "z_standardize_sd": {
+        "dtype": "float64",
+        "max": 102.30595240276185,
+        "median": 10.77189796887055,
+        "min": 3.564030673449597,
+        "shape": [
+          50
+        ]
+      }
+    },
+    "bytes": 13313988,
+    "path": "results/step09_expression_projection/cardiomyocyte/z_cell_k50_ls1_seed021.npz",
+    "sha256": "91a5b1b35b8fa8fbcaa8e8a6c9a326f3d5bab300179a3ee61038cb7caba49e90",
+    "tracked_by_git": false
+  },
+  "input_format": "h5ad",
+  "input_label": "external_artifacts/cardiomyocyte/sample_heart_data.h5ad",
+  "input_matrix_shape": [
+    15846,
+    36601
+  ],
+  "match_order": "p",
+  "n_cells": 15846,
+  "n_components_with_sd_lt_1e-6": 0,
+  "n_input_duplicate_gene_symbols": 0,
+  "n_input_genes": 36601,
+  "n_matched_genes": 18558,
+  "n_p_duplicate_gene_symbols": 0,
+  "n_p_genes": 21788,
+  "n_unmatched_input_genes": 18043,
+  "n_unmatched_p_genes": 3230,
+  "n_zero_core_overlap_components": 1,
+  "outputs": {
+    "component_core_overlap_tsv": "results/step09_expression_projection/cardiomyocyte/cardiomyocyte_seed021_component_core_overlap.tsv",
+    "generated_npz": "results/step09_expression_projection/cardiomyocyte/z_cell_k50_ls1_seed021.npz",
+    "matched_genes_tsv": "results/step09_expression_projection/cardiomyocyte/cardiomyocyte_seed021_matched_genes.tsv",
+    "projection_summary_json": "results/step09_expression_projection/cardiomyocyte/cardiomyocyte_seed021_projection_summary.json"
+  },
+  "p_dtype": "float64",
+  "p_matched_shape_before_component_filter": [
+    18558,
+    50
+  ],
+  "p_npz": "results/step05_selected_basis/genespar_clean_pubmedbert_k50_selected_rosspca_basis.npz",
+  "p_sub_shape": [
+    18558,
+    50
+  ],
+  "retained_n_components": 50,
+  "source_n_components": 50,
+  "stats_dtype": "float64",
+  "step": "step09_expression_projection",
+  "x_shape_after_gene_match": [
+    15846,
+    18558
+  ],
+  "x_standardized_shape": [
+    15846,
+    50
+  ],
+  "z_sd_max": 102.30595240276185,
+  "z_sd_median": 10.77189796887055,
+  "z_sd_min": 3.564030673449597,
+  "z_shape": [
+    15846,
+    50
+  ],
+  "z_standardize": true,
+  "zero_core_overlap_component_1based": [
+    25
+  ],
+  "zero_core_overlap_component_codes": [
+    "C25"
+  ]
+}

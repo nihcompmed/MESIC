@@ -1,0 +1,178 @@
+{
+  "joined_tsv": "results/step14_hlca_unknown_transfer/comparison_newP_blob_vs_scanvi_annlevel2/annlevel2_unknown_x_scanvi_annlevel2_vs_newP_blob_transfer_joined.tsv.gz",
+  "summary_tsv": "results/step14_hlca_unknown_transfer/comparison_newP_blob_vs_scanvi_annlevel2/annlevel2_unknown_x_scanvi_annlevel2_vs_newP_blob_transfer_summary.tsv",
+  "six_blob_category_counts": [
+    {
+      "six_blob_vs_x_category": "z_six_blob_confident_x_annlevel2_not",
+      "n": 18468,
+      "fraction": 0.346290150194071
+    },
+    {
+      "six_blob_vs_x_category": "neither_x_annlevel2_nor_z_six_blob_confident",
+      "n": 15819,
+      "fraction": 0.29661922709118527
+    },
+    {
+      "six_blob_vs_x_category": "both_x_annlevel2_and_z_six_blob_confident",
+      "n": 9646,
+      "fraction": 0.18087041308057228
+    },
+    {
+      "six_blob_vs_x_category": "x_annlevel2_confident_z_six_blob_not",
+      "n": 9398,
+      "fraction": 0.17622020963417148
+    }
+  ],
+  "newP_blob_transferred_label_counts": [
+    {
+      "z_blob_transferred_label": "low_confidence",
+      "n": 23847,
+      "fraction": 0.44715081284806213
+    },
+    {
+      "z_blob_transferred_label": "C2",
+      "n": 20528,
+      "fraction": 0.38491684011175487
+    },
+    {
+      "z_blob_transferred_label": "C3",
+      "n": 4375,
+      "fraction": 0.08203483902420731
+    },
+    {
+      "z_blob_transferred_label": "C4",
+      "n": 1465,
+      "fraction": 0.027469951810391705
+    },
+    {
+      "z_blob_transferred_label": "uncertain",
+      "n": 1370,
+      "fraction": 0.02568862387729463
+    },
+    {
+      "z_blob_transferred_label": "C1",
+      "n": 1131,
+      "fraction": 0.021207177814029365
+    },
+    {
+      "z_blob_transferred_label": "C5",
+      "n": 354,
+      "fraction": 0.0066377904033301455
+    },
+    {
+      "z_blob_transferred_label": "C6",
+      "n": 261,
+      "fraction": 0.004893964110929853
+    }
+  ],
+  "scanvi_annlevel2_transferred_label_counts": [
+    {
+      "x_annlevel2_transferred_label": "low_confidence",
+      "n": 34287,
+      "fraction": 0.6429093772852562
+    },
+    {
+      "x_annlevel2_transferred_label": "Alveolar epithelium",
+      "n": 8145,
+      "fraction": 0.15272543173763853
+    },
+    {
+      "x_annlevel2_transferred_label": "Myeloid",
+      "n": 3294,
+      "fraction": 0.06176520222759746
+    },
+    {
+      "x_annlevel2_transferred_label": "Fibroblast lineage",
+      "n": 3027,
+      "fraction": 0.05675873319457726
+    },
+    {
+      "x_annlevel2_transferred_label": "Lymphoid",
+      "n": 1392,
+      "fraction": 0.026101141924959218
+    },
+    {
+      "x_annlevel2_transferred_label": "Airway epithelium",
+      "n": 1343,
+      "fraction": 0.025182351727888096
+    },
+    {
+      "x_annlevel2_transferred_label": "Blood vessels",
+      "n": 979,
+      "fraction": 0.01835705312107405
+    },
+    {
+      "x_annlevel2_transferred_label": "Smooth muscle",
+      "n": 387,
+      "fraction": 0.007256567474827023
+    },
+    {
+      "x_annlevel2_transferred_label": "Mesothelium",
+      "n": 323,
+      "fraction": 0.0060565149725300485
+    },
+    {
+      "x_annlevel2_transferred_label": "Lymphatic EC",
+      "n": 154,
+      "fraction": 0.002887626333652097
+    }
+  ],
+  "summary": [
+    {
+      "metric": "n_cells",
+      "value": 53331.0
+    },
+    {
+      "metric": "z_blob_confident_six",
+      "value": 28114.0
+    },
+    {
+      "metric": "z_blob_confident_six_fraction",
+      "value": 0.5271605632746432
+    },
+    {
+      "metric": "z_blob_confident_any_including_uncertain",
+      "value": 29484.0
+    },
+    {
+      "metric": "z_blob_confident_any_including_uncertain_fraction",
+      "value": 0.5528491871519379
+    },
+    {
+      "metric": "z_blob_confident_uncertain",
+      "value": 1370.0
+    },
+    {
+      "metric": "x_annlevel2_confident",
+      "value": 19044.0
+    },
+    {
+      "metric": "x_annlevel2_confident_fraction",
+      "value": 0.3570906227147438
+    },
+    {
+      "metric": "both_x_annlevel2_and_z_six_blob_confident",
+      "value": 9646.0
+    },
+    {
+      "metric": "z_six_blob_confident_x_annlevel2_not",
+      "value": 18468.0
+    },
+    {
+      "metric": "x_annlevel2_confident_z_six_blob_not",
+      "value": 9398.0
+    },
+    {
+      "metric": "neither_x_annlevel2_nor_z_six_blob_confident",
+      "value": 15819.0
+    },
+    {
+      "metric": "pearson_uncertainty",
+      "value": -0.01538524247382227
+    },
+    {
+      "metric": "spearman_uncertainty",
+      "value": -0.025004563040961828
+    }
+  ]
+}

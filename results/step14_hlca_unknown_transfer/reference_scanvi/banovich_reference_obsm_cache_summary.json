@@ -1,0 +1,21 @@
+{
+  "step": "step14_cache_banovich_reference_scanvi",
+  "h5ad": "external_artifacts/hlca_core/hlca_lung_v1_0_core_584944cells.h5ad",
+  "row_indices_source": "external_artifacts/hlca_banovich_kropski/banovich_hlca_log_normalized_X_matched_genes_with_annlevels_csr.npz:row_index",
+  "metadata_source": "external_artifacts/hlca_banovich_kropski/banovich_hlca_log_normalized_X_matched_genes_with_annlevels_csr.npz",
+  "outdir": "results/step14_hlca_unknown_transfer/reference_scanvi",
+  "reference_npz": "results/step14_hlca_unknown_transfer/reference_scanvi/banovich_reference_obsm_cache.npz",
+  "labels_tsv": "results/step14_hlca_unknown_transfer/reference_scanvi/banovich_reference_labels.tsv",
+  "metadata_copy_tsv": "results/step14_hlca_unknown_transfer/reference_scanvi/banovich_reference_metadata.tsv",
+  "label_counts_tsv": "results/step14_hlca_unknown_transfer/reference_scanvi/banovich_reference_ann_level_2_label_counts.tsv",
+  "embedding_key": "X_scanvi_emb",
+  "label_col": "ann_level_2",
+  "embedding_shape": [
+    121894,
+    30
+  ],
+  "n_reference_cells": 121894,
+  "row_index_min": 8,
+  "row_index_max": 584940,
+  "full_row_block_size": 100000
+}

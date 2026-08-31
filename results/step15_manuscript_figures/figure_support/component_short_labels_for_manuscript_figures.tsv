@@ -1,0 +1,43 @@
+component_1based	component	short_label	suggested_component_label	displayed_theme_labels	displayed_theme_sources
+2	C02	retinal binding	all-trans retinal binding	all-trans retinal binding	GO_MF
+3	C03	innate defense	regulation of innate immune response + defense response to Gram-negative bacterium	regulation of innate immune response | defense response to Gram-negative bacterium	GO_BP | GO_BP
+4	C04	serine protease	serine-type endopeptidase activity + serine-type endopeptidase inhibitor activity	serine-type endopeptidase activity | serine-type endopeptidase inhibitor activity	GO_MF | GO_MF
+5	C05	GTPase activator	GTPase activator activity	GTPase activator activity	GO_MF
+6	C06	solute/ion transport	carboxylic acid transport + metal ion transmembrane transporter activity	carboxylic acid transport | metal ion transmembrane transporter activity	GO_BP | GO_MF
+7	C07	snRNA genes	snRNA genes + 3'-5' exonuclease activity	snRNA genes | 3'-5' exonuclease activity	RNAcentral | GO_MF
+8	C08	fatty acid metabolism	fatty acid metabolic process	fatty acid metabolic process	GO_BP
+9	C09	hexosyltransferase	hexosyltransferase activity	hexosyltransferase activity	GO_MF
+11	C11	calcium entry/cation channel	store-operated calcium entry + monoatomic cation channel activity	store-operated calcium entry | monoatomic cation channel activity	GO_BP | GO_MF
+13	C13	lens/antigen	structural constituent of eye lens + peptide antigen binding	structural constituent of eye lens | peptide antigen binding	GO_MF | GO_MF
+14	C14	centriolar satellite	centriolar satellite	centriolar satellite	GO_CC
+15	C15	postsynaptic receptor	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	postsynaptic specialization | regulation of postsynaptic membrane neurotransmitter receptor levels	GO_CC | GO_BP
+18	C18	steroid metabolism	steroid metabolic process	steroid metabolic process	GO_BP
+19	C19	DNA repair	DNA recombination + regulation of double-strand break repair via nonhomologous end joining	DNA recombination | regulation of double-strand break repair via nonhomologous end joining	GO_BP | GO_BP
+20	C20	sperm flagellum	sperm flagellum	sperm flagellum	GO_CC
+21	C21	Ig/TCR	immunoglobulin complex + peptide antigen binding	immunoglobulin complex | peptide antigen binding	GO_CC | GO_MF
+22	C22	kinase/phosphate	protein serine/threonine kinase activity + phosphate-containing compound metabolic process	protein serine/threonine kinase activity | phosphate-containing compound metabolic process	GO_MF | GO_BP
+23	C23	feeding behavior	regulation of feeding behavior	regulation of feeding behavior	GO_BP
+24	C24	ubiquitin ligase	ubiquitin protein ligase activity	ubiquitin protein ligase activity	GO_MF
+25	C25	pre-miRNA	pre-miRNA genes	pre-miRNA genes	RNAcentral
+26	C26	snoRNA	snoRNA genes	snoRNA genes	RNAcentral
+27	C27	chemical sensing	detection of chemical stimulus	detection of chemical stimulus	GO_BP
+28	C28	inositol phosphatase	inositol phosphate phosphatase activity	inositol phosphate phosphatase activity	GO_MF
+29	C29	mRNA stress	nuclear-transcribed mRNA catabolic process + response to heat	nuclear-transcribed mRNA catabolic process | response to heat	GO_BP | GO_BP
+30	C30	respiratory chain	Respiratory electron transport	Respiratory electron transport	Reactome
+31	C31	chromatin control	Chromatin organization + Epigenetic regulation of gene expression	Chromatin organization | Epigenetic regulation of gene expression	Reactome | Reactome
+34	C34	transport/translation	intracellular protein transport + translation factor activity, RNA binding	intracellular protein transport | translation factor activity, RNA binding	GO_BP | GO_MF
+35	C35	centriole dynamics	microtubule polymerization or depolymerization + centriolar satellite	microtubule polymerization or depolymerization | centriolar satellite	GO_BP | GO_CC
+36	C36	methyltransferase	methyltransferase activity	methyltransferase activity	GO_MF
+37	C37	PI/pTyr binding	phosphatidylinositol binding + phosphotyrosine residue binding	phosphatidylinositol binding | phosphotyrosine residue binding	GO_MF | GO_MF
+38	C38	choline transporter	choline transmembrane transporter activity	choline transmembrane transporter activity	GO_MF
+40	C40	mitoribosome QC	Mitochondrial ribosome-associated quality control + androgen biosynthetic process	Mitochondrial ribosome-associated quality control | androgen biosynthetic process	Reactome | GO_BP
+41	C41	GTPase regulator	GTPase regulator activity	GTPase regulator activity	GO_MF
+42	C42	chromatin/trafficking	structural constituent of chromatin + endoplasmic reticulum to Golgi vesicle-mediated transport	structural constituent of chromatin | endoplasmic reticulum to Golgi vesicle-mediated transport	GO_MF | GO_BP
+43	C43	keratin/GTPase	keratin filament + GTPase activator activity	keratin filament | GTPase activator activity	GO_CC | GO_MF
+44	C44	RNA catabolism	RNA catabolic process	RNA catabolic process	GO_BP
+45	C45	mitosis/nucleolus	mitotic cell cycle process + fibrillar center	mitotic cell cycle process | fibrillar center	GO_BP | GO_CC
+46	C46	RNAP II TFs	DNA-binding transcription repressor activity, RNA polymerase II-specific + DNA-binding transcription activator activity, RNA polymerase II-specific	DNA-binding transcription repressor activity, RNA polymerase II-specific | DNA-binding transcription activator activity, RNA polymerase II-specific	GO_MF | GO_MF
+47	C47	segmentation TFs	segmentation + DNA-binding transcription repressor activity, RNA polymerase II-specific	segmentation | DNA-binding transcription repressor activity, RNA polymerase II-specific	GO_BP | GO_MF
+48	C48	O-glycan/tRNA	protein O-linked glycosylation via xylose + catalytic activity, acting on a tRNA	protein O-linked glycosylation via xylose | catalytic activity, acting on a tRNA	GO_BP | GO_MF
+49	C49	CRL complex	cullin-RING ubiquitin ligase complex	cullin-RING ubiquitin ligase complex	GO_CC
+50	C50	epidermis/cilium	structural constituent of skin epidermis + Anchoring of the basal body to the plasma membrane	structural constituent of skin epidermis | Anchoring of the basal body to the plasma membrane	GO_MF | Reactome

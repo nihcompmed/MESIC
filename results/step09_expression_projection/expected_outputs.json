@@ -1,0 +1,356 @@
+{
+  "datasets": {
+    "cardiomyocyte": {
+      "component_core_overlap_tsv": "results/step09_expression_projection/cardiomyocyte/cardiomyocyte_seed021_component_core_overlap.tsv",
+      "first_matched_genes": [
+        "LINC00115",
+        "SAMD11",
+        "NOC2L",
+        "KLHL17",
+        "PLEKHN1"
+      ],
+      "match_order": "p",
+      "matched_genes_tsv": "results/step09_expression_projection/cardiomyocyte/cardiomyocyte_seed021_matched_genes.tsv",
+      "n_matched_genes": 18558,
+      "projection_summary_json": "results/step09_expression_projection/cardiomyocyte/cardiomyocyte_seed021_projection_summary.json",
+      "summary_invariants": {
+        "drop_zero_core_overlap": false,
+        "dropped_due_zero_core_overlap": 0,
+        "input_format": "h5ad",
+        "match_order": "p",
+        "n_cells": 15846,
+        "n_components_with_sd_lt_1e-6": 0,
+        "n_input_genes": 36601,
+        "n_matched_genes": 18558,
+        "n_p_genes": 21788,
+        "n_zero_core_overlap_components": 1,
+        "p_dtype": "float64",
+        "retained_n_components": 50,
+        "source_n_components": 50,
+        "stats_dtype": "float64",
+        "x_standardized_shape": [
+          15846,
+          50
+        ],
+        "z_shape": [
+          15846,
+          50
+        ],
+        "zero_core_overlap_component_codes": [
+          "C25"
+        ]
+      },
+      "zero_core_overlap_component_codes": [
+        "C25"
+      ]
+    },
+    "hlca_banovich_kropski": {
+      "component_core_overlap_tsv": "results/step09_expression_projection/hlca_banovich_kropski/hlca_banovich_kropski_seed021_corefiltered_component_core_overlap.tsv",
+      "first_matched_genes": [
+        "TSPAN6",
+        "TNMD",
+        "DPM1",
+        "SCYL3",
+        "FGR"
+      ],
+      "match_order": "x",
+      "matched_genes_tsv": "results/step09_expression_projection/hlca_banovich_kropski/hlca_banovich_kropski_seed021_corefiltered_matched_genes.tsv",
+      "n_matched_genes": 17522,
+      "projection_summary_json": "results/step09_expression_projection/hlca_banovich_kropski/hlca_banovich_kropski_seed021_corefiltered_projection_summary.json",
+      "summary_invariants": {
+        "drop_zero_core_overlap": true,
+        "dropped_component_1based": [
+          25
+        ],
+        "dropped_component_codes": [
+          "C25"
+        ],
+        "dropped_due_zero_core_overlap": 1,
+        "input_format": "csr-npz",
+        "match_order": "x",
+        "n_cells": 121894,
+        "n_components_with_sd_lt_1e-6": 0,
+        "n_input_genes": 17522,
+        "n_matched_genes": 17522,
+        "n_p_genes": 21788,
+        "n_zero_core_overlap_components": 1,
+        "p_dtype": "float32",
+        "retained_n_components": 49,
+        "source_n_components": 50,
+        "stats_dtype": "float32",
+        "x_standardized_shape": [
+          121894,
+          49
+        ],
+        "z_shape": [
+          121894,
+          49
+        ],
+        "zero_core_overlap_component_codes": [
+          "C25"
+        ]
+      },
+      "zero_core_overlap_component_codes": [
+        "C25"
+      ]
+    }
+  },
+  "external_inputs": {
+    "cardiomyocyte_h5ad": {
+      "bytes": 663779091,
+      "cell_key": "obs/_index",
+      "expected_repo_location": "external_artifacts/cardiomyocyte/sample_heart_data.h5ad",
+      "gene_key": "var/_index",
+      "input_format": "h5ad",
+      "local_provenance_label": "datasets/cardiomyopathy/sample_heart_data.h5ad",
+      "matrix_shape": [
+        15846,
+        36601
+      ],
+      "notes": "Used to make the cardiomyocyte 15846 x 50 Step09 Z matrix. C25 has zero matched core-gene overlap in this dataset but is retained at Step09; the downstream cardiomyocyte outlier step can decide whether to filter it.",
+      "override_env_var": "CARDIOMYOCYTE_H5AD",
+      "public_source": {
+        "exact_expected_artifact_status": "sample_heart_data.h5ad is a local H5AD object derived from the SCP1303 processed data, not a file we should assume is downloadable with this exact name from the portal.",
+        "publication_url": "https://doi.org/10.1038/s41586-022-04817-8",
+        "source_files_used_locally": [
+          "DCM_HCM_Expression_Matrix_V1.mtx",
+          "DCM_HCM_Expression_Matrix_barcodes_V1.tsv",
+          "DCM_HCM_MetaData_V1.txt",
+          "DCM_HCM_UMAP_V1.txt"
+        ],
+        "source_project": "Broad Single Cell Portal project SCP1303, Chaffin et al. processed single-nucleus cardiomyopathy data",
+        "source_website_url": "https://singlecell.broadinstitute.org/single_cell/study/SCP1303/single-nuclei-profiling-of-human-dilated-and-hypertrophic-cardiomyopathy#study-download"
+      },
+      "sha256": "8e2917cf41100918ce61ca68577b565abc9f49b8971186b9621e894ecc85fdb4"
+    },
+    "hlca_banovich_kropski_prepared_csr_npz": {
+      "bytes": 1377033360,
+      "cell_key": "cell_ids",
+      "expected_repo_location": "external_artifacts/hlca_banovich_kropski/banovich_hlca_log_normalized_X_matched_genes_with_annlevels_csr.npz",
+      "gene_key": "genes",
+      "input_format": "csr-npz",
+      "local_provenance_label": "prepared Banovich/Kropski HLCA log-normalized CSR matrix from upstream local preprocessing",
+      "matrix_shape": [
+        121894,
+        17522
+      ],
+      "nnz": 171578690,
+      "notes": "Prepared Banovich/Kropski subset of HLCA used to make the 121894 x 49 core-filtered Step09 Z matrix. C25 is dropped here because it has zero matched core-gene overlap.",
+      "override_env_var": "HLCA_BANOVICH_CSR_NPZ",
+      "public_source": {
+        "cellxgene_collection_url": "https://cellxgene.cziscience.com/collections/6f6d381a-7701-4781-935c-db10d30de293",
+        "exact_expected_artifact_status": "The expected CSR NPZ is a local prepared Banovich/Kropski subset extracted from the HLCA core object, not a public original file.",
+        "hca_atlas_url": "https://data.humancellatlas.org/hca-bio-networks/lung/atlases/lung-v1-0",
+        "publication_url": "https://doi.org/10.1038/s41591-023-02327-2",
+        "source_file_to_download": "HLCA core .h5ad from CELLxGENE/HCA; direct signed download URLs may be temporary and should be obtained from the current download button.",
+        "source_project": "The integrated Human Lung Cell Atlas v1.0 core object from Sikkema et al."
+      },
+      "sha256": "888ad8489671048827e595cdf194d67695ac20c4582c2a2dd2bd31c31ae2d91a"
+    }
+  },
+  "generated_outputs_not_tracked": {
+    "results/step09_expression_projection/cardiomyocyte/z_cell_k50_ls1_seed021.npz": {
+      "arrays": {
+        "X_leiden": {
+          "dtype": "float32",
+          "max": 6.608378887176514,
+          "median": 0.03192703053355217,
+          "min": -7.039699554443359,
+          "shape": [
+            15846,
+            50
+          ]
+        },
+        "Z_cell": {
+          "dtype": "float32",
+          "max": 480.80230712890625,
+          "median": 11.619482040405273,
+          "min": -745.9425659179688,
+          "shape": [
+            15846,
+            50
+          ]
+        },
+        "cell_ids": {
+          "dtype": "<U21",
+          "shape": [
+            15846
+          ]
+        },
+        "matched_genes": {
+          "dtype": "<U13",
+          "shape": [
+            18558
+          ]
+        },
+        "z_standardize_mean": {
+          "dtype": "float64",
+          "max": 267.192100112728,
+          "median": 12.555172253647296,
+          "min": -455.0648775938478,
+          "shape": [
+            50
+          ]
+        },
+        "z_standardize_sd": {
+          "dtype": "float64",
+          "max": 102.30595240276185,
+          "median": 10.77189796887055,
+          "min": 3.564030673449597,
+          "shape": [
+            50
+          ]
+        }
+      },
+      "bytes": 13313988,
+      "path": "results/step09_expression_projection/cardiomyocyte/z_cell_k50_ls1_seed021.npz",
+      "sha256": "91a5b1b35b8fa8fbcaa8e8a6c9a326f3d5bab300179a3ee61038cb7caba49e90",
+      "tracked_by_git": false
+    },
+    "results/step09_expression_projection/hlca_banovich_kropski/banovich_newP_corefiltered_for_leiden_precompute.npz": {
+      "arrays": {
+        "X_leiden": {
+          "dtype": "float32",
+          "max": 7.09758186340332,
+          "median": -0.01427692174911499,
+          "min": -6.509289741516113,
+          "shape": [
+            121894,
+            49
+          ]
+        },
+        "Z_cell": {
+          "dtype": "float32",
+          "max": 387.8509826660156,
+          "median": -1.2858657836914062,
+          "min": -756.0231323242188,
+          "shape": [
+            121894,
+            49
+          ]
+        },
+        "cell_ids": {
+          "dtype": "<U23",
+          "shape": [
+            121894
+          ]
+        },
+        "matched_genes": {
+          "dtype": "<U16",
+          "shape": [
+            17522
+          ]
+        },
+        "z_standardize_mean": {
+          "dtype": "float32",
+          "max": 168.40719604492188,
+          "median": -0.543556272983551,
+          "min": -427.1218566894531,
+          "shape": [
+            49
+          ]
+        },
+        "z_standardize_sd": {
+          "dtype": "float32",
+          "max": 117.26546478271484,
+          "median": 13.476882934570312,
+          "min": 4.397905349731445,
+          "shape": [
+            49
+          ]
+        }
+      },
+      "bytes": 63430188,
+      "path": "results/step09_expression_projection/hlca_banovich_kropski/banovich_newP_corefiltered_for_leiden_precompute.npz",
+      "sha256": "2521d69023c3dc66218e7b6094f0df8807ee4a63cf702b63cde8a73d69342b80",
+      "tracked_by_git": false
+    }
+  },
+  "step": "step09_expression_projection",
+  "tracked_inputs": {
+    "external_artifacts/README.md": {
+      "bytes": 1572,
+      "rows_including_header": 55,
+      "sha256": "56746f26bfd8d525b261a48be6dd0cf934d746ce385ca8bb2d1e8ad0dd5436af"
+    },
+    "external_artifacts/step09_expression_projection.json": {
+      "bytes": 3746,
+      "sha256": "d2a6adf28361d202b7d0e85363e0cc34db277343b2ff12932e23cfa27db4fa4e"
+    },
+    "pipeline/step09_expression_projection/README.md": {
+      "bytes": 5915,
+      "rows_including_header": 190,
+      "sha256": "0c8c0a1b5f0066fd430cb5634f0d2b3247fcd774bfb7f4b4533c11d8caee1180"
+    },
+    "pipeline/step09_expression_projection/run_cardiomyocyte_projection.sh": {
+      "bytes": 1358,
+      "rows_including_header": 30,
+      "sha256": "06a1d65a5c2362e34c568bb1984dde51ea7dd6f5b3d3be0cd26b4a0a5bbc3576"
+    },
+    "pipeline/step09_expression_projection/run_hlca_banovich_kropski_projection.sh": {
+      "bytes": 1540,
+      "rows_including_header": 31,
+      "sha256": "ff49387ee1a122b1fe40a84bdd9feb9574f1f96a0d7af94d9bf2ac5145e5ae19"
+    },
+    "pipeline/step09_expression_projection/run_step09_expression_projection.sh": {
+      "bytes": 203,
+      "rows_including_header": 7,
+      "sha256": "022ed6cb65bf995f32d4c7e44cf3c2fd58feed05d5f58afe753974ff5e2cfb5e"
+    },
+    "pipeline/step09_expression_projection/scripts/project_expression_to_z.py": {
+      "bytes": 26125,
+      "rows_including_header": 632,
+      "sha256": "2dda771aff5d971d52a936cc53280bb5a91765a5e963b641954a63c5d4d572e7"
+    },
+    "results/step05_selected_basis/genespar_clean_pubmedbert_k50_selected_rosspca_basis.npz": {
+      "bytes": 6927874,
+      "sha256": "f10789ad34de7bd2e5543ab02f1601f0997bccbfb745ccaaa452b85b36e0d7e3"
+    },
+    "results/step06_component_core_genes/selected_component_core_genes_long.tsv": {
+      "bytes": 747755,
+      "rows_including_header": 4413,
+      "sha256": "81cc201238685230592cd71785159eb7637744e8f316cbce59d9ca8aaa6b245f"
+    }
+  },
+  "tracked_outputs": {
+    "results/step09_expression_projection/README.md": {
+      "bytes": 1451,
+      "rows_including_header": 41,
+      "sha256": "48196b3b71ab3a690bc8dc72f6193cd49f3e3a574df0c67f42833329f7b06f6e"
+    },
+    "results/step09_expression_projection/cardiomyocyte/cardiomyocyte_seed021_component_core_overlap.tsv": {
+      "bytes": 35991,
+      "rows_including_header": 51,
+      "sha256": "0a152deaaf39419d074adabac1bf82c0d442670fbfeeb9ac0dab6e9420e7b537"
+    },
+    "results/step09_expression_projection/cardiomyocyte/cardiomyocyte_seed021_matched_genes.tsv": {
+      "bytes": 785515,
+      "rows_including_header": 18559,
+      "sha256": "2a42b0ef026e8d0d0475ad617ce202162ef1165a40ea82dbcc479ed43bf6e12c"
+    },
+    "results/step09_expression_projection/cardiomyocyte/cardiomyocyte_seed021_projection_summary.json": {
+      "bytes": 3414,
+      "sha256": "0966222dcbe43877d289da3ae210004f81366ecf12bd3f0ff89ae154ee167c3e"
+    },
+    "results/step09_expression_projection/hlca_banovich_kropski/hlca_banovich_kropski_seed021_corefiltered_component_core_overlap.tsv": {
+      "bytes": 36052,
+      "rows_including_header": 51,
+      "sha256": "e3937df34175e2da16ac44ca86421a1a711c25a4a72303ab1ae3a2ddca03b39f"
+    },
+    "results/step09_expression_projection/hlca_banovich_kropski/hlca_banovich_kropski_seed021_corefiltered_matched_genes.tsv": {
+      "bytes": 734088,
+      "rows_including_header": 17523,
+      "sha256": "b1eda15a532e6966a7d200ca056f718b698ed95a76f1fd044871786d1dd3c7e6"
+    },
+    "results/step09_expression_projection/hlca_banovich_kropski/hlca_banovich_kropski_seed021_corefiltered_projection_summary.json": {
+      "bytes": 3655,
+      "sha256": "17573719064c4a28dc5c8e88b3ef2b75035a197bf9542d4d70aa50565df1763f"
+    }
+  },
+  "upload_policy": {
+    "reason": "The cardiomyocyte H5AD is 663779091 bytes, the prepared HLCA CSR NPZ is 1377033360 bytes, and generated Step09 Z matrices are local regeneration artifacts. The public repo tracks code, manifests, matched-gene/core-overlap audits, and projection summaries.",
+    "track_compact_audit_tables": true,
+    "track_external_expression_inputs": false,
+    "track_generated_z_npz": false
+  }
+}

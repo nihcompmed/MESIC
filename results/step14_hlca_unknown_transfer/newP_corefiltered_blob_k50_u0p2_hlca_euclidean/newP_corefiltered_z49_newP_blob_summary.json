@@ -1,0 +1,121 @@
+{
+  "feature_space": "newP_corefiltered_z49",
+  "label_name": "newP_blob",
+  "reference_npz": "results/step09_expression_projection/hlca_banovich_kropski/banovich_newP_corefiltered_for_leiden_precompute.npz",
+  "query_npz": "results/step14_hlca_unknown_transfer/query_cache/hlca_annlevel2_unknown_newP_corefiltered_z49.npz",
+  "n_reference_cells_before_label_filter": 121894,
+  "n_reference_cells_after_label_filter": 121894,
+  "n_query_cells": 53331,
+  "n_features": 49,
+  "reference_labels": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "uncertain"
+  ],
+  "k": 50,
+  "uncertainty_threshold": 0.2,
+  "weighting": "hlca",
+  "metric": "euclidean",
+  "algorithm": "brute",
+  "n_jobs": 8,
+  "assignment_tsv": "results/step14_hlca_unknown_transfer/newP_corefiltered_blob_k50_u0p2_hlca_euclidean/newP_corefiltered_z49_newP_blob_assignments.tsv.gz",
+  "assignment_with_metadata_tsv": "results/step14_hlca_unknown_transfer/newP_corefiltered_blob_k50_u0p2_hlca_euclidean/newP_corefiltered_z49_newP_blob_assignments_with_metadata.tsv.gz",
+  "candidate_label_counts": [
+    {
+      "candidate_label": "C2",
+      "n": 31970,
+      "fraction": 0.599463726538036
+    },
+    {
+      "candidate_label": "uncertain",
+      "n": 6555,
+      "fraction": 0.12291162738369804
+    },
+    {
+      "candidate_label": "C3",
+      "n": 6539,
+      "fraction": 0.1226116142581238
+    },
+    {
+      "candidate_label": "C4",
+      "n": 3265,
+      "fraction": 0.06122142843749414
+    },
+    {
+      "candidate_label": "C6",
+      "n": 2638,
+      "fraction": 0.04946466407905346
+    },
+    {
+      "candidate_label": "C1",
+      "n": 1787,
+      "fraction": 0.03350771596257336
+    },
+    {
+      "candidate_label": "C5",
+      "n": 577,
+      "fraction": 0.010819223341021169
+    }
+  ],
+  "transferred_label_counts": [
+    {
+      "transferred_label": "low_confidence",
+      "n": 23847,
+      "fraction": 0.44715081284806213
+    },
+    {
+      "transferred_label": "C2",
+      "n": 20528,
+      "fraction": 0.38491684011175487
+    },
+    {
+      "transferred_label": "C3",
+      "n": 4375,
+      "fraction": 0.08203483902420731
+    },
+    {
+      "transferred_label": "C4",
+      "n": 1465,
+      "fraction": 0.027469951810391705
+    },
+    {
+      "transferred_label": "uncertain",
+      "n": 1370,
+      "fraction": 0.02568862387729463
+    },
+    {
+      "transferred_label": "C1",
+      "n": 1131,
+      "fraction": 0.021207177814029365
+    },
+    {
+      "transferred_label": "C5",
+      "n": 354,
+      "fraction": 0.0066377904033301455
+    },
+    {
+      "transferred_label": "C6",
+      "n": 261,
+      "fraction": 0.004893964110929853
+    }
+  ],
+  "transfer_status_counts": [
+    {
+      "transfer_status": "confident",
+      "n": 29484,
+      "fraction": 0.5528491871519379
+    },
+    {
+      "transfer_status": "low_confidence",
+      "n": 23847,
+      "fraction": 0.44715081284806213
+    }
+  ],
+  "fraction_confident": 0.5528491871519379,
+  "median_candidate_confidence": 0.8400165100206237,
+  "elapsed_seconds": 6.4110541343688965
+}

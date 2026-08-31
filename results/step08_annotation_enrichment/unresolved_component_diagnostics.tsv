@@ -1,0 +1,9 @@
+component_0based	component_1based	core_gene_count	n_core_genes_in_any_input_gene_set	fraction_core_genes_in_any_input_gene_set	n_core_genes_in_any_tested_gene_set	fraction_core_genes_in_any_tested_gene_set	n_terms_with_min_overlap	best_nominal_source	best_nominal_term_id	best_nominal_term_name	best_nominal_term_size_in_background	best_nominal_overlap_count	best_nominal_overlap_fraction_of_core	best_nominal_pvalue	best_nominal_q_component_bh	best_nominal_q_global_bh	best_nominal_overlap_genes	diagnostic_note
+0	1	17	2	0.117647	0	0	0											Core genes were present in supplied libraries, but only in terms outside the term-size filters.
+9	10	13	1	0.0769231	1	0.0769231	0											No tested term reached the minimum overlap threshold.
+11	12	13	2	0.153846	1	0.0769231	0											No tested term reached the minimum overlap threshold.
+15	16	9	0	0	0	0	0											No core genes were present in any supplied gene-set library after background matching.
+16	17	49	15	0.306122	9	0.183673	4	GO_CC	GO:0140149	non-collagenous component of interstitial matrix	142	2	0.0408163	0.0406349	0.0958789	0.0475193	CILP2,FNDC8	Best overlapping tested term did not pass the prespecified adjusted-q threshold.
+31	32	18	5	0.277778	4	0.222222	0											No tested term reached the minimum overlap threshold.
+32	33	34	13	0.382353	10	0.294118	5	GO_MF	GO:0005096	GTPase activator activity	247	2	0.0588235	0.0566372	0.167372	0.0645931	TBC1D26,TBC1D9	Best overlapping tested term did not pass the prespecified adjusted-q threshold.
+38	39	16	1	0.0625	0	0	0											Core genes were present in supplied libraries, but only in terms outside the term-size filters.

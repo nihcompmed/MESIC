@@ -1,0 +1,8 @@
+{
+  "scripts": {
+    "plot:step04": "node pipeline/step04_rosspca_sweep/scripts/plot_k50_lambda_sweep.js"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "0.1.100"
+  }
+}

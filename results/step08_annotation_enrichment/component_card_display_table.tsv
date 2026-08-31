@@ -1,0 +1,51 @@
+component_1based	status	core_gene_count	n_supported_themes	suggested_component_label	unresolved_fraction_of_core_genes	displayed_theme_labels	displayed_theme_sources	displayed_theme_q_component_bh	displayed_theme_gene_counts	unresolved_diagnostic_note	best_nominal_term_name	best_nominal_q_component_bh
+1	Unresolved	17	0	Unresolved by selected gene-set libraries	1					Core genes were present in supplied libraries, but only in terms outside the term-size filters.		
+2	GO/Reactome/RNAcentral-supported	6	1	all-trans retinal binding	0.333333	all-trans retinal binding	GO_MF	9.47629e-06	4			
+3	GO/Reactome/RNAcentral-supported	13	3	regulation of innate immune response + defense response to Gram-negative bacterium	0.0769231	regulation of innate immune response | defense response to Gram-negative bacterium	GO_BP | GO_BP	3.91205e-07 | 4.21333e-06	8 | 4			
+4	GO/Reactome/RNAcentral-supported	19	5	serine-type endopeptidase activity + serine-type endopeptidase inhibitor activity	0.105263	serine-type endopeptidase activity | serine-type endopeptidase inhibitor activity	GO_MF | GO_MF	1.4337e-11 | 2.94164e-06	9 | 4			
+5	GO/Reactome/RNAcentral-supported	14	1	GTPase activator activity	0.857143	GTPase activator activity	GO_MF	0.0212945	2			
+6	GO/Reactome/RNAcentral-supported	26	4	carboxylic acid transport + metal ion transmembrane transporter activity	0	carboxylic acid transport | metal ion transmembrane transporter activity	GO_BP | GO_MF	2.24132e-16 | 2.11522e-14	19 | 13			
+7	GO/Reactome/RNAcentral-supported	49	2	snRNA genes + 3'-5' exonuclease activity	0.142857	snRNA genes | 3'-5' exonuclease activity	RNAcentral | GO_MF	3.0971e-113 | 0.0182292	40 | 2			
+8	GO/Reactome/RNAcentral-supported	8	1	fatty acid metabolic process	0	fatty acid metabolic process	GO_BP	5.98996e-09	8			
+9	GO/Reactome/RNAcentral-supported	10	1	hexosyltransferase activity	0	hexosyltransferase activity	GO_MF	8.83869e-17	10			
+10	Unresolved	13	0	Unresolved by selected gene-set libraries	1					No tested term reached the minimum overlap threshold.		
+11	GO/Reactome/RNAcentral-supported	12	7	store-operated calcium entry + monoatomic cation channel activity	0	store-operated calcium entry | monoatomic cation channel activity	GO_BP | GO_MF	4.64405e-10 | 1.30968e-05	6 | 6			
+12	Unresolved	13	0	Unresolved by selected gene-set libraries	1					No tested term reached the minimum overlap threshold.		
+13	GO/Reactome/RNAcentral-supported	77	2	structural constituent of eye lens + peptide antigen binding	0.922078	structural constituent of eye lens | peptide antigen binding	GO_MF | GO_MF	1.45573e-05 | 0.0167526	4 | 2			
+14	GO/Reactome/RNAcentral-supported	81	1	centriolar satellite	0.962963	centriolar satellite	GO_CC	0.0127781	3			
+15	GO/Reactome/RNAcentral-supported	18	2	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	0.333333	postsynaptic specialization | regulation of postsynaptic membrane neurotransmitter receptor levels	GO_CC | GO_BP	7.23773e-10 | 0.00197886	11 | 2			
+16	Unresolved	9	0	Unresolved by selected gene-set libraries	1					No core genes were present in any supplied gene-set library after background matching.		
+17	Unresolved	49	0	Unresolved by selected gene-set libraries	1					Best overlapping tested term did not pass the prespecified adjusted-q threshold.	non-collagenous component of interstitial matrix	0.0958789
+18	GO/Reactome/RNAcentral-supported	11	1	steroid metabolic process	0.818182	steroid metabolic process	GO_BP	0.00715943	2			
+19	GO/Reactome/RNAcentral-supported	13	4	DNA recombination + regulation of double-strand break repair via nonhomologous end joining	0	DNA recombination | regulation of double-strand break repair via nonhomologous end joining	GO_BP | GO_BP	4.62638e-14 | 6.68694e-11	9 | 8			
+20	GO/Reactome/RNAcentral-supported	17	1	sperm flagellum	0	sperm flagellum	GO_CC	6.73944e-24	17			
+21	GO/Reactome/RNAcentral-supported	125	3	immunoglobulin complex + peptide antigen binding	0.792	immunoglobulin complex | peptide antigen binding	GO_CC | GO_MF	6.60514e-22 | 2.28029e-08	21 | 7			
+22	GO/Reactome/RNAcentral-supported	15	4	protein serine/threonine kinase activity + phosphate-containing compound metabolic process	0.0666667	protein serine/threonine kinase activity | phosphate-containing compound metabolic process	GO_MF | GO_BP	7.96731e-06 | 7.96731e-06	6 | 6			
+23	GO/Reactome/RNAcentral-supported	43	1	regulation of feeding behavior	0.953488	regulation of feeding behavior	GO_BP	0.0121256	2			
+24	GO/Reactome/RNAcentral-supported	14	1	ubiquitin protein ligase activity	0.857143	ubiquitin protein ligase activity	GO_MF	0.0382754	2			
+25	GO/Reactome/RNAcentral-supported	1821	1	pre-miRNA genes	0	pre-miRNA genes	RNAcentral	0	1821			
+26	GO/Reactome/RNAcentral-supported	377	1	snoRNA genes	0.0557029	snoRNA genes	RNAcentral	0	356			
+27	GO/Reactome/RNAcentral-supported	664	1	detection of chemical stimulus	0.474398	detection of chemical stimulus	GO_BP	0	349			
+28	GO/Reactome/RNAcentral-supported	13	1	inositol phosphate phosphatase activity	0.307692	inositol phosphate phosphatase activity	GO_MF	1.06351e-08	9			
+29	GO/Reactome/RNAcentral-supported	21	10	nuclear-transcribed mRNA catabolic process + response to heat	0.47619	nuclear-transcribed mRNA catabolic process | response to heat	GO_BP | GO_BP	0.00535874 | 0.0137421	3 | 2			
+30	GO/Reactome/RNAcentral-supported	24	1	Respiratory electron transport	0.0833333	Respiratory electron transport	Reactome	6.43325e-39	22			
+31	GO/Reactome/RNAcentral-supported	40	10	Chromatin organization + Epigenetic regulation of gene expression	0.35	Chromatin organization | Epigenetic regulation of gene expression	Reactome | Reactome	0.000275705 | 0.00742891	7 | 5			
+32	Unresolved	18	0	Unresolved by selected gene-set libraries	1					No tested term reached the minimum overlap threshold.		
+33	Unresolved	34	0	Unresolved by selected gene-set libraries	1					Best overlapping tested term did not pass the prespecified adjusted-q threshold.	GTPase activator activity	0.167372
+34	GO/Reactome/RNAcentral-supported	9	3	intracellular protein transport + translation factor activity, RNA binding	0.111111	intracellular protein transport | translation factor activity, RNA binding	GO_BP | GO_MF	3.51609e-05 | 0.000203743	5 | 2			
+35	GO/Reactome/RNAcentral-supported	13	6	microtubule polymerization or depolymerization + centriolar satellite	0	microtubule polymerization or depolymerization | centriolar satellite	GO_BP | GO_CC	1.17337e-08 | 3.01418e-06	6 | 4			
+36	GO/Reactome/RNAcentral-supported	9	1	methyltransferase activity	0.111111	methyltransferase activity	GO_MF	3.95115e-15	8			
+37	GO/Reactome/RNAcentral-supported	59	2	phosphatidylinositol binding + phosphotyrosine residue binding	0.915254	phosphatidylinositol binding | phosphotyrosine residue binding	GO_MF | GO_MF	0.021452 | 0.0216189	3 | 2			
+38	GO/Reactome/RNAcentral-supported	212	1	choline transmembrane transporter activity	0.985849	choline transmembrane transporter activity	GO_MF	0.000998005	3			
+39	Unresolved	16	0	Unresolved by selected gene-set libraries	1					Core genes were present in supplied libraries, but only in terms outside the term-size filters.		
+40	GO/Reactome/RNAcentral-supported	55	2	Mitochondrial ribosome-associated quality control + androgen biosynthetic process	0.0545455	Mitochondrial ribosome-associated quality control | androgen biosynthetic process	Reactome | GO_BP	2.5021e-92 | 0.00078484	51 | 2			
+41	GO/Reactome/RNAcentral-supported	20	1	GTPase regulator activity	0.05	GTPase regulator activity	GO_MF	8.65026e-27	19			
+42	GO/Reactome/RNAcentral-supported	23	5	structural constituent of chromatin + endoplasmic reticulum to Golgi vesicle-mediated transport	0.173913	structural constituent of chromatin | endoplasmic reticulum to Golgi vesicle-mediated transport	GO_MF | GO_BP	3.71545e-19 | 1.95083e-06	10 | 6			
+43	GO/Reactome/RNAcentral-supported	139	2	keratin filament + GTPase activator activity	0.877698	keratin filament | GTPase activator activity	GO_CC | GO_MF	1.5667e-05 | 0.00509364	8 | 9			
+44	GO/Reactome/RNAcentral-supported	25	1	RNA catabolic process	0.92	RNA catabolic process	GO_BP	0.044289	2			
+45	GO/Reactome/RNAcentral-supported	51	3	mitotic cell cycle process + fibrillar center	0.431373	mitotic cell cycle process | fibrillar center	GO_BP | GO_CC	7.46661e-10 | 0.00516656	26 | 3			
+46	GO/Reactome/RNAcentral-supported	44	4	DNA-binding transcription repressor activity, RNA polymerase II-specific + DNA-binding transcription activator activity, RNA polymerase II-specific	0.272727	DNA-binding transcription repressor activity, RNA polymerase II-specific | DNA-binding transcription activator activity, RNA polymerase II-specific	GO_MF | GO_MF	7.7925e-25 | 7.42678e-09	20 | 11			
+47	GO/Reactome/RNAcentral-supported	7	3	segmentation + DNA-binding transcription repressor activity, RNA polymerase II-specific	0.285714	segmentation | DNA-binding transcription repressor activity, RNA polymerase II-specific	GO_BP | GO_MF	1.15184e-05 | 0.00425774	3 | 2			
+48	GO/Reactome/RNAcentral-supported	16	11	protein O-linked glycosylation via xylose + catalytic activity, acting on a tRNA	0.125	protein O-linked glycosylation via xylose | catalytic activity, acting on a tRNA	GO_BP | GO_MF	0.000330148 | 0.000750166	4 | 3			
+49	GO/Reactome/RNAcentral-supported	18	1	cullin-RING ubiquitin ligase complex	0	cullin-RING ubiquitin ligase complex	GO_CC	1.01263e-30	18			
+50	GO/Reactome/RNAcentral-supported	12	2	structural constituent of skin epidermis + Anchoring of the basal body to the plasma membrane	0.5	structural constituent of skin epidermis | Anchoring of the basal body to the plasma membrane	GO_MF | Reactome	0.000127974 | 0.00332656	4 | 2			

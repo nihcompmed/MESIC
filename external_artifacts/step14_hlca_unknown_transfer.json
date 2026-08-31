@@ -1,0 +1,50 @@
+{
+  "step": "step14_hlca_unknown_transfer",
+  "policy": "Large HLCA H5AD files and regenerated query/reference caches are not tracked by Git. Place each artifact at expected_repo_location before running Step14 wrappers, or override the wrapper environment variable listed below.",
+  "large_inputs": {
+    "hlca_full_h5ad": {
+      "expected_repo_location": "external_artifacts/hlca_full/hlca_lung_v1_0_full_2282447cells.h5ad",
+      "override_env_var": "HLCA_FULL_H5AD",
+      "local_provenance_label": "datasets/HLCA/hlca_lung_v1_0_full_2282447cells.h5ad",
+      "public_source": {
+        "cellxgene_collection_url": "https://cellxgene.cziscience.com/collections/6f6d381a-7701-4781-935c-db10d30de293",
+        "hca_atlas_url": "https://data.humancellatlas.org/hca-bio-networks/lung/atlases/lung-v1-0",
+        "publication_url": "https://doi.org/10.1038/s41591-023-02327-2",
+        "source_project": "The integrated Human Lung Cell Atlas v1.0 full object from Sikkema et al.",
+        "source_file_to_download": "HLCA full .h5ad from CELLxGENE/HCA; direct signed download URLs may be temporary and should be obtained from the current download button."
+      },
+      "input_format": "h5ad",
+      "matrix_shape": [
+        2282447,
+        "varies by downloaded full object"
+      ],
+      "used_for": "Extracting the 53331 full-HLCA cells with cell_type == unknown and ann_level_2 == Unknown, plus their X_scanvi_emb query coordinates."
+    },
+    "hlca_core_h5ad": {
+      "expected_repo_location": "external_artifacts/hlca_core/hlca_lung_v1_0_core_584944cells.h5ad",
+      "override_env_var": "HLCA_CORE_H5AD",
+      "local_provenance_label": "HLCA core H5AD used for reference X_scanvi_emb extraction",
+      "public_source": {
+        "cellxgene_collection_url": "https://cellxgene.cziscience.com/collections/6f6d381a-7701-4781-935c-db10d30de293",
+        "hca_atlas_url": "https://data.humancellatlas.org/hca-bio-networks/lung/atlases/lung-v1-0",
+        "publication_url": "https://doi.org/10.1038/s41591-023-02327-2",
+        "source_project": "The integrated Human Lung Cell Atlas v1.0 core object from Sikkema et al.",
+        "source_file_to_download": "HLCA core .h5ad from CELLxGENE/HCA; direct signed download URLs may be temporary and should be obtained from the current download button."
+      },
+      "input_format": "h5ad",
+      "used_for": "Extracting Banovich/Kropski reference rows from obsm/X_scanvi_emb for the expression-space KNN comparator."
+    },
+    "hlca_banovich_kropski_prepared_csr_npz": {
+      "expected_repo_location": "external_artifacts/hlca_banovich_kropski/banovich_hlca_log_normalized_X_matched_genes_with_annlevels_csr.npz",
+      "override_env_var": "HLCA_BANOVICH_CSR_NPZ",
+      "source_manifest": "external_artifacts/step09_expression_projection.json",
+      "input_format": "csr-npz",
+      "matrix_shape": [
+        121894,
+        17522
+      ],
+      "used_for": "Supplying Banovich/Kropski reference row indices, cell IDs, and ann_level_2 labels for Step14 reference-cache construction."
+    }
+  },
+  "source_status_for_submission": "Public HLCA source websites are documented. The exact prepared CSR NPZ is still a derived local artifact; full public rerun reproducibility requires depositing it or adding the upstream preprocessing code that creates it from the downloaded HLCA object."
+}

@@ -1,0 +1,13 @@
+# Copy to configs/paths.local.yaml and edit paths for a local or Biowulf run.
+
+repository_root: "."
+
+external_reference_inputs:
+  genept_ncbi_summary_json: "data/external_reference_inputs/NCBI_summary_of_genes.json"
+
+data:
+  frozen_inputs: "data/frozen_inputs"
+
+results:
+  root: "results"
+

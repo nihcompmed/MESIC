@@ -1,0 +1,9 @@
+[project]
+name = "genespar"
+version = "0.0.0"
+description = "Submission-oriented GeneSPAR reproducibility repository"
+requires-python = ">=3.9"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]

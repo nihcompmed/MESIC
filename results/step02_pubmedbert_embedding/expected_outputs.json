@@ -1,0 +1,175 @@
+{
+  "step": "step02_pubmedbert_embedding",
+  "input_tsv": {
+    "path": "results/step01_ncbi_summary_texts/n21788_geneSPAR-2026-current-summary-only_no-alias-rescue_citations-kept_external-download-cleaned.tsv",
+    "sha256": "65fc3b5b4a7158835d6a75c15f2f1b841668148393e90b06574cfc48034c854a",
+    "rows": 21788
+  },
+  "model": {
+    "name": "microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract-fulltext",
+    "revision": "e1354b7a3a09615f6aba48dfad4b7a613eef7062",
+    "revision_evidence": {
+      "audit_date": "2026-08-30",
+      "biowulf_host": "cn0047",
+      "hf_home": "/data/duanx3/hf_cache",
+      "transformers_cache": "/data/duanx3/hf_cache/transformers",
+      "cache_ref_main": "e1354b7a3a09615f6aba48dfad4b7a613eef7062",
+      "n_cached_snapshots": 1,
+      "snapshot_cached_at": "2026-07-05 23:40:17-23:40:21 EDT",
+      "historical_step02_run_window": "2026-08-21 18:09-18:20 EDT"
+    },
+    "historical_biowulf_environment": {
+      "python": "3.9",
+      "transformers": "4.57.6",
+      "huggingface_hub": "0.36.2",
+      "torch": "2.8.0",
+      "numpy": "2.0.2"
+    },
+    "pooling": "attention-mask mean of final hidden states",
+    "max_length": 512,
+    "batch_size": 32,
+    "n_chunks": 20,
+    "historical_use_fp16": true
+  },
+  "merged_npz": {
+    "path": "results/step02_pubmedbert_embedding/genespar_2026_summary_only_external_download_cleaned_n21788_pubmedbert_dense.npz",
+    "observed_sha256": "619cb4b48c9c6fccff70da07528455d56193552b69310fa2afef0fd0aa16ced8",
+    "n_genes": 21788,
+    "embedding_dim": 768,
+    "dtype": "float32",
+    "keys": [
+      "genes",
+      "embeddings",
+      "raw_embeddings",
+      "source_indices",
+      "token_lengths"
+    ],
+    "token_length_min": 6,
+    "token_length_median": 75.0,
+    "token_length_max": 512,
+    "first_gene": "LINC00115",
+    "last_gene": "ZXDB"
+  },
+  "chunks": [
+    {
+      "chunk_index": 0,
+      "n_rows": 1090,
+      "text_sha256": "8fca1296fa9c13cbdb5432b4754c407e1a8683c0d4204f2cf78847062dcbe570",
+      "npz_observed_sha256": "b3e9edf21e64c6f5649944c8e9f2a0b8b6eb65d204ce9be2fc986ddff04e8cea"
+    },
+    {
+      "chunk_index": 1,
+      "n_rows": 1090,
+      "text_sha256": "6213d71b19ed79ed6d9c5c6b0b996fabb527da93a8aa401d83b43cf3d42a7a3f",
+      "npz_observed_sha256": "b1db9ecfd684ba1aa71ba6c041998c354b653bb45669cf5bf4250efc2cb8cbd2"
+    },
+    {
+      "chunk_index": 2,
+      "n_rows": 1090,
+      "text_sha256": "e465ccd8f85d5d2e3b7418ace0052d5836f350c9a94289a85abe3f1c708341b0",
+      "npz_observed_sha256": "c46985b538509b077f0c5440a696172b9e0f4cc44f4e82ddd2c89b87b1e064dd"
+    },
+    {
+      "chunk_index": 3,
+      "n_rows": 1090,
+      "text_sha256": "b72c76086cc591f8844b89a980d30db1bac28bd5dcb137aba73fed814b5f728d",
+      "npz_observed_sha256": "2fd7d9287dd363d86da203fe463bd478b6244d2ff417ab0a22bcc5cd4655a9a9"
+    },
+    {
+      "chunk_index": 4,
+      "n_rows": 1090,
+      "text_sha256": "60d5b9470b3b15173cb16e4f2d12e89fc26374599f87b3e9de8fff605216b1bc",
+      "npz_observed_sha256": "d478bc580ad2fa5768dd9092d9944fde38c0998287ed4aa0a85fe0b116fa119a"
+    },
+    {
+      "chunk_index": 5,
+      "n_rows": 1090,
+      "text_sha256": "054da6ba1322d9c2096428fb4e9ef4ca9b92953140e05cfcc10a60b4ebaad8c9",
+      "npz_observed_sha256": "9d2b553826436828bab3184a5a3e53f2324bbf1f865c7ab2142d30de6c3a8d17"
+    },
+    {
+      "chunk_index": 6,
+      "n_rows": 1090,
+      "text_sha256": "e28f58e758dc65ac31b0422804ab1b6baedad014cc2f5ebc00f6c67aa50e8e0d",
+      "npz_observed_sha256": "132e672816ee9ce6ab116c9f172e88aa4d2936177f95e573064d57f9fc8aa6d9"
+    },
+    {
+      "chunk_index": 7,
+      "n_rows": 1090,
+      "text_sha256": "ce8fc72a179139c0c3ddc2fb40576fa223534103e3e9ceeee819c95189b1f010",
+      "npz_observed_sha256": "db15adb339e0c8ae9783311726cbada74a56ce719d5e41fdc92b638822b485c2"
+    },
+    {
+      "chunk_index": 8,
+      "n_rows": 1089,
+      "text_sha256": "e55ca4920e7ccf5dbe5e8eedb0749752c72699240bedb062c474f43c399abf60",
+      "npz_observed_sha256": "465875e18a922e64e5dc0980a34b8b5c1b8aa0ae134e3d876c8187f489088323"
+    },
+    {
+      "chunk_index": 9,
+      "n_rows": 1089,
+      "text_sha256": "89e91a1acd6d4344a087858cd6b8b4bb7e87322a6a63faa14b2f998fe9ec3c00",
+      "npz_observed_sha256": "095fccccfd735fd2776148a167a78d7bfe526de7532624366d84acff2d22de9d"
+    },
+    {
+      "chunk_index": 10,
+      "n_rows": 1089,
+      "text_sha256": "714de35c246e329360c7025da4488447ab10b1720c8c1465ef02f518e6aae689",
+      "npz_observed_sha256": "2bc8605b380967bd08460f07d63c527713d8d0b1fbaa6c03f16e87c064c6f1fb"
+    },
+    {
+      "chunk_index": 11,
+      "n_rows": 1089,
+      "text_sha256": "b910fcf6887ffb735978e483ffc3a6403f5de8508ea750008f5937813fe32ce8",
+      "npz_observed_sha256": "174c4ef84b7e0ed4370c15045acab495ba2f3927e1f92b5d3d396a61961dc520"
+    },
+    {
+      "chunk_index": 12,
+      "n_rows": 1089,
+      "text_sha256": "6f2623d56e51a8abe6ae86fde9c9090f1a2d3f618d99159f4fb0275e430e4a05",
+      "npz_observed_sha256": "628add281caa3eae8fa70044592c38f54d5aed3c6196fadcdf1e485387abc688"
+    },
+    {
+      "chunk_index": 13,
+      "n_rows": 1089,
+      "text_sha256": "4b22d67b93959618355dd2a42ea13b9c0987b33d89ecab37613e65f4fc68594a",
+      "npz_observed_sha256": "cbfb6328e3e662d06a7f74739c889799aff1f9c55d6e18ab7ff2cabaa0a7ba48"
+    },
+    {
+      "chunk_index": 14,
+      "n_rows": 1089,
+      "text_sha256": "991228fddb3adef0ae552a6e728f32a3fcd0da5e29a4332f8455cf93a5e08867",
+      "npz_observed_sha256": "6b4cc90d3247be44a7b945949f3d50e11eaae625578ec89ce916ced75ffe588d"
+    },
+    {
+      "chunk_index": 15,
+      "n_rows": 1089,
+      "text_sha256": "6c5c349f3f3749eada5ced4ab934cd234fe4375ed3b8e16393c78cba7f3b53a4",
+      "npz_observed_sha256": "265ce1c21853d8105056ca89e130d3ac214be92a18baf7fc3da42786c85f3393"
+    },
+    {
+      "chunk_index": 16,
+      "n_rows": 1089,
+      "text_sha256": "be4aa256b166534100b4a790febeb37fffca57e2b87f83ab9b720501864214d7",
+      "npz_observed_sha256": "c81b50ed1d0020588a8079794de1f97288b01c9ee7f1e882d6fb3bc9dda5f0b1"
+    },
+    {
+      "chunk_index": 17,
+      "n_rows": 1089,
+      "text_sha256": "5b499162ed739ea9b6c5eeb8778966eac40260ebf6ed26b4db5e2bc1571ef190",
+      "npz_observed_sha256": "839c6519142634ea72cdab3200efd7d06f73d59fcb78a80b94d574ce5cb424cf"
+    },
+    {
+      "chunk_index": 18,
+      "n_rows": 1089,
+      "text_sha256": "d5d351d976a5785530e3e4cc2852c29786719511e46456a665d9280fbc87521d",
+      "npz_observed_sha256": "eda6a527a842863ce1dcf01d9a2c87c8538bf9c2ccbb11bcf327a1a88886c2e5"
+    },
+    {
+      "chunk_index": 19,
+      "n_rows": 1089,
+      "text_sha256": "4a8a496818d44e0afbd91b32a241b73f3e9c697c40beed4e3b0537c80a008d3d",
+      "npz_observed_sha256": "101c38d192a2ba64297086dca54b3e7276e512a186e3f82b86a438edc93d07f2"
+    }
+  ]
+}

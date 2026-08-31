@@ -1,0 +1,9 @@
+{
+  "manifest_path": "results/step04_rosspca_sweep/manifest/rosspca_run_manifest.tsv",
+  "source_manifest_path": "results/step04_rosspca_sweep/manifest/rosspca_run_manifest.tsv",
+  "n_manifest_runs": 404,
+  "n_rosspca_metrics_found": 404,
+  "n_rosspca_missing": 0,
+  "n_pca_baseline_metrics_found": 1,
+  "summary_dir": "results/step04_rosspca_sweep/summary"
+}

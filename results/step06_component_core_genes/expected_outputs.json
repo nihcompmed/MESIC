@@ -1,0 +1,127 @@
+{
+  "step": "step06_component_core_genes",
+  "inputs": {
+    "step05_canonical_basis_npz": {
+      "path": "results/step05_selected_basis/genespar_clean_pubmedbert_k50_selected_rosspca_basis.npz",
+      "sha256": "f10789ad34de7bd2e5543ab02f1601f0997bccbfb745ccaaa452b85b36e0d7e3",
+      "arrays": {
+        "genes": {
+          "shape": [21788],
+          "dtype": "<U25"
+        },
+        "P": {
+          "shape": [21788, 50],
+          "dtype": "float32"
+        },
+        "Z": {
+          "shape": [21788, 50],
+          "dtype": "float32"
+        },
+        "W": {
+          "shape": [50, 768],
+          "dtype": "float32"
+        },
+        "mean": {
+          "shape": [768],
+          "dtype": "float32"
+        }
+      }
+    },
+    "step01_embedding_input_tsv": {
+      "path": "results/step01_ncbi_summary_texts/n21788_geneSPAR-2026-current-summary-only_no-alias-rescue_citations-kept_external-download-cleaned.tsv",
+      "sha256": "65fc3b5b4a7158835d6a75c15f2f1b841668148393e90b06574cfc48034c854a",
+      "n_genes": 21788,
+      "note": "Generated locally by Step01 and ignored by Git."
+    },
+    "step05_component_summary_tsv": {
+      "path": "results/step05_selected_basis/selected_component_summary.tsv",
+      "sha256": "d667a60865eaf72776ef69be84623e533d98f4d9e9406e388382c8d889781c79",
+      "rows_including_header": 51
+    }
+  },
+  "selected_fit": {
+    "fit_tag": "k50_ls1_seed021_random_normalized",
+    "k": 50,
+    "lambda_score": 1.0,
+    "lambda_ortho": 0.1,
+    "init": "random_normalized",
+    "seed": 21,
+    "median_core_size": 18,
+    "median_energy_retained": 0.05057649003181808,
+    "largest_core_component_1based": 25,
+    "largest_core_gene_count": 1821
+  },
+  "core_invariants": {
+    "n_genes": 21788,
+    "n_components": 50,
+    "n_core_gene_rows": 4412,
+    "n_preview_rows": 813,
+    "n_unique_core_genes": 4165,
+    "n_genes_in_multiple_component_cores": 223,
+    "mean_components_per_core_gene": 1.0593037214885954,
+    "max_components_per_gene": 4,
+    "component_core_count_min": 6,
+    "component_core_count_median": 18,
+    "component_core_count_max": 1821,
+    "component_retained_energy_min": 0.00795474143259101,
+    "component_retained_energy_median": 0.05057649003181808,
+    "component_retained_energy_max": 0.7863082414509421
+  },
+  "tracked_outputs": {
+    "results/step06_component_core_genes/README.md": {
+      "sha256": "42c6d7b3c3b1c44e2983cbe1fc9cd769cea65720941ed1d9056e64289d21412f",
+      "bytes": 1160
+    },
+    "results/step06_component_core_genes/selected_component_iterpr_gene_sets_simple.tsv": {
+      "sha256": "04644a7b01b1fcbfeb1d5e0fb3bfa83b03ab876f92d2eeffc3ca809209d6e036",
+      "bytes": 35850,
+      "rows_including_header": 51
+    },
+    "results/step06_component_core_genes/selected_component_iterpr_gene_sets_simple.gmt": {
+      "sha256": "b74893a2791eacb8df32fa36f7ae3ca8c3135fee96952507aaf1ec1f586b617e",
+      "bytes": 37789,
+      "rows": 50
+    },
+    "results/step06_component_core_genes/selected_component_core_gene_summary.tsv": {
+      "sha256": "3817d24e8f9af914660790d57f80a1b430cd385dae86ac5b1290b708cc10f100",
+      "bytes": 15172,
+      "rows_including_header": 51
+    },
+    "results/step06_component_core_genes/selected_component_core_genes_long.tsv": {
+      "sha256": "81cc201238685230592cd71785159eb7637744e8f316cbce59d9ca8aaa6b245f",
+      "bytes": 747755,
+      "rows_including_header": 4413
+    },
+    "results/step06_component_core_genes/selected_component_core_genes_top20_preview.tsv": {
+      "sha256": "2a693f60a909dd99d0b2f2b82e7257328c4b397da8cab242fb50de2e95d72fc7",
+      "bytes": 136548,
+      "rows_including_header": 814
+    },
+    "results/step06_component_core_genes/selected_n21788_modeled_gene_background.txt": {
+      "sha256": "c4f69ea4e16c7a2942080a222c9fb8c5775ac47ec39768b9274f9b5b40f4ef52",
+      "bytes": 145660,
+      "rows": 21788
+    },
+    "results/step06_component_core_genes/step06_component_core_genes_metadata.json": {
+      "sha256": "6929e049053df3fc3c6c4c9cb04c7878d723b5c81f94b6aeb38b6b7331d8d500",
+      "bytes": 2495
+    }
+  },
+  "generated_locally_not_tracked": {
+    "results/step06_component_core_genes/k50_ls1_seed021_random_normalized_component_iterpr_gene_sets_simple.tsv": {
+      "sha256": "04644a7b01b1fcbfeb1d5e0fb3bfa83b03ab876f92d2eeffc3ca809209d6e036",
+      "bytes": 35850,
+      "reason": "Byte-identical fit-specific alias of selected_component_iterpr_gene_sets_simple.tsv."
+    },
+    "results/step06_component_core_genes/k50_ls1_seed021_random_normalized_component_iterpr_gene_sets_simple.gmt": {
+      "sha256": "b74893a2791eacb8df32fa36f7ae3ca8c3135fee96952507aaf1ec1f586b617e",
+      "bytes": 37789,
+      "reason": "Byte-identical fit-specific alias of selected_component_iterpr_gene_sets_simple.gmt."
+    }
+  },
+  "upload_policy": {
+    "track_component_core_tables": true,
+    "track_fit_specific_aliases": false,
+    "reason": "All Step06 canonical outputs total about 1 MB. The fit-specific aliases duplicate the selected simple TSV/GMT bytes."
+  }
+}

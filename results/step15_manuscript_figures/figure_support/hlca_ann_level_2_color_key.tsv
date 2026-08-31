@@ -1,0 +1,12 @@
+panel	label	n_cells	color_hex
+ann_level_2	Myeloid	45483	#4E79A7
+ann_level_2	Alveolar epithelium	25657	#F28E2B
+ann_level_2	Lymphoid	17896	#59A14F
+ann_level_2	Blood vessels	15099	#E15759
+ann_level_2	Airway epithelium	11449	#B07AA1
+ann_level_2	Fibroblast lineage	3151	#76B7B2
+ann_level_2	Lymphatic EC	2396	#EDC948
+ann_level_2	Smooth muscle	583	#FF9DA7
+ann_level_2	Mesothelium	164	#9C755F
+ann_level_2	Hematopoietic stem cells	13	#BAB0AC
+ann_level_2	Submucosal Gland	3	#8CD17D

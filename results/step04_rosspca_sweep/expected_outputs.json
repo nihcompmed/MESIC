@@ -1,0 +1,154 @@
+{
+  "step": "step04_rosspca_sweep",
+  "inputs": {
+    "step02_pubmedbert_npz": {
+      "path": "results/step02_pubmedbert_embedding/genespar_2026_summary_only_external_download_cleaned_n21788_pubmedbert_dense.npz",
+      "observed_sha256": "619cb4b48c9c6fccff70da07528455d56193552b69310fa2afef0fd0aa16ced8",
+      "n_genes": 21788,
+      "embedding_dim": 768
+    },
+    "step03_horn_json": {
+      "path": "results/step03_horn_parallel_analysis/summary/pubmedbert_clean_n21788_horn_result.json",
+      "k": 50,
+      "n_perm": 200,
+      "percentile": 95.0,
+      "seed": 2023
+    }
+  },
+  "configuration": {
+    "k": 50,
+    "lambda_scores": [0.01, 0.1, 0.5, 1.0],
+    "lambda_ortho": 0.1,
+    "random_normalized_seeds": {
+      "start": 1,
+      "end": 100,
+      "n_per_lambda": 100
+    },
+    "pca_init_seeds": [2023],
+    "total_steps": 5000,
+    "subsample_fraction": 0.05,
+    "n_random_normalized_fits": 400,
+    "n_pca_initialized_fits": 4,
+    "n_rosspca_fits_total": 404,
+    "n_ordinary_pca_baseline": 1
+  },
+  "biowulf_audit_20260830": {
+    "date": "Sun Aug 30 22:10:59 EDT 2026",
+    "host": "cn0047",
+    "scope": "Biowulf GeneSPAR root",
+    "n_rosspca_manifests_found": 1,
+    "manifest_sha256": "3d9ec4232abecc7a02a17d2782d043622cfb2a98bacf53f6470de932fac2e98f",
+    "manifest_rows_excluding_header": 404,
+    "manifest_mtime": "2026-08-21 22:43:39.236588692 -0400",
+    "n_step04_code_folders_found": 1,
+    "result_folder_mtime": "2026-08-22 01:44:51.513602193 -0400",
+    "fit_dirs": 404,
+    "n_rosspca_metrics_found": 404,
+    "n_rosspca_missing": 0,
+    "n_pca_baseline_metrics_found": 1,
+    "selected_fit_tag": "k50_ls1_seed021_random_normalized"
+  },
+  "metrics": {
+    "one_time_pr": "participation ratio of every dense score component, rounded for one-pass effective core size",
+    "fixed_point_pr_core_size": "iterative participation-ratio core size after sorting squared component scores",
+    "retained_core_energy": "fraction of squared component-score energy retained by the fixed-point PR core",
+    "w_orthogonality": "orthogonality diagnostics computed from row-normalized W"
+  },
+  "selection_rule": {
+    "name": "auto_upper_left_random_initialized_rosspca",
+    "axis_limits": {
+      "x_min": 13.8,
+      "x_max": 34.2,
+      "y_min": 0.014,
+      "y_max": 0.057
+    },
+    "distance": "Euclidean distance to the upper-left plot corner after normalizing median core size and retained energy by the plotted axis limits",
+    "eligible_points": "random-initialized RossPCA fits only"
+  },
+  "selected_fit": {
+    "fit_tag": "k50_ls1_seed021_random_normalized",
+    "k": 50,
+    "lambda_score": 1.0,
+    "lambda_ortho": 0.1,
+    "init": "random_normalized",
+    "seed": 21,
+    "median_core_size": 18.0,
+    "median_energy_retained": 0.05057649003181808,
+    "one_time_pr_count_median": 2369.0,
+    "w_gram_fro_error_per_component": 0.02398477338647836,
+    "upper_left_distance_plot_normalized": 0.25436805733294493
+  },
+  "tracked_outputs": {
+    "results/step04_rosspca_sweep/manifest/rosspca_run_manifest.tsv": {
+      "sha256": "3d9ec4232abecc7a02a17d2782d043622cfb2a98bacf53f6470de932fac2e98f",
+      "bytes": 96140,
+      "rows_including_header": 405
+    },
+    "results/step04_rosspca_sweep/summary/collect_metadata.json": {
+      "sha256": "d8e0d1763b5ccac48f228f05e9a4e3140664a93f3727dfe5ffbf98f4d82ad206",
+      "bytes": 360
+    },
+    "results/step04_rosspca_sweep/summary/combined_model_selection_points.tsv": {
+      "sha256": "47fc6faf1d51e6825d95ac09141008c10b68d659df30accc7dfa2865a3977ed9",
+      "bytes": 81036,
+      "rows_including_header": 406
+    },
+    "results/step04_rosspca_sweep/summary/pca_baseline_metrics.tsv": {
+      "sha256": "72e5c3fe7380e9c08489b6ffdc4411c7a05847b546406ebb043ef472ff0efe9d",
+      "bytes": 2100,
+      "rows_including_header": 2
+    },
+    "results/step04_rosspca_sweep/summary/rosspca_sweep_group_summary.tsv": {
+      "sha256": "2df464bc3c13b6cd07017c85f7e1b3215abe863e688197f55f7ea6e85a69af6a",
+      "bytes": 1706,
+      "rows_including_header": 9
+    },
+    "results/step04_rosspca_sweep/summary/rosspca_sweep_metrics.tsv": {
+      "sha256": "df0da5f4297300b32c0b31042bd5ab128b124a52acace45ee558d16d4076c1f9",
+      "bytes": 432799,
+      "rows_including_header": 405
+    },
+    "results/step04_rosspca_sweep/summary/rosspca_sweep_component_metrics.tsv": {
+      "sha256": "a20ceb9ef9b158ba00a193d6e3ae5127ff3b5d39712afe85947276ddb74c6d69",
+      "bytes": 3032945,
+      "rows_including_header": 20201
+    },
+    "results/step04_rosspca_sweep/figures/fig_k50_lambda_sweep_energy_size.png": {
+      "sha256": "3992c4c7f75c659491aeebf364fd4af18f2edf2b951bf9ee38a1cc5a83628fec",
+      "bytes": 798960
+    }
+  },
+  "generated_locally_not_tracked": {
+    "results/step04_rosspca_sweep/fits/": {
+      "n_fit_directories": 404,
+      "per_fit_outputs": [
+        "pubmedbert_ross_p.npz",
+        "metadata.json",
+        "lambda_sweep_metrics.json",
+        "lambda_sweep_metrics.tsv",
+        "component_summary.tsv",
+        "time_v.txt"
+      ]
+    },
+    "results/step04_rosspca_sweep/pca_baseline/": {
+      "per_fit_outputs": [
+        "pubmedbert_pca_baseline.npz",
+        "metadata.json",
+        "lambda_sweep_metrics.json",
+        "lambda_sweep_metrics.tsv",
+        "component_summary.tsv",
+        "time_v.txt"
+      ]
+    },
+    "results/step04_rosspca_sweep/step04_environment_audit.json": {
+      "created_by": "pipeline/step04_rosspca_sweep/scripts/audit_step04_environment.py",
+      "policy": "ignored unless we decide to track one final Biowulf package audit"
+    }
+  },
+  "upload_policy": {
+    "track_manifest_summary_tables_and_figure": true,
+    "ignore_fit_directories": true,
+    "ignore_npz_arrays": true,
+    "reason": "The tracked tables and figure are enough to audit the Step04 selection; the 2.6 GB per-fit arrays are generated from Step02/Step03 on Biowulf."
+  }
+}

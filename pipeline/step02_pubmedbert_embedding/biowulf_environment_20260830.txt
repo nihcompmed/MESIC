@@ -1,0 +1,31 @@
+DATE=Sun Aug 30 20:58:09 EDT 2026
+HOST=cn0047
+PYTHON_BIN=/data/duanx3/venvs/geneembed/bin/python
+HF_HOME=/data/duanx3/hf_cache
+TRANSFORMERS_CACHE=/data/duanx3/hf_cache/transformers
+MODEL_ID=microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract-fulltext
+
+transformers==4.57.6
+huggingface_hub==0.36.2
+torch==2.8.0
+numpy==2.0.2
+
+Cache path:
+/data/duanx3/hf_cache/transformers/models--microsoft--BiomedNLP-PubMedBERT-base-uncased-abstract-fulltext
+
+refs/main:
+e1354b7a3a09615f6aba48dfad4b7a613eef7062
+
+Cached snapshots:
+e1354b7a3a09615f6aba48dfad4b7a613eef7062
+
+Snapshot file times:
+2026-07-05 23:40:17.3948279810 tokenizer_config.json
+2026-07-05 23:40:17.4884651800 config.json
+2026-07-05 23:40:17.7071911960 vocab.txt
+2026-07-05 23:40:21.3399595200 pytorch_model.bin
+
+Snapshot file checksums:
+56bab767c02bc792897638feb8addc06d483d9c73769a5f554bbabea1f5507a1  config.json
+53b6f42b8b8daddbdc6d3532c324187a92b46c1602bd6e8d4ad5a413b4fc90e1  tokenizer_config.json
+79489a52be45e6fa033521e8ce8e4f62aedc0a742ee2aa6fc04667e5b0b1454d  vocab.txt

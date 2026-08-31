@@ -1,0 +1,2 @@
+setting_id	family	method	n_neighbors	resolution	k	n_runs	n_cells	seed_min	seed_max	selection	source_catalog
+leiden_nn40_r0p275_exact6	leiden	leiden	40	0.275	6	983	121894	1	1000	exact_k_only	results/step12_hlca_leiden_consensus/sweep/summary/leiden_partition_catalog.tsv

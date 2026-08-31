@@ -1,0 +1,155 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+*.so
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+.matplotlib/
+.mpl_cache/
+.mplconfig/
+.numba_cache/
+
+# Logs and scheduler output
+logs/
+*.log
+*.out
+*.err
+slurm-*.out
+
+# Local external inputs. Keep only documentation here.
+data/external_reference_inputs/*
+!data/external_reference_inputs/README.md
+!data/external_reference_inputs/NCBI_summary_of_genes.json
+
+# Large external datasets and prepared expression matrices. Readers place these
+# locally before rerunning the relevant steps; GitHub tracks only manifests.
+external_artifacts/**
+!external_artifacts/
+!external_artifacts/README.md
+!external_artifacts/step09_expression_projection.json
+!external_artifacts/step14_hlca_unknown_transfer.json
+
+# Heavy/generated intermediates. Final small tables and selected artifacts can
+# be explicitly unignored later once each step is audited.
+results/**/chunks/
+results/**/fits/
+results/**/*.h5ad
+results/**/*.h5
+results/**/*.loom
+results/**/*.mtx
+results/**/*.npz
+results/**/*.npy
+results/**/*.pkl
+results/**/*.pickle
+
+# Step01 materialized text tables are generated locally from the compressed
+# frozen comparison input in data/frozen_inputs/.
+results/step01_ncbi_summary_texts/*.tsv
+results/step01_ncbi_summary_texts/*.sha256
+results/step01_ncbi_summary_texts/step01_*.json
+results/step01_ncbi_summary_texts/split_groups_cleaned_for_embedding/
+
+# Step02 PubMedBERT embeddings are generated locally/on Biowulf from the
+# Step01 TSV. Keep the local result mirror, but do not upload matrices/chunks.
+results/step02_pubmedbert_embedding/*.npz
+results/step02_pubmedbert_embedding/chunks/
+results/step02_pubmedbert_embedding/summary/pubmedbert_clean_n21788_summary_only_embedding_summary.*
+
+# Step03 Horn null spectra are generated from the Step02 matrix. Keep the
+# local chunk mirror and collected NPZ, but upload only the small JSON/TSV
+# decision summary and expected-output manifest.
+results/step03_horn_parallel_analysis/chunks/
+results/step03_horn_parallel_analysis/summary/*.npz
+
+# Step04 RossPCA sweep fits are generated on Biowulf and are too large for the
+# GitHub release. Track the manifest, summary TSV/JSON files, and final
+# model-selection figure only.
+results/step04_rosspca_sweep/fits/
+results/step04_rosspca_sweep/pca_baseline/
+results/step04_rosspca_sweep/**/*.npz
+results/step04_rosspca_sweep/step04_environment_audit.json
+
+# Step05 exports the final selected seed021 basis. Track the stable canonical
+# NPZ because downstream steps depend on it; ignore the duplicate exact-tag copy
+# and local timing output.
+!results/step05_selected_basis/genespar_clean_pubmedbert_k50_selected_rosspca_basis.npz
+results/step05_selected_basis/*_pubmedbert_ross_p.npz
+results/step05_selected_basis/selected_time_v.txt
+
+# Step06 writes fit-specific aliases for the selected simple component-core
+# TSV/GMT. They are byte-identical to the canonical selected files.
+results/step06_component_core_genes/k50_*_component_iterpr_gene_sets_simple.tsv
+results/step06_component_core_genes/k50_*_component_iterpr_gene_sets_simple.gmt
+
+# Step07 tracks the compact full benchmark result bundle, but local smoke runs
+# and per-fold swarm outputs are scratch/regeneration artifacts.
+pipeline/step07_gene_class_prediction/*.swarm
+results/step07_gene_class_prediction/fold_runs/
+results/step07_gene_class_prediction_smoke*/
+
+# Step08 tracks tabular annotation/enrichment outputs. Optional card figures
+# will be selected explicitly during figure migration.
+results/step08_annotation_enrichment/figures/
+
+# Step09 expression inputs and generated cell-level Z matrices are local-only.
+# Track the compact matched-gene, core-overlap, and summary audit files.
+results/step09_expression_projection/**/*.npz
+
+# Step10 tracks compact outlier summaries and model-selection tables. The
+# all-cell ranked ledger and figure renders are regenerated locally.
+results/step10_cardiomyocyte_outliers/global_ledoitwolf_mahalanobis_drop_zero_core/global_mahalanobis_ranked.tsv
+results/step10_cardiomyocyte_outliers/figures/
+
+# Step11 uses the Step09 HLCA reference NPZ and generates KNN/Leiden graph
+# caches locally or on HPC. Keep the precompute directory and swarm file out of
+# the GitHub upload; the compact audit remains tracked.
+results/step11_hlca_reference_projection/precompute/
+pipeline/step11_hlca_reference_projection/*.swarm
+
+# Step12 runs the full Banovich/Kropski Leiden sweep and consensus branch. The
+# GitHub upload tracks scripts and compact summaries, not 120,000 partitions or
+# per-cell consensus ledgers.
+pipeline/step12_hlca_leiden_consensus/*.swarm
+results/step12_hlca_leiden_consensus/sweep/
+results/step12_hlca_leiden_consensus/seed_outcomes/figures/
+results/step12_hlca_leiden_consensus/pairwise_ari/candidate_runs.tsv
+results/step12_hlca_leiden_consensus/pairwise_ari/exact_pairwise_chunks/
+results/step12_hlca_leiden_consensus/pairwise_ari/exact_pairwise_labels/
+results/step12_hlca_leiden_consensus/pairwise_ari/figures/
+results/step12_hlca_leiden_consensus/consensus/consensus_runs.tsv
+results/step12_hlca_leiden_consensus/consensus/final_labels/
+results/step12_hlca_leiden_consensus/consensus/cell_confidence/
+results/step12_hlca_leiden_consensus/consensus/within_method_pairwise_ari/
+results/step12_hlca_leiden_consensus/consensus/figures/
+results/step12_hlca_leiden_consensus/consensus/umap/
+
+# Step13 tracks compact model-selection and interpretation tables. Held-out
+# per-cell predictions and rendered figures are regenerated locally.
+results/step13_hlca_multiclass_enet/*heldout_predictions.tsv
+results/step13_hlca_multiclass_enet/figures/
+
+# Step14 tracks compact transfer summaries. Query/reference caches, per-cell
+# assignments, joined comparison ledgers, optional level-1 analyses, and
+# rendered figures are regenerated locally.
+results/step14_hlca_unknown_transfer/query_cache/*.npz
+results/step14_hlca_unknown_transfer/query_cache/*metadata.tsv.gz
+results/step14_hlca_unknown_transfer/reference/
+results/step14_hlca_unknown_transfer/reference_scanvi/*.npz
+results/step14_hlca_unknown_transfer/reference_scanvi/banovich_reference_labels.tsv
+results/step14_hlca_unknown_transfer/reference_scanvi/banovich_reference_metadata.tsv
+results/step14_hlca_unknown_transfer/**/*assignments.tsv.gz
+results/step14_hlca_unknown_transfer/**/*assignments_with_metadata.tsv.gz
+results/step14_hlca_unknown_transfer/comparison_newP_blob_vs_scanvi_annlevel2/*joined.tsv.gz
+results/step14_hlca_unknown_transfer/figures/
+results/step14_hlca_unknown_transfer/level1_optional/
+
+# Step15 tracks plotting scripts and compact figure-support inputs. Rendered
+# manuscript figures are local products.
+results/step15_manuscript_figures/figures/
+
+# Temporary local staging.
+tmp/
+scratch/

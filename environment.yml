@@ -1,0 +1,32 @@
+name: genespar
+channels:
+  - conda-forge
+  - pytorch
+dependencies:
+  - python>=3.9
+  - numpy
+  - pandas
+  - scipy
+  - h5py
+  - scikit-learn
+  - matplotlib
+  - seaborn
+  - jax
+  - jaxlib
+  - optax
+  - pyyaml
+  - tqdm
+  - pytest
+  - pytorch
+  - pip
+  - pip:
+      - transformers
+      - xgboost
+      - scanpy
+      - anndata
+      - umap-learn
+      - leidenalg
+      - igraph
+      - mygene
+      - requests
+      - beautifulsoup4

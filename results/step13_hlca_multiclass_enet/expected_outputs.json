@@ -1,0 +1,270 @@
+{
+  "description": "Multinomial elastic-net logistic regression predicting final HLCA consensus clusters from 49D GeneSPAR Z.",
+  "generated_inputs_not_tracked": {
+    "results/step09_expression_projection/hlca_banovich_kropski/banovich_newP_corefiltered_for_leiden_precompute.npz": {
+      "reason": "Step09 generated HLCA Z matrix; ignored by Git because it is a large generated matrix.",
+      "required_for_full_rerun": true
+    },
+    "results/step12_hlca_leiden_consensus/consensus/final_labels/final_consensus_labels_threshold_0p95.tsv": {
+      "reason": "Step12 generated per-cell final labels; ignored by Git as row-level consensus output.",
+      "required_for_full_rerun": true
+    }
+  },
+  "generated_outputs_not_tracked": {
+    "results/step13_hlca_multiclass_enet/figures/": {
+      "tracked_by_git": false
+    },
+    "results/step13_hlca_multiclass_enet/multiclass_enet_max_balanced_accuracy_heldout_predictions.tsv": {
+      "tracked_by_git": false
+    },
+    "results/step13_hlca_multiclass_enet/multiclass_enet_one_se_sparse_heldout_predictions.tsv": {
+      "tracked_by_git": false
+    },
+    "results/step13_hlca_multiclass_enet/multiclass_enet_within_0p5pp_sparse_heldout_predictions.tsv": {
+      "tracked_by_git": false
+    },
+    "results/step13_hlca_multiclass_enet/multiclass_enet_within_1pp_sparse_heldout_predictions.tsv": {
+      "tracked_by_git": false
+    }
+  },
+  "gitignored_paths_to_verify": [
+    "results/step13_hlca_multiclass_enet/multiclass_enet_within_0p5pp_sparse_heldout_predictions.tsv",
+    "results/step13_hlca_multiclass_enet/figures/fig_hlca_enet_multinomial_beta2_contribution_panelB_shortnames_notitle.png"
+  ],
+  "model_invariants": {
+    "cv_folds": 4,
+    "excluded_labels": [
+      "uncertain"
+    ],
+    "feature_key": "X_leiden",
+    "label_col": "leiden_final_label",
+    "labels_C": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6"
+    ],
+    "labels_L": [
+      "L1",
+      "L2",
+      "L3",
+      "L4",
+      "L5",
+      "L6"
+    ],
+    "max_balanced_accuracy_C": 0.1,
+    "max_balanced_accuracy_l1_ratio": 0.9,
+    "max_balanced_accuracy_test_balanced_accuracy": 0.989931942470608,
+    "n_cells_confident": 117928,
+    "n_cells_heldout_test": 23586,
+    "n_cells_train_for_cv": 94342,
+    "n_cv_grid_rows": 36,
+    "n_features": 49,
+    "primary_selection": "within_0p5pp_sparse",
+    "selected_C": 0.007,
+    "selected_final_all_fit_n_nonzero_coefficients": 114,
+    "selected_l1_ratio": 1.0,
+    "selected_test_balanced_accuracy": 0.9850758358513524,
+    "selected_test_macro_f1": 0.971248333484642,
+    "test_size": 0.2
+  },
+  "step": "step13_hlca_multiclass_enet",
+  "tracked_inputs": {
+    "pipeline/step13_hlca_multiclass_enet/README.md": {
+      "bytes": 1429,
+      "rows_including_header": 34,
+      "sha256": "7df12784450d6db06bf55fd2d0a9ac780210bf87ac62cccc3eaf4f2b94beb2b4"
+    },
+    "pipeline/step13_hlca_multiclass_enet/plot_step13_hlca_multiclass_enet_panel.sh": {
+      "bytes": 337,
+      "rows_including_header": 10,
+      "sha256": "88a436f49a041217ad3ade72c557709a162a8c0a0317a3db70505b3e053173c8"
+    },
+    "pipeline/step13_hlca_multiclass_enet/run_step13_hlca_multiclass_enet.sh": {
+      "bytes": 470,
+      "rows_including_header": 13,
+      "sha256": "03186adc8c578707ece31c4646d97d6c43ab0e19fdf79ce4bbebb39d574806ab"
+    },
+    "pipeline/step13_hlca_multiclass_enet/scripts/make_hlca_enet_multinomial_panelAB_shortnames.py": {
+      "bytes": 14289,
+      "rows_including_header": 414,
+      "sha256": "17807696df443a0cfa06dbe9a1f8a0f8460ab66a0057c9af1688f5ae41c54329"
+    },
+    "pipeline/step13_hlca_multiclass_enet/scripts/run_hlca_multiclass_enet_lr.py": {
+      "bytes": 48587,
+      "rows_including_header": 1122,
+      "sha256": "503eed21850d29dd2fe88a04f57270f44a362ed8f5222d5f5fe1fa43c061ee18"
+    },
+    "results/step08_annotation_enrichment/component_go_reactome_rnacentral_theme_coverage_summary.tsv": {
+      "bytes": 5602,
+      "rows_including_header": 51,
+      "sha256": "1cd46b4d2f6a20acffaed1ab99d1bf0a39861ab7a0dfe9d54149fa18b3ba25bd"
+    },
+    "results/step09_expression_projection/hlca_banovich_kropski/hlca_banovich_kropski_seed021_corefiltered_component_core_overlap.tsv": {
+      "bytes": 36052,
+      "rows_including_header": 51,
+      "sha256": "e3937df34175e2da16ac44ca86421a1a711c25a4a72303ab1ae3a2ddca03b39f"
+    },
+    "results/step09_expression_projection/hlca_banovich_kropski/hlca_banovich_kropski_seed021_corefiltered_projection_summary.json": {
+      "bytes": 3655,
+      "sha256": "17573719064c4a28dc5c8e88b3ef2b75035a197bf9542d4d70aa50565df1763f"
+    },
+    "results/step12_hlca_leiden_consensus/consensus/summary/consensus_summary__leiden_nn40_r0p275_exact6.json": {
+      "bytes": 1884,
+      "sha256": "e1dec76c1fe2aea8c919bd481459993487e72cf88b9a09675268200e302a04e6"
+    },
+    "results/step12_hlca_leiden_consensus/consensus/summary/final_label_counts_by_threshold.tsv": {
+      "bytes": 1040,
+      "rows_including_header": 15,
+      "sha256": "2f608123a5e9bd1cd6a9033955c42a9df0bba9715ef32001628a90461a2bbf5f"
+    },
+    "results/step15_manuscript_figures/figure_support/component_short_labels_for_manuscript_figures.tsv": {
+      "bytes": 6114,
+      "rows_including_header": 43,
+      "sha256": "f156138d8bd078bd8b17325ad6d51b824b8e75a16272b1d7278232a4d65bbd29"
+    },
+    "results/step15_manuscript_figures/figure_support/nn40_r0p275_consensus95_by_ann_level_2_counts_full.tsv": {
+      "bytes": 406,
+      "rows_including_header": 7,
+      "sha256": "f6be4edd48b1aa12e3d02bf509c3486ddc30b5364dea2ddad656e0eb74e26243"
+    },
+    "results/step15_manuscript_figures/figure_support/nn40_r0p275_consensus95_by_ann_level_2_counts_top9.tsv": {
+      "bytes": 339,
+      "rows_including_header": 7,
+      "sha256": "6f5b31d48704e039f2f20d944b0766dfed1ff02e1d79c7acd7ba91057e9b4cf6"
+    }
+  },
+  "tracked_outputs": {
+    "results/step13_hlca_multiclass_enet/README.md": {
+      "bytes": 572,
+      "rows_including_header": 16,
+      "sha256": "cf3dd5586ae66c77a48329fa8bdc2c28742c532c435c4780b55908553acfdbb5"
+    },
+    "results/step13_hlca_multiclass_enet/multiclass_enet_citation_supported_interpretation.md": {
+      "bytes": 8173,
+      "rows_including_header": 143,
+      "sha256": "8f525e6393029c121273bb6786a7f6f3b14025cfc8d56474f8eee2058c686919"
+    },
+    "results/step13_hlca_multiclass_enet/multiclass_enet_component_coefficients_long.tsv": {
+      "bytes": 491377,
+      "rows_including_header": 1177,
+      "sha256": "cd873c9b414ce04d1194bcd05eca84149e1a97ce2f0ff4c719944d89d77a2ff7"
+    },
+    "results/step13_hlca_multiclass_enet/multiclass_enet_cv_grid.tsv": {
+      "bytes": 16574,
+      "rows_including_header": 37,
+      "sha256": "670f0af39d80fd9a72463a9b8f52279d9b4f6934bddba0627efd09a897ad039b"
+    },
+    "results/step13_hlca_multiclass_enet/multiclass_enet_heldout_test_metrics.tsv": {
+      "bytes": 1399,
+      "rows_including_header": 5,
+      "sha256": "6c9491bec154554ff06466e8d146b8562917aa77aca012d9a6dd8ae98e7a2061"
+    },
+    "results/step13_hlca_multiclass_enet/multiclass_enet_interpretation_summary.md": {
+      "bytes": 7179,
+      "rows_including_header": 49,
+      "sha256": "b2933586e88784939a4f7b8e6a8862b037f36c30191d696f7623f79a4e7d43ec"
+    },
+    "results/step13_hlca_multiclass_enet/multiclass_enet_max_balanced_accuracy_centered_coefficients_wide.tsv": {
+      "bytes": 3533,
+      "rows_including_header": 7,
+      "sha256": "6975a50e34e62ac166ba9c2943a900c1a71f471ec8ba6e1cc50a38b97bf129a3"
+    },
+    "results/step13_hlca_multiclass_enet/multiclass_enet_max_balanced_accuracy_component_coefficients_long.tsv": {
+      "bytes": 128778,
+      "rows_including_header": 295,
+      "sha256": "0511b931e395ab792b3559aaf35ad338f2b5b9aecee1fdbd7aedc205dcfd44e5"
+    },
+    "results/step13_hlca_multiclass_enet/multiclass_enet_max_balanced_accuracy_heldout_classification_report.tsv": {
+      "bytes": 675,
+      "rows_including_header": 10,
+      "sha256": "1aac638063934b3f7e9438fbd5f76980caffb73939f6315d848b616b676909e4"
+    },
+    "results/step13_hlca_multiclass_enet/multiclass_enet_max_balanced_accuracy_heldout_confusion_matrix.tsv": {
+      "bytes": 139,
+      "rows_including_header": 7,
+      "sha256": "38ece67f3da6f0bea015094598adf0eed4c8733b3d9b017f797eeca6654e249c"
+    },
+    "results/step13_hlca_multiclass_enet/multiclass_enet_one_se_sparse_centered_coefficients_wide.tsv": {
+      "bytes": 3560,
+      "rows_including_header": 7,
+      "sha256": "8823dfe35939bd19d5ebd0cbe0dc5975b6344a18405540f17e40d046eb72a74a"
+    },
+    "results/step13_hlca_multiclass_enet/multiclass_enet_one_se_sparse_component_coefficients_long.tsv": {
+      "bytes": 125864,
+      "rows_including_header": 295,
+      "sha256": "e57f13d1de5029059a0e0df871069d09142898aadab87924e673b36476fcf81b"
+    },
+    "results/step13_hlca_multiclass_enet/multiclass_enet_one_se_sparse_heldout_classification_report.tsv": {
+      "bytes": 656,
+      "rows_including_header": 10,
+      "sha256": "86e5d5ba3a52e604f0bb5b41c14bd7d6c9943fc4ff3403c77ac84ae8ccb8d936"
+    },
+    "results/step13_hlca_multiclass_enet/multiclass_enet_one_se_sparse_heldout_confusion_matrix.tsv": {
+      "bytes": 139,
+      "rows_including_header": 7,
+      "sha256": "aed526ca75b569287b130e9dc840276ced797442404c5f7c8ce884b70c234df1"
+    },
+    "results/step13_hlca_multiclass_enet/multiclass_enet_run_summary.json": {
+      "bytes": 2351,
+      "sha256": "a5e0a346e2ada9622da19996e85aa407d94449d3b4573141c95ba272718ee7ea"
+    },
+    "results/step13_hlca_multiclass_enet/multiclass_enet_selected_models.tsv": {
+      "bytes": 2079,
+      "rows_including_header": 5,
+      "sha256": "ae45a058efb2102339b049e8ef93c7393b8e43a5ea8362e484edf839f400d17c"
+    },
+    "results/step13_hlca_multiclass_enet/multiclass_enet_top10_components.tsv": {
+      "bytes": 577265,
+      "rows_including_header": 1441,
+      "sha256": "1b6d4ca13139cafd3168c81166531e09f94024fe00b0b68939feabc4a6f2a41d"
+    },
+    "results/step13_hlca_multiclass_enet/multiclass_enet_within_0p5pp_sparse_centered_coefficients_wide.tsv": {
+      "bytes": 3562,
+      "rows_including_header": 7,
+      "sha256": "aa07adf054d137395a701726d0dd7679d4aa870f35865a0bddfef2b095e2445b"
+    },
+    "results/step13_hlca_multiclass_enet/multiclass_enet_within_0p5pp_sparse_component_coefficients_long.tsv": {
+      "bytes": 121875,
+      "rows_including_header": 295,
+      "sha256": "036f90b71e7bb06987b0f699fff38330bc35b692db708dec60a7a42c2dfbdbfc"
+    },
+    "results/step13_hlca_multiclass_enet/multiclass_enet_within_0p5pp_sparse_heldout_classification_report.tsv": {
+      "bytes": 675,
+      "rows_including_header": 10,
+      "sha256": "24565900e109adce0cbc03862469db976cf2d5cbf73624a081aae5c857ba5e0a"
+    },
+    "results/step13_hlca_multiclass_enet/multiclass_enet_within_0p5pp_sparse_heldout_confusion_matrix.tsv": {
+      "bytes": 141,
+      "rows_including_header": 7,
+      "sha256": "714ee7bdf644e81de048d7cba460c1053d7eb789fefe679c5e8321d0835e53ff"
+    },
+    "results/step13_hlca_multiclass_enet/multiclass_enet_within_1pp_sparse_centered_coefficients_wide.tsv": {
+      "bytes": 3337,
+      "rows_including_header": 7,
+      "sha256": "dcb80e3c3be4cb405215637a9101bfd09b6e27e5ac0e35bdc2e5bb06da1f4654"
+    },
+    "results/step13_hlca_multiclass_enet/multiclass_enet_within_1pp_sparse_component_coefficients_long.tsv": {
+      "bytes": 116417,
+      "rows_including_header": 295,
+      "sha256": "a078ac4fe1982bdca792a3531f0d3520e2be5790dfc6fee3012e002f7bc2bf5f"
+    },
+    "results/step13_hlca_multiclass_enet/multiclass_enet_within_1pp_sparse_heldout_classification_report.tsv": {
+      "bytes": 676,
+      "rows_including_header": 10,
+      "sha256": "58b7bfc09b0011f20d8a2d93887167ebae4608ba6d5f29c8d06a1a3e25ee64c2"
+    },
+    "results/step13_hlca_multiclass_enet/multiclass_enet_within_1pp_sparse_heldout_confusion_matrix.tsv": {
+      "bytes": 143,
+      "rows_including_header": 7,
+      "sha256": "efe5ad52e1da52c5e0a9822ab392aa8f970c52eea291312fff2fee5833c31ac9"
+    }
+  },
+  "upload_policy": {
+    "track_compact_model_tables": true,
+    "track_heldout_predictions": false,
+    "track_rendered_figures": false
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "step": "step07_gene_class_prediction",
+  "inputs": {
+    "step02_pubmedbert_m_npz": {
+      "path": "results/step02_pubmedbert_embedding/genespar_2026_summary_only_external_download_cleaned_n21788_pubmedbert_dense.npz",
+      "sha256": "619cb4b48c9c6fccff70da07528455d56193552b69310fa2afef0fd0aa16ced8",
+      "shape": [21788, 768],
+      "note": "Generated locally or on Biowulf by Step02 and ignored by Git."
+    },
+    "step05_selected_basis_npz": {
+      "path": "results/step05_selected_basis/genespar_clean_pubmedbert_k50_selected_rosspca_basis.npz",
+      "sha256": "f10789ad34de7bd2e5543ab02f1601f0997bccbfb745ccaaa452b85b36e0d7e3",
+      "P_shape": [21788, 50],
+      "selected_fit_tag": "k50_ls1_seed021_random_normalized"
+    }
+  },
+  "tracked_inputs": {
+    "pipeline/step07_gene_class_prediction/input_data/annotation_count_metadata.json": {
+      "sha256": "2fc09beca223366dd33ce10a453281b5e37ce06b31e8474e2ed43c220abb3296",
+      "bytes": 1747
+    },
+    "pipeline/step07_gene_class_prediction/input_data/genespar_n21788_gencode_v50_ensembl116_gene_type_by_symbol.tsv": {
+      "sha256": "a4054e170c38d96691dfe155eaa74299e37783bbf737745962d5af7562d3d936",
+      "bytes": 871092,
+      "rows_including_header": 21789
+    },
+    "pipeline/step07_gene_class_prediction/input_data/gencode_v50_ensembl116_gene_type_counts_for_genespar_n21788.tsv": {
+      "sha256": "9005fcdb3333e8ad98ed3ecb5474482570eb44879708dffbed843159878727c6",
+      "bytes": 491,
+      "rows_including_header": 28
+    }
+  },
+  "design": {
+    "features": ["M", "P"],
+    "classifiers": ["LR", "RF", "XGB"],
+    "n_splits": 5,
+    "n_repeats": 5,
+    "seed": 20260717,
+    "min_class_count": 20,
+    "top_n_classes": 0,
+    "save_predictions": true,
+    "save_probabilities": false
+  },
+  "classifier_settings": {
+    "LR": {
+      "standardize": true,
+      "max_iter": 5000,
+      "solver": "lbfgs"
+    },
+    "RF": {
+      "n_estimators": 500,
+      "max_features": "sqrt"
+    },
+    "XGB": {
+      "n_estimators": 500,
+      "max_depth": 4,
+      "learning_rate": 0.05,
+      "subsample": 0.9,
+      "colsample_bytree": 0.9,
+      "tree_method": "hist"
+    }
+  },
+  "invariants": {
+    "n_pubmedbert_genes_m": 21788,
+    "n_pubmedbert_genes_p": 21788,
+    "n_clean_labeled_genes": 21674,
+    "n_classes": 13,
+    "n_fold_metric_rows": 150,
+    "n_per_class_metric_rows": 1950,
+    "n_paired_by_fold_rows": 75,
+    "n_repeat_pooled_metric_rows": 30,
+    "n_fold_assignment_rows": 541850,
+    "n_prediction_rows": 650220
+  },
+  "label_counts": {
+    "protein_coding": 18482,
+    "miRNA": 1838,
+    "snoRNA": 396,
+    "lncRNA": 278,
+    "unprocessed_pseudogene": 254,
+    "transcribed_unprocessed_pseudogene": 99,
+    "IG_V_gene": 72,
+    "TR_J_gene": 66,
+    "TR_V_gene": 60,
+    "snRNA": 49,
+    "processed_pseudogene": 40,
+    "rRNA": 20,
+    "unitary_pseudogene": 20
+  },
+  "gzip_headers": {
+    "fold_assignments": ["repeat", "fold", "gene", "gene_type", "split"],
+    "predictions": ["feature", "classifier", "repeat", "fold", "gene", "true_label", "pred_label", "correct"]
+  },
+  "tracked_outputs": {
+    "results/step07_gene_class_prediction/README.md": {
+      "sha256": "6f9cc55d02221a3ae44fcc32b19e1d19a2fbaad412515985c05f03c38a2351a9",
+      "bytes": 1031
+    },
+    "results/step07_gene_class_prediction/clean_gencode_v50_pubmedbert_gene_labels.tsv": {
+      "sha256": "5b7303ba1de6b98097af42731d0364725ffef91824226b37f7ac778ba13c6d7a",
+      "bytes": 450659,
+      "rows_including_header": 21675
+    },
+    "results/step07_gene_class_prediction/fold_assignments.tsv.gz": {
+      "sha256": "421daba6018eb79b60e06b480cf5eae38ee46546c89a2646f602116145712999",
+      "uncompressed_sha256": "3984808e2255dc71f8322f7138e8fd60d0bb1f8e58ff83610e8136fdd5b7a9c7",
+      "bytes": 1861286,
+      "uncompressed_bytes": 16576263,
+      "rows_including_header": 541851
+    },
+    "results/step07_gene_class_prediction/fold_metrics.tsv": {
+      "sha256": "c73bb4967b4ef05feac17e57e25a228cf7ef08f16a37395d800815bd6857f678",
+      "bytes": 20106,
+      "rows_including_header": 151
+    },
+    "results/step07_gene_class_prediction/label_counts.tsv": {
+      "sha256": "6d8d43678ccf5e1b08f8f88ec518bbd47423adf8c9eea41528e77dd4d8d54f9b",
+      "bytes": 239,
+      "rows_including_header": 14
+    },
+    "results/step07_gene_class_prediction/metadata.json": {
+      "sha256": "16a988334c0014d18f825c46381e455ffda5db8b9ad8ff14ce4642668fd34aa7",
+      "bytes": 2320
+    },
+    "results/step07_gene_class_prediction/paired_m_vs_p_by_fold.tsv": {
+      "sha256": "520994d33287d4d961ba954719187464c025cd588ab06ec3ce739942d85d0f6f",
+      "bytes": 23156,
+      "rows_including_header": 76
+    },
+    "results/step07_gene_class_prediction/paired_m_vs_p_summary.tsv": {
+      "sha256": "7e6b2c3570bf8e4826c85d8287b14d653d2b246d3872089b9baffb808a4b7f34",
+      "bytes": 2298,
+      "rows_including_header": 4
+    },
+    "results/step07_gene_class_prediction/per_class_metrics.tsv": {
+      "sha256": "85368e91c7454f0534709118e1c69a1bf8373659da189b96b58359d40f881094",
+      "bytes": 113788,
+      "rows_including_header": 1951
+    },
+    "results/step07_gene_class_prediction/predictions.tsv.gz": {
+      "sha256": "c9ea1d09e652f87a7dfee850687b6e47f9569457d3918329063b70931100f250",
+      "uncompressed_sha256": "055457c060a861c5994bba9062dfbde48ebad714fc541ffeb38b81ce95f01552",
+      "bytes": 2618597,
+      "uncompressed_bytes": 31958685,
+      "rows_including_header": 650221
+    },
+    "results/step07_gene_class_prediction/repeat_pooled_metrics.tsv": {
+      "sha256": "de196cc34f87a5525904c1f2ddc8a409f07c3d9e8badc4fceb2262c8758e479d",
+      "bytes": 2751,
+      "rows_including_header": 31
+    },
+    "results/step07_gene_class_prediction/summary_by_condition_fold_mean.tsv": {
+      "sha256": "3f217ec8432e5f88771811f1fb3429ce2a68e6ceefd295644dd06607f204db8e",
+      "bytes": 3376,
+      "rows_including_header": 7
+    },
+    "results/step07_gene_class_prediction/summary_by_condition_repeat_pooled.tsv": {
+      "sha256": "0b2b5319477ea9f390a35f53b5272f7f4558d4c2b5e006102840752f8b7ce3d6",
+      "bytes": 2722,
+      "rows_including_header": 7
+    }
+  },
+  "upload_policy": {
+    "track_full_result_bundle": true,
+    "reason": "The full Step07 result bundle is about 4.9 MB and includes predictions needed for downstream confusion-matrix/figure reproduction. The Step02 M matrix required to rerun it remains ignored because it is regenerated by Step02."
+  }
+}

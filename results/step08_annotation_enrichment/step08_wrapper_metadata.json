@@ -1,0 +1,53 @@
+{
+  "assign_script": "pipeline/step08_annotation_enrichment/scripts/assign_component_themes_from_gene_sets.py",
+  "background": "results/step06_component_core_genes/selected_n21788_modeled_gene_background.txt",
+  "background_sha256": "c4f69ea4e16c7a2942080a222c9fb8c5775ac47ec39768b9274f9b5b40f4ef52",
+  "card_display_table_tsv": "results/step08_annotation_enrichment/component_card_display_table.tsv",
+  "core": "results/step06_component_core_genes/selected_component_iterpr_gene_sets_simple.tsv",
+  "core_sha256": "04644a7b01b1fcbfeb1d5e0fb3bfa83b03ab876f92d2eeffc3ca809209d6e036",
+  "default_max_term_size": 500,
+  "filter_q": "component",
+  "gmt_inputs": [
+    {
+      "path": "pipeline/step08_annotation_enrichment/external_gene_sets/go/go_bp_human_from_gaf.gmt",
+      "sha256": "a7d42e7a48340ddbd5c7373e7ae3828039f181dbdbfa7f9d06731d95dfd8f82e",
+      "size_bytes": 5755246,
+      "source": "GO_BP"
+    },
+    {
+      "path": "pipeline/step08_annotation_enrichment/external_gene_sets/go/go_mf_human_from_gaf.gmt",
+      "sha256": "95403ef026c8118326c5fcd2465475d96b641d3836cac1b627b887f51750f1b1",
+      "size_bytes": 1653228,
+      "source": "GO_MF"
+    },
+    {
+      "path": "pipeline/step08_annotation_enrichment/external_gene_sets/go/go_cc_human_from_gaf.gmt",
+      "sha256": "808aad756405607f2e61238d65932738e52bfc967ecc49fb9c9c61575543eabf",
+      "size_bytes": 1195031,
+      "source": "GO_CC"
+    },
+    {
+      "path": "pipeline/step08_annotation_enrichment/external_gene_sets/reactome/ReactomePathways.gmt",
+      "sha256": "89983d5c1f0af11c52edfeee7323eb425580ac6281d387a528562ab1787ce56b",
+      "size_bytes": 1032186,
+      "source": "Reactome"
+    },
+    {
+      "path": "pipeline/step08_annotation_enrichment/external_gene_sets/rnacentral/rnacentral_hgnc_joined_rna_gene_sets.gmt",
+      "sha256": "aa0b4015ccbe587cb9b080a654c49e92d7c1ebf647a13ffd12bc6a6cfc8bca4d",
+      "size_bytes": 28259,
+      "source": "RNAcentral"
+    }
+  ],
+  "min_overlap": 2,
+  "min_term_size": 5,
+  "note": "This is an external annotation enrichment layer over selected core genes; it should not be treated as proof that semantic axes are biological pathways.",
+  "outdir": "results/step08_annotation_enrichment",
+  "purpose": "GO/Reactome/RNAcentral enrichment for selected Step 06 fixed-point PR component cores.",
+  "q_threshold": 0.05,
+  "source_max_term_size": {
+    "RNAcentral": 2500
+  },
+  "step": "step08_annotation_enrichment",
+  "summary_tsv": "results/step08_annotation_enrichment/component_go_reactome_rnacentral_theme_coverage_summary.tsv"
+}

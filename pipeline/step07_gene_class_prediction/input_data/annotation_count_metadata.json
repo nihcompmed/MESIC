@@ -1,0 +1,27 @@
+{
+  "gene_universe_source": "results/step05_selected_basis/genespar_clean_pubmedbert_k50_selected_rosspca_basis.npz",
+  "n_genes": 21788,
+  "gencode_source": "gencode.v50.annotation.gtf.gz",
+  "gencode_expected_url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_50/gencode.v50.annotation.gtf.gz",
+  "gencode_release_header": [
+    "##description: evidence-based annotation of the human genome (GRCh38), version 50 (Ensembl 116)",
+    "##provider: GENCODE",
+    "##contact: gencode-help@ebi.ac.uk",
+    "##format: gtf",
+    "##date: 2026-04-08"
+  ],
+  "gencode_assignment": "Exact GeneSPAR symbol to GENCODE gene_name on gene records. If multiple gene records matched a symbol, assign the most frequent gene_type; ties are resolved lexicographically.",
+  "label_table": "pipeline/step07_gene_class_prediction/input_data/genespar_n21788_gencode_v50_ensembl116_gene_type_by_symbol.tsv",
+  "count_table": "pipeline/step07_gene_class_prediction/input_data/gencode_v50_ensembl116_gene_type_counts_for_genespar_n21788.tsv",
+  "rebuild_script": "pipeline/step07_gene_class_prediction/scripts/build_gencode_v50_gene_type_labels.py",
+  "migration_audit": {
+    "checked_on": "2026-08-30",
+    "current_basis_fit_tag": "k50_ls1_seed021_random_normalized",
+    "label_gene_set_equals_step05": true,
+    "label_order_equals_step05": true,
+    "label_gene_set_equals_step01": true,
+    "n_missing_labels_from_step05": 0,
+    "n_extra_labels_not_step05": 0,
+    "historical_note": "The local source metadata pointed at a nonfinal selected-basis NPZ because the GENCODE label table was first generated before the final Step05 basis was selected. The migrated public metadata records the revalidation against the Step05 seed021 basis."
+  }
+}

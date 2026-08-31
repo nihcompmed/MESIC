@@ -1,0 +1,229 @@
+{
+  "cmx1_top_label_n": 117,
+  "description": "Cardiomyocyte seed021 global Mahalanobis outliers and outlier-vs-rest elastic-net component summary.",
+  "elasticnet_invariants": {
+    "C": 0.075,
+    "all_folds_converged": true,
+    "config_id": 65,
+    "final_effective_n_energy_ipr": 3.2610327110679354,
+    "final_n_nonzero_abs_gt_1e_8": 30,
+    "final_top10_energy_fraction": 0.8829656915660545,
+    "final_top1_energy_fraction": 0.5394957705406807,
+    "final_top5_energy_fraction": 0.7249360896144507,
+    "l1_ratio": 0.9,
+    "mean_val_average_precision": 0.4453957647903918,
+    "mean_val_f1_at_prevalence": 0.4276209677419355,
+    "mean_val_roc_auc": 0.9467160874953432,
+    "n_converged_folds": 5,
+    "n_folds": 5
+  },
+  "generated_inputs_not_tracked": {
+    "external_artifacts/cardiomyocyte/sample_heart_data.h5ad": {
+      "reason": "Large external cardiomyocyte H5AD used for metadata and Step09 projection.",
+      "required_for_full_rerun": true
+    },
+    "results/step09_expression_projection/cardiomyocyte/z_cell_k50_ls1_seed021.npz": {
+      "reason": "Step09 generated cardiomyocyte Z matrix; ignored by Git and regenerated from the external cardiomyocyte H5AD.",
+      "required_for_rerun": true
+    }
+  },
+  "generated_outputs_not_tracked": {
+    "results/step10_cardiomyocyte_outliers/global_ledoitwolf_mahalanobis_drop_zero_core/global_mahalanobis_ranked.tsv": {
+      "bytes": 4811974,
+      "rows_including_header": 15847,
+      "sha256": "b15db6d5519f620a0fe83d8f0094d803a4e30348db1b41ddb8deb6bd262ed663",
+      "tracked_by_git": false
+    }
+  },
+  "hcm_fisher_greater_p": 2.624279125293648e-13,
+  "hcm_group_label_n": 5858,
+  "hcm_top_label_n": 104,
+  "mahalanobis_invariants": {
+    "covariance_method": "LedoitWolf",
+    "d2_max": 246.36442857263378,
+    "d2_median": 46.65826082751758,
+    "d2_p95": 83.48034733612606,
+    "d2_p99": 104.69022051792092,
+    "drop_components_1based": [
+      25
+    ],
+    "ledoitwolf_shrinkage": 0.0005331134902989796,
+    "n_cells": 15846,
+    "n_dim_full": 50,
+    "n_dim_used": 49,
+    "top_fraction": 0.01,
+    "top_n": 159
+  },
+  "step": "step10_cardiomyocyte_outliers",
+  "top1_first_cell_id": "TGATCTTGTTATCTTC-1-44",
+  "top_coefficient_component_1based": 11,
+  "tracked_inputs": {
+    "external_artifacts/step09_expression_projection.json": {
+      "bytes": 3746,
+      "sha256": "d2a6adf28361d202b7d0e85363e0cc34db277343b2ff12932e23cfa27db4fa4e"
+    },
+    "pipeline/step10_cardiomyocyte_outliers/README.md": {
+      "bytes": 5478,
+      "rows_including_header": 206,
+      "sha256": "3c9a15b00e72cc780d7b612e9615c66858005c14a270af6d89e214cb5c80de1d"
+    },
+    "pipeline/step10_cardiomyocyte_outliers/plot_step10_cardiomyocyte_outliers.sh": {
+      "bytes": 317,
+      "rows_including_header": 9,
+      "sha256": "88ab7fd47c3287aae8de84963617156d4399f39ed1e1c12f69c22c18588f3328"
+    },
+    "pipeline/step10_cardiomyocyte_outliers/run_step10_cardiomyocyte_outliers.sh": {
+      "bytes": 279,
+      "rows_including_header": 8,
+      "sha256": "fe64462bf7f364eeac35490ca35b87bbdbfbdd4bcce89d4a3d070f6cfc1f172a"
+    },
+    "pipeline/step10_cardiomyocyte_outliers/run_step10_mahalanobis.sh": {
+      "bytes": 258,
+      "rows_including_header": 8,
+      "sha256": "91a88bb078ce46aaa455550adce56e0a251e2510c021237c2512ba6ed9d2760a"
+    },
+    "pipeline/step10_cardiomyocyte_outliers/run_step10_outlier_elasticnet.sh": {
+      "bytes": 249,
+      "rows_including_header": 8,
+      "sha256": "0db9a46f735485d84c766d5a5e59089e985eb9cfa2face21c883c02c9c960bb3"
+    },
+    "pipeline/step10_cardiomyocyte_outliers/scripts/check_step10_cardiomyocyte_outliers.py": {
+      "bytes": 7187,
+      "rows_including_header": 167,
+      "sha256": "134acbf9f654f78e05be02b23ff2c66a2d8f52c1854cb54b4d8f3de670a5cb67"
+    },
+    "pipeline/step10_cardiomyocyte_outliers/scripts/compute_cardiomyocyte_mahalanobis.py": {
+      "bytes": 20442,
+      "rows_including_header": 526,
+      "sha256": "904d53ce18df1f65c1a79c556e264c7303d5ae0fc300823df641816caf241bed"
+    },
+    "pipeline/step10_cardiomyocyte_outliers/scripts/plot_cardiomyocyte_outlier_summary.py": {
+      "bytes": 10179,
+      "rows_including_header": 278,
+      "sha256": "5476ae8f0ecc2805198fadeeeceeb2870b988b5f709cbc68a8c4aabfb020813e"
+    },
+    "pipeline/step10_cardiomyocyte_outliers/scripts/sweep_outlier_elasticnet.py": {
+      "bytes": 25750,
+      "rows_including_header": 627,
+      "sha256": "4f0baf7ea08c95eba99b54b4622f60c147f0d1ed59ce5bce2d6ddfe5b915e8be"
+    },
+    "results/step08_annotation_enrichment/component_card_display_table.tsv": {
+      "bytes": 9713,
+      "rows_including_header": 51,
+      "sha256": "4adf19b17e9f5407aa283d586ca63f127553810ef5825e406506406f896f586a"
+    },
+    "results/step09_expression_projection/cardiomyocyte/cardiomyocyte_seed021_component_core_overlap.tsv": {
+      "bytes": 35991,
+      "rows_including_header": 51,
+      "sha256": "0a152deaaf39419d074adabac1bf82c0d442670fbfeeb9ac0dab6e9420e7b537"
+    },
+    "results/step09_expression_projection/cardiomyocyte/cardiomyocyte_seed021_projection_summary.json": {
+      "bytes": 3414,
+      "sha256": "0966222dcbe43877d289da3ae210004f81366ecf12bd3f0ff89ae154ee167c3e"
+    }
+  },
+  "tracked_outputs": {
+    "results/step10_cardiomyocyte_outliers/README.md": {
+      "bytes": 2527,
+      "rows_including_header": 54,
+      "sha256": "c77eb7b5f658fb4a78a08e7f683366b5a7953ff1abca1355b1ca774888ddd94e"
+    },
+    "results/step10_cardiomyocyte_outliers/component_core_gene_heart_overlap.tsv": {
+      "bytes": 13984,
+      "rows_including_header": 51,
+      "sha256": "06550bde257c9a43bb0fdec2f92ca5b5a47988f6ab95652df5545707fd193d5b"
+    },
+    "results/step10_cardiomyocyte_outliers/global_ledoitwolf_mahalanobis_drop_zero_core/global_mahalanobis_summary.tsv": {
+      "bytes": 603,
+      "rows_including_header": 2,
+      "sha256": "84683653b421d6e3328a9e2c0252149c7de265d2d7f65ffd2f7506d39eff0718"
+    },
+    "results/step10_cardiomyocyte_outliers/global_ledoitwolf_mahalanobis_drop_zero_core/global_top1pct_cells.tsv": {
+      "bytes": 48289,
+      "rows_including_header": 160,
+      "sha256": "66b9a1474ef292f307cd6bcae02b9d14e4573e0780752794f329de4ae6244d53"
+    },
+    "results/step10_cardiomyocyte_outliers/global_ledoitwolf_mahalanobis_drop_zero_core/global_top1pct_label_enrichment.tsv": {
+      "bytes": 9445,
+      "rows_including_header": 90,
+      "sha256": "2335e2e0760e0faeedec41f78c661497a30ff038e63fc0cf717181e154f60aab"
+    },
+    "results/step10_cardiomyocyte_outliers/global_ledoitwolf_mahalanobis_drop_zero_core/global_top1pct_row_iterpr_zprime/run_metadata.json": {
+      "bytes": 310,
+      "sha256": "5773650d604bfce2bb8ec38cfd82a74a384f08c2d7299ac5ac3d53198c955d7f"
+    },
+    "results/step10_cardiomyocyte_outliers/global_ledoitwolf_mahalanobis_drop_zero_core/global_top1pct_row_iterpr_zprime/seed021_drop_zero_core_global_top1pct_all_row_iterpr_component_frequency.tsv": {
+      "bytes": 5536,
+      "rows_including_header": 50,
+      "sha256": "1e61595fa78a4c3787b12b4b0c9de66363d4196510cd1dce4a092dac1ca32a50"
+    },
+    "results/step10_cardiomyocyte_outliers/global_ledoitwolf_mahalanobis_drop_zero_core/global_top1pct_row_iterpr_zprime/seed021_drop_zero_core_global_top1pct_hcm_only_row_iterpr_component_frequency.tsv": {
+      "bytes": 5529,
+      "rows_including_header": 50,
+      "sha256": "7ecaf1197558e0053c10b12ed219d37d6bd01d38ef2a93f0d2eac318862b9d18"
+    },
+    "results/step10_cardiomyocyte_outliers/global_ledoitwolf_mahalanobis_drop_zero_core/global_top1pct_row_iterpr_zprime/seed021_drop_zero_core_global_top1pct_row_iterpr_cells.tsv": {
+      "bytes": 14197,
+      "rows_including_header": 160,
+      "sha256": "ba24b7b205bbc07e76a7193053862f79d645b73273e33ed7add9940516a80c4e"
+    },
+    "results/step10_cardiomyocyte_outliers/global_ledoitwolf_mahalanobis_drop_zero_core/global_top1pct_row_iterpr_zprime/seed021_drop_zero_core_global_top1pct_row_iterpr_components_long.tsv": {
+      "bytes": 114037,
+      "rows_including_header": 810,
+      "sha256": "dfdb7333042f1b27e5f7305fb09255d0a7078396a0237aa970cd3ccb31a5cd76"
+    },
+    "results/step10_cardiomyocyte_outliers/global_ledoitwolf_mahalanobis_drop_zero_core/run_metadata.json": {
+      "bytes": 1580,
+      "sha256": "f92d5ed11b53b28eec4c965bd0b624585ebb3689c75360da2e82fdabe4ad8984"
+    },
+    "results/step10_cardiomyocyte_outliers/outlier_enet_saga_unweighted_cv_top1_vs_rest_drop_zero_core/enet_saga_cv_coefficients_long.tsv": {
+      "bytes": 940193,
+      "rows_including_header": 23521,
+      "sha256": "f7a720c562fc3f1d33f242167daa051e22c4c12f920b7cd75598181e08ba2c4b"
+    },
+    "results/step10_cardiomyocyte_outliers/outlier_enet_saga_unweighted_cv_top1_vs_rest_drop_zero_core/enet_saga_cv_fold_metrics.tsv": {
+      "bytes": 185062,
+      "rows_including_header": 481,
+      "sha256": "2193e4d83276bd8d29b5879969cbecee030cb11bf42a1c6ae2c5f5d32cccc54e"
+    },
+    "results/step10_cardiomyocyte_outliers/outlier_enet_saga_unweighted_cv_top1_vs_rest_drop_zero_core/enet_saga_cv_selection_candidates.tsv": {
+      "bytes": 44467,
+      "rows_including_header": 42,
+      "sha256": "2a5be15c7f387eee5b90b2db0cbe3e86d183ffa3827a15e247c73b23637c5ffb"
+    },
+    "results/step10_cardiomyocyte_outliers/outlier_enet_saga_unweighted_cv_top1_vs_rest_drop_zero_core/enet_saga_cv_sweep_summary.tsv": {
+      "bytes": 88229,
+      "rows_including_header": 97,
+      "sha256": "f025613e2c8d3721812e691e93c7739c6aa6c087b17a552bba37ccf41d7f4d8c"
+    },
+    "results/step10_cardiomyocyte_outliers/outlier_enet_saga_unweighted_cv_top1_vs_rest_drop_zero_core/enet_saga_selected_cv_coefficient_summary.tsv": {
+      "bytes": 20853,
+      "rows_including_header": 50,
+      "sha256": "8ce2e5ecd8aae764d4ff5f6f25b6759ca37317ecc13028e0943555fd43146a4a"
+    },
+    "results/step10_cardiomyocyte_outliers/outlier_enet_saga_unweighted_cv_top1_vs_rest_drop_zero_core/enet_saga_selected_final_coefficients.tsv": {
+      "bytes": 28985,
+      "rows_including_header": 50,
+      "sha256": "77d1e6e1663b34f2aaeea473a197a782a7d3f7654db4439533d640f6fe37a7d6"
+    },
+    "results/step10_cardiomyocyte_outliers/outlier_enet_saga_unweighted_cv_top1_vs_rest_drop_zero_core/enet_saga_selected_model_summary.tsv": {
+      "bytes": 3969,
+      "rows_including_header": 2,
+      "sha256": "a10e6099a64f558f2f5ea6bf32447a6075c27e3ca09c83ec92d6eb2406483f07"
+    },
+    "results/step10_cardiomyocyte_outliers/outlier_enet_saga_unweighted_cv_top1_vs_rest_drop_zero_core/enet_saga_selected_top25_coefficients.tsv": {
+      "bytes": 12399,
+      "rows_including_header": 26,
+      "sha256": "868adac0ea60234f0a4fdcea0e0df8b77d7c757fbc5d43cd85342bee69a4e0e8"
+    },
+    "results/step10_cardiomyocyte_outliers/outlier_enet_saga_unweighted_cv_top1_vs_rest_drop_zero_core/run_metadata.json": {
+      "bytes": 7441,
+      "sha256": "cb9b6c1d7bc6ddf50f966f8b1d81389c72ee9e680aa16268a33a0e3afec3c1cf"
+    }
+  },
+  "upload_policy": {
+    "track_all_cell_ranked_ledger": false,
+    "track_compact_top1_and_model_tables": true,
+    "track_optional_figures": false
+  }
+}

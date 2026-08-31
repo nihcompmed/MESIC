@@ -1,0 +1,149 @@
+{
+  "feature_space": "scanvi",
+  "reference_npz": "results/step14_hlca_unknown_transfer/reference_scanvi/banovich_reference_obsm_cache.npz",
+  "reference_key": "X_scanvi_emb",
+  "query_npz": "results/step14_hlca_unknown_transfer/query_cache/hlca_annlevel2_unknown_scanvi.npz",
+  "query_key": "X_scanvi_emb",
+  "reference_labels_tsv": "results/step14_hlca_unknown_transfer/reference_scanvi/banovich_reference_labels.tsv",
+  "reference_label_col": "ann_level_2",
+  "n_reference_cells": 121894,
+  "n_query_cells": 53331,
+  "n_features": 30,
+  "n_reference_labels": 11,
+  "reference_labels": [
+    "Airway epithelium",
+    "Alveolar epithelium",
+    "Blood vessels",
+    "Fibroblast lineage",
+    "Hematopoietic stem cells",
+    "Lymphatic EC",
+    "Lymphoid",
+    "Mesothelium",
+    "Myeloid",
+    "Smooth muscle",
+    "Submucosal Gland"
+  ],
+  "k": 50,
+  "uncertainty_threshold": 0.2,
+  "weighting": "hlca",
+  "metric": "euclidean",
+  "algorithm": "brute",
+  "n_jobs": 8,
+  "chunk_size": 5000,
+  "assignment_tsv": "results/step14_hlca_unknown_transfer/scanvi_ann_level_2_k50_u0p2_hlca_euclidean/scanvi_ann_level_2_assignments.tsv.gz",
+  "assignment_with_metadata_tsv": "results/step14_hlca_unknown_transfer/scanvi_ann_level_2_k50_u0p2_hlca_euclidean/scanvi_ann_level_2_assignments_with_metadata.tsv.gz",
+  "candidate_label_counts": [
+    {
+      "candidate_label": "Alveolar epithelium",
+      "n": 14877,
+      "fraction": 0.27895595432300163
+    },
+    {
+      "candidate_label": "Fibroblast lineage",
+      "n": 11086,
+      "fraction": 0.20787159438225422
+    },
+    {
+      "candidate_label": "Myeloid",
+      "n": 10530,
+      "fraction": 0.19744613826854926
+    },
+    {
+      "candidate_label": "Lymphoid",
+      "n": 5221,
+      "fraction": 0.09789803303894545
+    },
+    {
+      "candidate_label": "Airway epithelium",
+      "n": 4132,
+      "fraction": 0.07747838967954848
+    },
+    {
+      "candidate_label": "Smooth muscle",
+      "n": 3109,
+      "fraction": 0.05829630046314526
+    },
+    {
+      "candidate_label": "Blood vessels",
+      "n": 2999,
+      "fraction": 0.056233710224822334
+    },
+    {
+      "candidate_label": "Mesothelium",
+      "n": 803,
+      "fraction": 0.015056908739757364
+    },
+    {
+      "candidate_label": "Lymphatic EC",
+      "n": 574,
+      "fraction": 0.010762970879975998
+    }
+  ],
+  "transferred_label_counts": [
+    {
+      "transferred_label": "low_confidence",
+      "n": 34287,
+      "fraction": 0.6429093772852562
+    },
+    {
+      "transferred_label": "Alveolar epithelium",
+      "n": 8145,
+      "fraction": 0.15272543173763853
+    },
+    {
+      "transferred_label": "Myeloid",
+      "n": 3294,
+      "fraction": 0.06176520222759746
+    },
+    {
+      "transferred_label": "Fibroblast lineage",
+      "n": 3027,
+      "fraction": 0.05675873319457726
+    },
+    {
+      "transferred_label": "Lymphoid",
+      "n": 1392,
+      "fraction": 0.026101141924959218
+    },
+    {
+      "transferred_label": "Airway epithelium",
+      "n": 1343,
+      "fraction": 0.025182351727888096
+    },
+    {
+      "transferred_label": "Blood vessels",
+      "n": 979,
+      "fraction": 0.01835705312107405
+    },
+    {
+      "transferred_label": "Smooth muscle",
+      "n": 387,
+      "fraction": 0.007256567474827023
+    },
+    {
+      "transferred_label": "Mesothelium",
+      "n": 323,
+      "fraction": 0.0060565149725300485
+    },
+    {
+      "transferred_label": "Lymphatic EC",
+      "n": 154,
+      "fraction": 0.002887626333652097
+    }
+  ],
+  "transfer_status_counts": [
+    {
+      "transfer_status": "low_confidence",
+      "n": 34287,
+      "fraction": 0.6429093772852562
+    },
+    {
+      "transfer_status": "confident",
+      "n": 19044,
+      "fraction": 0.3570906227147438
+    }
+  ],
+  "fraction_confident": 0.3570906227147438,
+  "median_candidate_confidence": 0.7200269026717089,
+  "elapsed_seconds": 21.924193143844604
+}

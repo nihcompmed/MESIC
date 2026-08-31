@@ -1,0 +1,14 @@
+gene_type	n_genes
+protein_coding	18482
+miRNA	1838
+snoRNA	396
+lncRNA	278
+unprocessed_pseudogene	254
+transcribed_unprocessed_pseudogene	99
+IG_V_gene	72
+TR_J_gene	66
+TR_V_gene	60
+snRNA	49
+processed_pseudogene	40
+rRNA	20
+unitary_pseudogene	20

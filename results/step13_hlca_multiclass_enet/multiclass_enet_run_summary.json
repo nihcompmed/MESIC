@@ -1,0 +1,80 @@
+{
+  "script": "pipeline/step13_hlca_multiclass_enet/scripts/run_hlca_multiclass_enet_lr.py",
+  "z_npz": "results/step09_expression_projection/hlca_banovich_kropski/banovich_newP_corefiltered_for_leiden_precompute.npz",
+  "obs_tsv": "results/step12_hlca_leiden_consensus/consensus/final_labels/final_consensus_labels_threshold_0p95.tsv",
+  "component_metadata_tsv": "results/step09_expression_projection/hlca_banovich_kropski/hlca_banovich_kropski_seed021_corefiltered_component_core_overlap.tsv",
+  "annotation_tsv": "results/step08_annotation_enrichment/component_go_reactome_rnacentral_theme_coverage_summary.tsv",
+  "outdir": "results/step13_hlca_multiclass_enet",
+  "feature_key": "X_leiden",
+  "label_col": "leiden_final_label",
+  "excluded_labels": [
+    "uncertain"
+  ],
+  "class_weight": "balanced",
+  "n_cells_confident": 117928,
+  "n_cells_train_for_cv": 94342,
+  "n_cells_heldout_test": 23586,
+  "n_features": 49,
+  "labels_C": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6"
+  ],
+  "labels_L": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "L6"
+  ],
+  "c_values": [
+    0.0001,
+    0.0002,
+    0.0003,
+    0.0005,
+    0.0007,
+    0.001,
+    0.0015,
+    0.002,
+    0.003,
+    0.005,
+    0.007,
+    0.01,
+    0.015,
+    0.02,
+    0.03,
+    0.05,
+    0.07,
+    0.1
+  ],
+  "l1_ratios": [
+    0.9,
+    1.0
+  ],
+  "practical_deltas": [
+    0.005,
+    0.01
+  ],
+  "primary_selection": "within_0p5pp_sparse",
+  "cv_folds": 4,
+  "test_size": 0.2,
+  "max_iter": 4000,
+  "tol": 0.001,
+  "random_state": 20260824,
+  "nonzero_tol": 1e-08,
+  "max_train_cells": 0,
+  "total_seconds": 47.90138506889343,
+  "outputs": {
+    "cv_grid_tsv": "results/step13_hlca_multiclass_enet/multiclass_enet_cv_grid.tsv",
+    "selected_models_tsv": "results/step13_hlca_multiclass_enet/multiclass_enet_selected_models.tsv",
+    "heldout_test_metrics_tsv": "results/step13_hlca_multiclass_enet/multiclass_enet_heldout_test_metrics.tsv",
+    "component_coefficients_long_tsv": "results/step13_hlca_multiclass_enet/multiclass_enet_component_coefficients_long.tsv",
+    "top_components_tsv": "results/step13_hlca_multiclass_enet/multiclass_enet_top10_components.tsv",
+    "interpretation_summary_md": "results/step13_hlca_multiclass_enet/multiclass_enet_interpretation_summary.md",
+    "figures_dir": "results/step13_hlca_multiclass_enet/figures"
+  }
+}

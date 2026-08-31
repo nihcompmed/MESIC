@@ -1,0 +1,47 @@
+{
+  "step": "step01_ncbi_summary_texts",
+  "tracked_source_input": {
+    "path": "data/frozen_inputs/gene_summary_comparison_genePT_vs_geneSPAR_2026_cleaned_for_embedding.tsv.gz",
+    "sha256": "fd96bcbb9a7dff3268687073f25737d6c1579f3bc8042a7b2d1e87df5dfa7bbc"
+  },
+  "generated_locally_not_tracked": {
+    "results/step01_ncbi_summary_texts/gene_summary_comparison_genePT_vs_geneSPAR_2026_cleaned_for_embedding.tsv": {
+      "sha256": "34464978c6acd31d4207890e1087f8651f92571227782c8e163da9a6d02e17b7",
+      "rows": 33703
+    },
+    "results/step01_ncbi_summary_texts/n21788_geneSPAR-2026-current-summary-only_no-alias-rescue_citations-kept_external-download-cleaned.tsv": {
+      "sha256": "65fc3b5b4a7158835d6a75c15f2f1b841668148393e90b06574cfc48034c854a",
+      "rows": 21788
+    },
+    "results/step01_ncbi_summary_texts/external_download_43genes_cleaning_report.tsv": {
+      "sha256": "50e408a67be37232fced63f63e0ad16e5f11fc6d1ef2f2b012b80635cdf40315",
+      "rows": 43
+    },
+    "results/step01_ncbi_summary_texts/split_groups_cleaned_for_embedding/gene_summary_split_group_counts.tsv": {
+      "sha256": "9a618759a98000a55f45bca0e44598ec2e56fc1eb4bc603f5102697751d08014"
+    },
+    "results/step01_ncbi_summary_texts/split_groups_cleaned_for_embedding/gene_summary_split_group_counts.json": {
+      "sha256": "2030609721f6498a86764c7a49daeb1bed668f015b03094ecdd3ee384c2108e4"
+    },
+    "results/step01_ncbi_summary_texts/split_groups_cleaned_for_embedding/n15029_both-summary-identical-texts.tsv": {
+      "sha256": "994f7f586744be3ea78ce23387c22de15198bbd36bba572d3bba10fac3021f98",
+      "rows": 15029
+    },
+    "results/step01_ncbi_summary_texts/split_groups_cleaned_for_embedding/n01397_genePT-empty-new2026-summary.tsv": {
+      "sha256": "2ab7e036a822235f3276d3153c0df853343fb13ecdb9a5b41a19076fb447f92e",
+      "rows": 1397
+    },
+    "results/step01_ncbi_summary_texts/split_groups_cleaned_for_embedding/n05362_both-summary-different-texts.tsv": {
+      "sha256": "6fa5235255090084edb690c0e7f4ad34b3b68eef81dbab4d686773653899a4f5",
+      "rows": 5362
+    },
+    "results/step01_ncbi_summary_texts/split_groups_cleaned_for_embedding/n00202_genePT-summary-new2026-empty.tsv": {
+      "sha256": "18cb333628f86a9c0fd2c40feecf0e67062603544cf885f01b19bfc4d34a5a9c",
+      "rows": 202
+    },
+    "results/step01_ncbi_summary_texts/split_groups_cleaned_for_embedding/n11713_both-empty-symbol-only.tsv": {
+      "sha256": "715ae1d900ab158334f4e33de31790cdca4a0419885cae53c2bcc96aced8de81",
+      "rows": 11713
+    }
+  }
+}

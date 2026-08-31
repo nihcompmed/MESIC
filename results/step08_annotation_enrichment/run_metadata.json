@@ -1,0 +1,31 @@
+{
+  "background": "results/step06_component_core_genes/selected_n21788_modeled_gene_background.txt",
+  "cluster_jaccard": 0.5,
+  "cluster_overlap_coeff": 0.7,
+  "core": "results/step06_component_core_genes/selected_component_iterpr_gene_sets_simple.tsv",
+  "filter_q": "component",
+  "gmt": [
+    "GO_BP=pipeline/step08_annotation_enrichment/external_gene_sets/go/go_bp_human_from_gaf.gmt",
+    "GO_MF=pipeline/step08_annotation_enrichment/external_gene_sets/go/go_mf_human_from_gaf.gmt",
+    "GO_CC=pipeline/step08_annotation_enrichment/external_gene_sets/go/go_cc_human_from_gaf.gmt",
+    "Reactome=pipeline/step08_annotation_enrichment/external_gene_sets/reactome/ReactomePathways.gmt",
+    "RNAcentral=pipeline/step08_annotation_enrichment/external_gene_sets/rnacentral/rnacentral_hgnc_joined_rna_gene_sets.gmt"
+  ],
+  "max_term_size": 500,
+  "max_themes_per_component": 0,
+  "method_summary": "Hypergeometric over-representation against the supplied background; Benjamini-Hochberg correction; deterministic greedy collapse of redundant enriched terms by overlap among component-core genes; all fixed-point PR core genes are analyzed as a component core set; exhaustive gene ledger with unresolved bucket for genes not covered by selected significant themes.",
+  "min_overlap": 2,
+  "min_term_size": 5,
+  "n_background_genes": 21788,
+  "n_components": 50,
+  "n_core_gene_rows": 4412,
+  "n_gene_sets_input": 14399,
+  "n_gene_sets_tested_after_background_and_size_filter": 13029,
+  "n_unique_core_genes": 4165,
+  "n_unresolved_components": 8,
+  "q_threshold": 0.05,
+  "source_max_term_size": {
+    "RNAcentral": 2500
+  },
+  "unresolved_theme_label": "Unresolved by selected gene-set libraries"
+}

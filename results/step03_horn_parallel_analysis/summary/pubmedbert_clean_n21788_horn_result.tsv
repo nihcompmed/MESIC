@@ -1,0 +1,2 @@
+model	embedding_path	embedding_key	input_npz_sha256	n_chunks_found	n_perm	seed	percentile	k	k_cross	k_count	k_mean	d80	d90	variance_explained_by_horn_k
+pubmedbert_clean	results/step02_pubmedbert_embedding/genespar_2026_summary_only_external_download_cleaned_n21788_pubmedbert_dense.npz	embeddings	619cb4b48c9c6fccff70da07528455d56193552b69310fa2afef0fd0aa16ced8	20	200	2023	95.0	50	50	50	50	43	99	0.8224591612376176

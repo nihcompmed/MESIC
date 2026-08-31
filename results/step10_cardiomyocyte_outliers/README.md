@@ -1,0 +1,54 @@
+# Step10 Results
+
+This folder contains the compact tracked outputs for the cardiomyocyte
+seed021 outlier analysis.
+
+Tracked Mahalanobis outputs:
+
+```text
+component_core_gene_heart_overlap.tsv
+global_ledoitwolf_mahalanobis_drop_zero_core/global_mahalanobis_summary.tsv
+global_ledoitwolf_mahalanobis_drop_zero_core/run_metadata.json
+global_ledoitwolf_mahalanobis_drop_zero_core/global_top1pct_cells.tsv
+global_ledoitwolf_mahalanobis_drop_zero_core/global_top1pct_label_enrichment.tsv
+global_ledoitwolf_mahalanobis_drop_zero_core/global_top1pct_row_iterpr_zprime/run_metadata.json
+global_ledoitwolf_mahalanobis_drop_zero_core/global_top1pct_row_iterpr_zprime/seed021_drop_zero_core_global_top1pct_row_iterpr_cells.tsv
+global_ledoitwolf_mahalanobis_drop_zero_core/global_top1pct_row_iterpr_zprime/seed021_drop_zero_core_global_top1pct_row_iterpr_components_long.tsv
+global_ledoitwolf_mahalanobis_drop_zero_core/global_top1pct_row_iterpr_zprime/seed021_drop_zero_core_global_top1pct_all_row_iterpr_component_frequency.tsv
+global_ledoitwolf_mahalanobis_drop_zero_core/global_top1pct_row_iterpr_zprime/seed021_drop_zero_core_global_top1pct_hcm_only_row_iterpr_component_frequency.tsv
+```
+
+Tracked elastic-net outputs:
+
+```text
+outlier_enet_saga_unweighted_cv_top1_vs_rest_drop_zero_core/enet_saga_cv_fold_metrics.tsv
+outlier_enet_saga_unweighted_cv_top1_vs_rest_drop_zero_core/enet_saga_cv_sweep_summary.tsv
+outlier_enet_saga_unweighted_cv_top1_vs_rest_drop_zero_core/enet_saga_cv_selection_candidates.tsv
+outlier_enet_saga_unweighted_cv_top1_vs_rest_drop_zero_core/enet_saga_selected_model_summary.tsv
+outlier_enet_saga_unweighted_cv_top1_vs_rest_drop_zero_core/enet_saga_selected_final_coefficients.tsv
+outlier_enet_saga_unweighted_cv_top1_vs_rest_drop_zero_core/enet_saga_selected_top25_coefficients.tsv
+outlier_enet_saga_unweighted_cv_top1_vs_rest_drop_zero_core/enet_saga_selected_cv_coefficient_summary.tsv
+outlier_enet_saga_unweighted_cv_top1_vs_rest_drop_zero_core/enet_saga_cv_coefficients_long.tsv
+outlier_enet_saga_unweighted_cv_top1_vs_rest_drop_zero_core/run_metadata.json
+```
+
+Generated but ignored local outputs:
+
+```text
+global_ledoitwolf_mahalanobis_drop_zero_core/global_mahalanobis_ranked.tsv
+figures/
+```
+
+Key current values:
+
+```text
+cells = 15846
+retained components = 49
+dropped component = C25
+top 1 percent outliers = 159
+Ledoit-Wolf shrinkage = 0.0005331134902989796
+HCM top-outlier count = 104 / 159
+CM-X1 top-outlier count = 117 / 159
+selected elastic-net C = 0.075
+selected elastic-net l1_ratio = 0.9
+```

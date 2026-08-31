@@ -1,0 +1,17 @@
+{
+  "model": "pubmedbert_clean",
+  "embedding_path": "results/step02_pubmedbert_embedding/genespar_2026_summary_only_external_download_cleaned_n21788_pubmedbert_dense.npz",
+  "embedding_key": "embeddings",
+  "input_npz_sha256": "619cb4b48c9c6fccff70da07528455d56193552b69310fa2afef0fd0aa16ced8",
+  "n_chunks_found": 20,
+  "n_perm": 200,
+  "seed": 2023,
+  "percentile": 95.0,
+  "k": 50,
+  "k_cross": 50,
+  "k_count": 50,
+  "k_mean": 50,
+  "d80": 43,
+  "d90": 99,
+  "variance_explained_by_horn_k": 0.8224591612376176
+}

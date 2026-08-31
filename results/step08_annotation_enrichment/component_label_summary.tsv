@@ -1,0 +1,51 @@
+component_0based	component_1based	core_gene_count	n_supported_themes	suggested_component_label	top_theme_fraction_of_core_genes	unresolved_gene_count	unresolved_fraction_of_core_genes
+0	1	17	0	Unresolved by selected gene-set libraries	0	17	1
+1	2	6	1	all-trans retinal binding	0.666667	2	0.333333
+2	3	13	3	regulation of innate immune response + defense response to Gram-negative bacterium	0.615385	1	0.0769231
+3	4	19	5	serine-type endopeptidase activity + serine-type endopeptidase inhibitor activity	0.473684	2	0.105263
+4	5	14	1	GTPase activator activity	0.142857	12	0.857143
+5	6	26	4	carboxylic acid transport + metal ion transmembrane transporter activity	0.730769	0	0
+6	7	49	2	snRNA genes + 3'-5' exonuclease activity	0.816327	7	0.142857
+7	8	8	1	fatty acid metabolic process	1	0	0
+8	9	10	1	hexosyltransferase activity	1	0	0
+9	10	13	0	Unresolved by selected gene-set libraries	0	13	1
+10	11	12	7	store-operated calcium entry + monoatomic cation channel activity	0.5	0	0
+11	12	13	0	Unresolved by selected gene-set libraries	0	13	1
+12	13	77	2	structural constituent of eye lens + peptide antigen binding	0.0519481	71	0.922078
+13	14	81	1	centriolar satellite	0.037037	78	0.962963
+14	15	18	2	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	0.611111	6	0.333333
+15	16	9	0	Unresolved by selected gene-set libraries	0	9	1
+16	17	49	0	Unresolved by selected gene-set libraries	0	49	1
+17	18	11	1	steroid metabolic process	0.181818	9	0.818182
+18	19	13	4	DNA recombination + regulation of double-strand break repair via nonhomologous end joining	0.692308	0	0
+19	20	17	1	sperm flagellum	1	0	0
+20	21	125	3	immunoglobulin complex + peptide antigen binding	0.168	99	0.792
+21	22	15	4	protein serine/threonine kinase activity + phosphate-containing compound metabolic process	0.4	1	0.0666667
+22	23	43	1	regulation of feeding behavior	0.0465116	41	0.953488
+23	24	14	1	ubiquitin protein ligase activity	0.142857	12	0.857143
+24	25	1821	1	pre-miRNA genes	1	0	0
+25	26	377	1	snoRNA genes	0.944297	21	0.0557029
+26	27	664	1	detection of chemical stimulus	0.525602	315	0.474398
+27	28	13	1	inositol phosphate phosphatase activity	0.692308	4	0.307692
+28	29	21	10	nuclear-transcribed mRNA catabolic process + response to heat	0.142857	10	0.47619
+29	30	24	1	Respiratory electron transport	0.916667	2	0.0833333
+30	31	40	10	Chromatin organization + Epigenetic regulation of gene expression	0.175	14	0.35
+31	32	18	0	Unresolved by selected gene-set libraries	0	18	1
+32	33	34	0	Unresolved by selected gene-set libraries	0	34	1
+33	34	9	3	intracellular protein transport + translation factor activity, RNA binding	0.555556	1	0.111111
+34	35	13	6	microtubule polymerization or depolymerization + centriolar satellite	0.461538	0	0
+35	36	9	1	methyltransferase activity	0.888889	1	0.111111
+36	37	59	2	phosphatidylinositol binding + phosphotyrosine residue binding	0.0508475	54	0.915254
+37	38	212	1	choline transmembrane transporter activity	0.0141509	209	0.985849
+38	39	16	0	Unresolved by selected gene-set libraries	0	16	1
+39	40	55	2	Mitochondrial ribosome-associated quality control + androgen biosynthetic process	0.927273	3	0.0545455
+40	41	20	1	GTPase regulator activity	0.95	1	0.05
+41	42	23	5	structural constituent of chromatin + endoplasmic reticulum to Golgi vesicle-mediated transport	0.434783	4	0.173913
+42	43	139	2	keratin filament + GTPase activator activity	0.057554	122	0.877698
+43	44	25	1	RNA catabolic process	0.08	23	0.92
+44	45	51	3	mitotic cell cycle process + fibrillar center	0.509804	22	0.431373
+45	46	44	4	DNA-binding transcription repressor activity, RNA polymerase II-specific + DNA-binding transcription activator activity, RNA polymerase II-specific	0.454545	12	0.272727
+46	47	7	3	segmentation + DNA-binding transcription repressor activity, RNA polymerase II-specific	0.428571	2	0.285714
+47	48	16	11	protein O-linked glycosylation via xylose + catalytic activity, acting on a tRNA	0.25	2	0.125
+48	49	18	1	cullin-RING ubiquitin ligase complex	1	0	0
+49	50	12	2	structural constituent of skin epidermis + Anchoring of the basal body to the plasma membrane	0.333333	6	0.5

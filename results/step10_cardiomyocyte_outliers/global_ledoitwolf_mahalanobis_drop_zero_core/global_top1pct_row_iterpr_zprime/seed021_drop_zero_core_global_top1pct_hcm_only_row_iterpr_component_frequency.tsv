@@ -1,0 +1,50 @@
+component_1based	component_name	zero_core_overlap	n_core_genes_in_heart_matched	n_outlier_cells	median_rank_in_cell	median_abs_zprime	fraction_outlier_cells
+11	store-operated calcium entry + monoatomic cation channel activity	False	12	58	2.0	3.6938934326171875	0.5576923076923077
+9	hexosyltransferase activity	False	10	27	2.0	3.654820680618286	0.25961538461538464
+15	postsynaptic specialization + regulation of postsynaptic membrane neurotransmitter receptor levels	False	14	24	3.0	3.1893839836120605	0.23076923076923078
+28	inositol phosphate phosphatase activity	False	13	22	3.0	3.16841721534729	0.21153846153846154
+6	carboxylic acid transport + metal ion transmembrane transporter activity	False	26	20	2.0	3.257353901863098	0.19230769230769232
+46	DNA-binding transcription repressor activity, RNA polymerase II-specific + DNA-binding transcription activator activity, RNA polymerase II-specific	False	44	20	2.0	3.3730685710906982	0.19230769230769232
+47	segmentation + DNA-binding transcription repressor activity, RNA polymerase II-specific	False	7	18	3.0	3.2341160774230957	0.17307692307692307
+43	keratin filament + GTPase activator activity	False	131	17	3.0	2.9650871753692627	0.16346153846153846
+50	structural constituent of skin epidermis + Anchoring of the basal body to the plasma membrane	False	10	17	3.0	3.184439182281494	0.16346153846153846
+30	Respiratory electron transport	False	23	14	4.0	2.8903229236602783	0.1346153846153846
+26	snoRNA genes	False	14	13	3.0	3.16324520111084	0.125
+37	phosphatidylinositol binding + phosphotyrosine residue binding	False	57	12	3.5	2.6437830924987793	0.11538461538461539
+40	Mitochondrial ribosome-associated quality control + androgen biosynthetic process	False	53	12	2.5	2.8534653186798096	0.11538461538461539
+1	Unresolved by selected gene-set libraries	False	14	11	3.0	2.756357431411743	0.10576923076923077
+7	snRNA genes + 3'-5' exonuclease activity	False	8	11	2.0	3.0936758518218994	0.10576923076923077
+16	Unresolved by selected gene-set libraries	False	9	10	3.0	2.7464500665664673	0.09615384615384616
+31	Chromatin organization + Epigenetic regulation of gene expression	False	40	10	3.0	2.8237314224243164	0.09615384615384616
+34	intracellular protein transport + translation factor activity, RNA binding	False	9	10	4.5	2.8326847553253174	0.09615384615384616
+35	microtubule polymerization or depolymerization + centriolar satellite	False	13	10	2.5	3.5325846672058105	0.09615384615384616
+42	structural constituent of chromatin + endoplasmic reticulum to Golgi vesicle-mediated transport	False	9	10	4.0	2.6599913835525513	0.09615384615384616
+19	DNA recombination + regulation of double-strand break repair via nonhomologous end joining	False	12	9	4.0	3.1651885509490967	0.08653846153846154
+20	sperm flagellum	False	17	9	3.0	3.282726287841797	0.08653846153846154
+36	methyltransferase activity	False	9	9	3.0	3.0097107887268066	0.08653846153846154
+44	RNA catabolic process	False	25	9	3.0	2.9956817626953125	0.08653846153846154
+8	fatty acid metabolic process	False	8	8	3.5	2.7539740800857544	0.07692307692307693
+18	steroid metabolic process	False	10	8	3.0	2.78821861743927	0.07692307692307693
+41	GTPase regulator activity	False	18	8	3.5	2.827863931655884	0.07692307692307693
+48	protein O-linked glycosylation via xylose + catalytic activity, acting on a tRNA	False	16	8	5.5	2.7441365718841553	0.07692307692307693
+10	Unresolved by selected gene-set libraries	False	11	7	3.0	2.736769676208496	0.0673076923076923
+17	Unresolved by selected gene-set libraries	False	48	7	4.0	2.504307985305786	0.0673076923076923
+3	regulation of innate immune response + defense response to Gram-negative bacterium	False	12	6	5.5	2.7491519451141357	0.057692307692307696
+4	serine-type endopeptidase activity + serine-type endopeptidase inhibitor activity	False	16	6	5.5	2.8719273805618286	0.057692307692307696
+14	centriolar satellite	False	77	6	3.0	2.8432618379592896	0.057692307692307696
+24	ubiquitin protein ligase activity	False	14	6	5.5	2.592908501625061	0.057692307692307696
+32	Unresolved by selected gene-set libraries	False	18	6	4.0	2.745502233505249	0.057692307692307696
+38	choline transmembrane transporter activity	False	205	6	3.0	3.009848952293396	0.057692307692307696
+2	all-trans retinal binding	False	6	5	3.0	2.6474039554595947	0.04807692307692308
+39	Unresolved by selected gene-set libraries	False	14	5	6.0	2.6980366706848145	0.04807692307692308
+5	GTPase activator activity	False	11	4	2.5	2.5540894269943237	0.038461538461538464
+12	Unresolved by selected gene-set libraries	False	10	4	4.5	2.5350568294525146	0.038461538461538464
+23	regulation of feeding behavior	False	42	4	5.5	2.600913882255554	0.038461538461538464
+33	Unresolved by selected gene-set libraries	False	31	4	2.0	3.2716201543807983	0.038461538461538464
+22	protein serine/threonine kinase activity + phosphate-containing compound metabolic process	False	14	3	8.0	2.706089973449707	0.028846153846153848
+27	detection of chemical stimulus	False	343	2	6.5	2.6748193502426147	0.019230769230769232
+29	nuclear-transcribed mRNA catabolic process + response to heat	False	20	2	6.0	2.5869628190994263	0.019230769230769232
+45	mitotic cell cycle process + fibrillar center	False	50	2	6.5	2.9847744703292847	0.019230769230769232
+49	cullin-RING ubiquitin ligase complex	False	18	2	4.0	2.685821533203125	0.019230769230769232
+13	structural constituent of eye lens + peptide antigen binding	False	77	1	8.0	2.424483299255371	0.009615384615384616
+21	immunoglobulin complex + peptide antigen binding	False	125	1	5.0	2.785668134689331	0.009615384615384616
