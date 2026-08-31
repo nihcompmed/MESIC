@@ -44,7 +44,7 @@ percentile = 95
 embedding_key = embeddings
 ```
 
-The crossing rule in the historical code is zero-based:
+The crossing rule is zero-based:
 
 ```python
 below = np.where(real <= null_pct)[0]
@@ -60,8 +60,7 @@ d90 = 99
 variance_explained_by_horn_k = 0.8224591612376176
 ```
 
-Do not replace this with the older uncleaned PubMedBERT Horn result, which was
-`k=30`.
+The Step04 sweep uses this cleaned-matrix result.
 
 ## Run On Biowulf
 

@@ -139,10 +139,9 @@
       15,
       20,
       30,
-      40,
-      60
+      40
     ],
-    "max_n_neighbors": 60,
+    "max_n_neighbors": 40,
     "sample_tag_for_final_run": "nfull",
     "default_sample_seed": 20260822
   },

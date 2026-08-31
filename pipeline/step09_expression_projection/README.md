@@ -1,6 +1,6 @@
 # Step09: Expression Projection Into Z Space
 
-Step09 projects expression matrices into the selected seed021 GeneSPAR basis:
+Step09 projects expression matrices into the selected MESIC basis:
 
 ```text
 Z = X_matched P_matched
@@ -13,7 +13,7 @@ generation.
 
 ## Inputs
 
-Tracked upstream GeneSPAR basis:
+Tracked upstream MESIC basis:
 
 ```text
 results/step05_selected_basis/genespar_clean_pubmedbert_k50_selected_rosspca_basis.npz

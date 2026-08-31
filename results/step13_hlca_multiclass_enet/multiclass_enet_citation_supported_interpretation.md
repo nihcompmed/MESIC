@@ -2,14 +2,14 @@
 
 Date: 2026-08-24
 
-Input model: six-class Enet-multinomial logistic regression over GeneSPAR
+Input model: six-class Enet-multinomial logistic regression over MESIC
 components. The local run has held-out balanced accuracy 0.9851. The table
 below interprets the strict support ranking, which combines the
 class-vs-global component shift with the pairwise coefficient margin to the
 nearest competing class.
 
 Important sign note: "low component score support" means the cluster is driven
-by the negative side of that GeneSPAR axis. This matters for L5: C20 is
+by the negative side of that MESIC axis. This matters for L5: C20 is
 annotated as sperm flagellum, and L5 cells are strongly negative on that axis,
 so the multiclass model uses the negative cilia/flagellum orientation.
 
@@ -57,7 +57,7 @@ The safest interpretation is that the multiclass model separates L2 as a mixed
 vascular/stromal/alveolar compartment using broad RNA-processing, innate-immune,
 and metabolic contrasts.
 
-Verdict: weak. Do not present L2 as having a crisp GeneSPAR biological driver.
+Verdict: weak. Do not present L2 as having a crisp MESIC biological driver.
 
 ## L3
 

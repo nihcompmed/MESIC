@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Step00 GeneSPAR starting gene universe from GenePT NCBI summaries."""
+"""Build the Step00 MESIC starting gene universe from GenePT NCBI summaries."""
 
 from __future__ import annotations
 

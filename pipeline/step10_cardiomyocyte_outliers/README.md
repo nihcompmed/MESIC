@@ -1,7 +1,7 @@
 # Step10: Cardiomyocyte Outlier Analysis
 
-Step10 analyzes the cardiomyocyte Step09 Z matrix from the final seed021
-GeneSPAR basis. It defines global cell-level outliers, tests label enrichment
+Step10 analyzes the cardiomyocyte Step09 Z matrix from the selected MESIC
+basis. It defines global cell-level outliers, tests label enrichment
 among those outliers, and fits an elastic-net logistic-regression summary of the
 components associated with top-outlier membership.
 

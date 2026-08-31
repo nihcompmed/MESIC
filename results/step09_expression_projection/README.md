@@ -1,7 +1,7 @@
 # Step09 Results
 
 This folder contains compact audit outputs for projecting cell-level expression
-matrices into the selected seed021 GeneSPAR P basis.
+matrices into the selected MESIC basis.
 
 Tracked outputs:
 

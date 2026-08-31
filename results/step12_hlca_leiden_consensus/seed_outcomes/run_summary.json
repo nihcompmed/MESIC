@@ -1,13 +1,12 @@
 {
   "input_catalog": "results/step12_hlca_leiden_consensus/sweep/summary/leiden_partition_catalog.tsv",
-  "n_runs": 120000,
+  "n_runs": 100000,
   "n_neighbors_values": [
     10,
     15,
     20,
     30,
-    40,
-    60
+    40
   ],
   "resolution_values": [
     0.02,
@@ -34,7 +33,8 @@
   "outputs": {
     "tables": "results/step12_hlca_leiden_consensus/seed_outcomes/tables",
     "figures": "results/step12_hlca_leiden_consensus/seed_outcomes/figures",
-    "panelA_png": "results/step12_hlca_leiden_consensus/seed_outcomes/figures/leiden_seed_outcomes_by_nn_panelA.png"
+    "panelA_png": "results/step12_hlca_leiden_consensus/seed_outcomes/figures/leiden_seed_outcomes_by_nn_panelA.png",
+    "recurrent_candidate_settings": "results/step12_hlca_leiden_consensus/seed_outcomes/tables/leiden_recurrent_candidate_settings.tsv"
   },
   "note": "Sanitized summary from the completed final Step12 run; live reruns regenerate the upstream sweep catalog before this summary."
 }

@@ -7,7 +7,7 @@ Inputs and parameters:
 
 - query cells: 53,331 full-HLCA cells with `cell_type == unknown` and
   `ann_level_2 == Unknown`
-- semantic reference: the Step09 Banovich/Kropski core-filtered 49D GeneSPAR Z
+- semantic reference: the Step09 Banovich/Kropski core-filtered 49D MESIC Z
   matrix and Step12 `0.95` consensus labels
 - expression comparator: 30D HLCA `X_scanvi_emb`
 - transfer rule: Euclidean 50-nearest-neighbor voting

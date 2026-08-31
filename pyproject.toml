@@ -1,7 +1,7 @@
 [project]
-name = "genespar"
+name = "mesic"
 version = "0.0.0"
-description = "Submission-oriented GeneSPAR reproducibility repository"
+description = "Submission-oriented MESIC reproducibility repository"
 requires-python = ">=3.9"
 
 [tool.pytest.ini_options]

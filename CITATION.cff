@@ -1,8 +1,7 @@
 cff-version: 1.2.0
-message: "If you use GeneSPAR, please cite the associated manuscript."
-title: "GeneSPAR"
+message: "If you use MESIC, please cite the associated manuscript."
+title: "MESIC"
 authors:
   - family-names: "TBD"
     given-names: "TBD"
 date-released: 2026-08-30
-

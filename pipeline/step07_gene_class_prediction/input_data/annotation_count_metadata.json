@@ -10,7 +10,7 @@
     "##format: gtf",
     "##date: 2026-04-08"
   ],
-  "gencode_assignment": "Exact GeneSPAR symbol to GENCODE gene_name on gene records. If multiple gene records matched a symbol, assign the most frequent gene_type; ties are resolved lexicographically.",
+  "gencode_assignment": "Exact MESIC-universe symbol to GENCODE gene_name on gene records. If multiple gene records matched a symbol, assign the most frequent gene_type; ties are resolved lexicographically.",
   "label_table": "pipeline/step07_gene_class_prediction/input_data/genespar_n21788_gencode_v50_ensembl116_gene_type_by_symbol.tsv",
   "count_table": "pipeline/step07_gene_class_prediction/input_data/gencode_v50_ensembl116_gene_type_counts_for_genespar_n21788.tsv",
   "rebuild_script": "pipeline/step07_gene_class_prediction/scripts/build_gencode_v50_gene_type_labels.py",

@@ -159,7 +159,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--retries", type=int, default=2)
     parser.add_argument(
         "--user-agent",
-        default="GeneSPAR provenance check (academic; respectful chunked requests)",
+        default="MESIC provenance check (academic; respectful chunked requests)",
     )
     return parser.parse_args()
 
@@ -234,4 +234,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

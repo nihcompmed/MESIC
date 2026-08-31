@@ -15,3 +15,9 @@ Tracked support files:
 
 These files are inputs used by the manuscript figure scripts. Rendered figures
 under `figures/` are generated locally and ignored by Git.
+
+The spectral-label columns in
+`figure_support/leiden_spectral_consensus_joined_labels_umap.tsv.gz` are tracked
+figure-support data. The repository can regenerate the rendered figure from this
+file, but the upstream spectral consensus-label generation is not yet a clean
+numbered pipeline step.

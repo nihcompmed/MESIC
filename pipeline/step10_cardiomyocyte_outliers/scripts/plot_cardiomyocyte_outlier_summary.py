@@ -220,7 +220,7 @@ def plot_figure(
 
     ax_b.set_xlim(0, 51)
     ax_b.set_xlabel("Elastic-net coefficient energy among top components (%)", fontsize=16)
-    ax_b.set_title("Top outlier-associated GeneSPAR components", loc="left", fontsize=17, pad=12)
+    ax_b.set_title("Top outlier-associated MESIC components", loc="left", fontsize=17, pad=12)
     ax_b.set_axisbelow(True)
     ax_b.grid(axis="x", color=GRID_COLOR, linewidth=0.9)
     ax_b.set_yticklabels([])

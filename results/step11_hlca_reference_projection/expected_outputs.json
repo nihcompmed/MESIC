@@ -6,9 +6,9 @@
       "sha256": "d2a6adf28361d202b7d0e85363e0cc34db277343b2ff12932e23cfa27db4fa4e"
     },
     "pipeline/step11_hlca_reference_projection/README.md": {
-      "bytes": 4916,
-      "sha256": "3faa6025e6061e5a353eddc03d01561f7dd803688d8de6315c2542769c3a1496",
-      "rows_including_header": 170
+      "bytes": 4821,
+      "sha256": "b357d4c9a5b90d84b1733c7dead181e093a2a3079b7c278bac55acfa9b79e077",
+      "rows_including_header": 168
     },
     "pipeline/step11_hlca_reference_projection/run_step11_audit.sh": {
       "bytes": 435,
@@ -16,8 +16,8 @@
       "rows_including_header": 14
     },
     "pipeline/step11_hlca_reference_projection/run_step11_precompute_graphs.sh": {
-      "bytes": 1614,
-      "sha256": "17892fc19c5d534a93b7bbb645acb274894c7b328280b2961cc563384edc4643",
+      "bytes": 1611,
+      "sha256": "bc95efea27e7148fd1a7ff7e649915da3222e10798717e2fa009c71e71260e31",
       "rows_including_header": 32
     },
     "pipeline/step11_hlca_reference_projection/run_step11_hlca_reference_projection.sh": {
@@ -31,18 +31,18 @@
       "rows_including_header": 23
     },
     "pipeline/step11_hlca_reference_projection/scripts/write_hlca_reference_audit.py": {
-      "bytes": 8336,
-      "sha256": "3a1cc3013a0929eb817f78ecd76f4f82494fb85ecaf327dae2f94fc8163bfb02",
+      "bytes": 8332,
+      "sha256": "3ecb0f5f6c34fdbd12ac12ee0d8ebecc5ad27b03066de848371873fce17084d7",
       "rows_including_header": 187
     },
     "pipeline/step11_hlca_reference_projection/scripts/precompute_hlca_reference_graphs.py": {
-      "bytes": 14065,
-      "sha256": "280ac6666f2e8c82fb6403a9c21e8a67922f613a24f7752f8f6dd70ff0e2e71d",
+      "bytes": 14062,
+      "sha256": "c119eda16f96289add88d1649ba6ca968af59e71924db4da565d0f0b9bbb9b0e",
       "rows_including_header": 338
     },
     "pipeline/step11_hlca_reference_projection/scripts/check_step11_hlca_reference_projection.py": {
-      "bytes": 8450,
-      "sha256": "763e494db518bc7b3396d741fc59137fa9be6bbeaebfeba5b5084a15f87c56dc",
+      "bytes": 8446,
+      "sha256": "d765e2f352f501c42d261ba8e1a6407b98a90820eeb49261f5e6fe89ae849178",
       "rows_including_header": 186
     },
     "results/step09_expression_projection/hlca_banovich_kropski/hlca_banovich_kropski_seed021_corefiltered_projection_summary.json": {
@@ -62,13 +62,13 @@
   },
   "tracked_outputs": {
     "results/step11_hlca_reference_projection/README.md": {
-      "bytes": 748,
-      "sha256": "533db633ac30b6dc0dfbfeb8f7e8ef08220b1305a2c0e8b13c340c41c68339e3",
+      "bytes": 745,
+      "sha256": "3231c721a1dc61ca7bcd987661e386c944abab52e9c2a0fb86fcbd2db2e39257",
       "rows_including_header": 35
     },
     "results/step11_hlca_reference_projection/hlca_reference_matrix_audit.json": {
-      "bytes": 3897,
-      "sha256": "fb93879bbb7d40bf870a7367fff75b4a8fa1c3719875c2ec04ee2a8d5789c4e7"
+      "bytes": 3887,
+      "sha256": "61f752c72be128c61befce8dc1e85514ace8222cfa39cac0216b4a3890b1a194"
     }
   },
   "reference_invariants": {
@@ -147,19 +147,16 @@
     },
     "precompute_outputs": {
       "nfull": {
-        "results/step11_hlca_reference_projection/precompute/knn_neighbors_maxnn60_euclidean_nfull.npz": {},
         "results/step11_hlca_reference_projection/precompute/leiden_affinity_nn10_euclidean_nfull.npz": {},
         "results/step11_hlca_reference_projection/precompute/leiden_affinity_nn15_euclidean_nfull.npz": {},
         "results/step11_hlca_reference_projection/precompute/leiden_affinity_nn20_euclidean_nfull.npz": {},
         "results/step11_hlca_reference_projection/precompute/leiden_affinity_nn30_euclidean_nfull.npz": {},
         "results/step11_hlca_reference_projection/precompute/leiden_affinity_nn40_euclidean_nfull.npz": {},
-        "results/step11_hlca_reference_projection/precompute/leiden_affinity_nn60_euclidean_nfull.npz": {},
         "results/step11_hlca_reference_projection/precompute/leiden_igraph_edges_nn10_euclidean_nfull.npz": {},
         "results/step11_hlca_reference_projection/precompute/leiden_igraph_edges_nn15_euclidean_nfull.npz": {},
         "results/step11_hlca_reference_projection/precompute/leiden_igraph_edges_nn20_euclidean_nfull.npz": {},
         "results/step11_hlca_reference_projection/precompute/leiden_igraph_edges_nn30_euclidean_nfull.npz": {},
         "results/step11_hlca_reference_projection/precompute/leiden_igraph_edges_nn40_euclidean_nfull.npz": {},
-        "results/step11_hlca_reference_projection/precompute/leiden_igraph_edges_nn60_euclidean_nfull.npz": {},
         "results/step11_hlca_reference_projection/precompute/summary/leiden_precompute_summary_nfull.tsv": {},
         "results/step11_hlca_reference_projection/precompute/summary/run_summary_nfull.json": {}
       }
@@ -167,7 +164,6 @@
   },
   "gitignored_paths_to_verify": [
     "results/step09_expression_projection/hlca_banovich_kropski/banovich_newP_corefiltered_for_leiden_precompute.npz",
-    "results/step11_hlca_reference_projection/precompute/knn_neighbors_maxnn60_euclidean_nfull.npz",
     "results/step11_hlca_reference_projection/precompute/summary/run_summary_nfull.json",
     "pipeline/step11_hlca_reference_projection/step11_hlca_reference_precompute.swarm"
   ],

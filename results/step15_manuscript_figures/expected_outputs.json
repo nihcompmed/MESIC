@@ -58,9 +58,9 @@
       "sha256": "88a436f49a041217ad3ade72c557709a162a8c0a0317a3db70505b3e053173c8"
     },
     "pipeline/step13_hlca_multiclass_enet/scripts/make_hlca_enet_multinomial_panelAB_shortnames.py": {
-      "bytes": 14289,
+      "bytes": 14286,
       "rows_including_header": 414,
-      "sha256": "17807696df443a0cfa06dbe9a1f8a0f8460ab66a0057c9af1688f5ae41c54329"
+      "sha256": "64306bdc9f2ac2a71ac2214444a278b2dedc7414f34d2a5d462fe3f6177e9a4d"
     },
     "pipeline/step14_hlca_unknown_transfer/plot_step14_transfer_figures.sh": {
       "bytes": 626,
@@ -73,9 +73,9 @@
       "sha256": "5d8ca313b1fa4551d97d580d32024c90da9d1b6ab665b020701ece60b6aa9118"
     },
     "pipeline/step15_manuscript_figures/README.md": {
-      "bytes": 1540,
-      "rows_including_header": 26,
-      "sha256": "16c6bc06fb4886d768f6d6de14ad85c17166913675a3cc3012a2a2a572afff76"
+      "bytes": 1907,
+      "rows_including_header": 32,
+      "sha256": "03d6aab56571cd41b6edad49d64ed61276be12ec363c37072e3e4c3e4eacc9b7"
     },
     "pipeline/step15_manuscript_figures/run_step15_manuscript_figures.sh": {
       "bytes": 1248,
@@ -113,16 +113,16 @@
       "sha256": "316972f9c7d77ae9a1633bfb9736b68fcefd6f9da3a3bc52a1071de2bf809959"
     },
     "pipeline/step15_manuscript_figures/scripts/step12_hlca_leiden_consensus/make_hlca_newp_four_panel_umap_heatmap.py": {
-      "bytes": 14891,
+      "bytes": 14888,
       "rows_including_header": 490,
-      "sha256": "d2897b6d7409cdd924b60cf7c65470262a5922ded701279b6480295f5edd3b82"
+      "sha256": "33fd3a88add60cb3021dbbca2f82da4432f2496aef7fdcd04bd24c336be6184d"
     }
   },
   "tracked_outputs": {
     "results/step15_manuscript_figures/README.md": {
-      "bytes": 694,
-      "rows_including_header": 17,
-      "sha256": "76118814baab867449b846121b14d41f9fb75c685686765c88958fff818b8abb"
+      "bytes": 989,
+      "rows_including_header": 23,
+      "sha256": "7cb02ea9979c7d2a966580d6a617ffba49374d2d52f0b2388d249ada289c60e2"
     },
     "results/step15_manuscript_figures/figure_support/component_short_labels_for_manuscript_figures.tsv": {
       "bytes": 6114,

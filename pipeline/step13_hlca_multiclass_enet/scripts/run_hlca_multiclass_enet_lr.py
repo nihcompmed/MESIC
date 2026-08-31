@@ -23,7 +23,7 @@ from sklearn.metrics import (
 )
 from sklearn.model_selection import StratifiedKFold, train_test_split
 
-os.environ.setdefault("MPLCONFIGDIR", "/private/tmp/genespar_mpl_cache")
+os.environ.setdefault("MPLCONFIGDIR", "/private/tmp/mesic_mpl_cache")
 import matplotlib.pyplot as plt
 
 
@@ -562,7 +562,7 @@ def plot_coefficient_heatmap(wide: pd.DataFrame, title: str, out_png: Path, out_
     ax.set_xticklabels(wide.columns, rotation=90, fontsize=15)
     ax.set_yticks(np.arange(wide.shape[0]))
     ax.set_yticklabels(wide.index, fontsize=19)
-    ax.set_xlabel("GeneSPAR component", fontsize=18)
+    ax.set_xlabel("MESIC component", fontsize=18)
     ax.set_ylabel("HLCA cluster", fontsize=18)
     ax.set_title(title, fontweight="bold", fontsize=22)
     ax.tick_params(axis="x", labelsize=15)

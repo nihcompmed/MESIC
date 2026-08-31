@@ -2,7 +2,7 @@
 
 This step fits multinomial elastic-net logistic regression models that predict
 the final Step12 Banovich/Kropski HLCA consensus cluster labels from the
-standardized 49-component GeneSPAR cell embedding.
+standardized 49-component MESIC cell embedding.
 
 The final run uses:
 

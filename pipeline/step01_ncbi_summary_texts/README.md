@@ -5,7 +5,7 @@ step.
 
 The guaranteed reproduction path does not redownload live NCBI Gene pages.
 Instead, it starts from a compressed frozen 33,703-row
-GenePT-vs-GeneSPAR-2026 comparison table:
+comparison table between the GenePT snapshot and the 2026 NCBI collection:
 
 ```text
 data/frozen_inputs/

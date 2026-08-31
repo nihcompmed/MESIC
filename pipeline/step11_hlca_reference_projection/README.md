@@ -5,7 +5,7 @@ Leiden-consensus analysis. It consumes the core-filtered HLCA matrix produced by
 Step09, validates the reference handoff, and precomputes reusable KNN and
 Leiden graph caches for Step12.
 
-Step11 does not redownload the HLCA atlas, does not refit the GeneSPAR basis,
+Step11 does not redownload the HLCA atlas, does not refit the MESIC basis,
 does not run the Leiden seed sweep, and does not choose consensus labels.
 
 ## Inputs
@@ -93,7 +93,7 @@ bash pipeline/step11_hlca_reference_projection/run_step11_precompute_graphs.sh
 Default graph settings:
 
 ```text
-n_neighbors = 10,15,20,30,40,60
+n_neighbors = 10,15,20,30,40
 metric = euclidean
 edge weight = exp(-distance / median_neighbor_distance)
 sample = full 121894 cells
@@ -108,19 +108,17 @@ results/step11_hlca_reference_projection/precompute/
 The expected full-cache filenames are:
 
 ```text
-knn_neighbors_maxnn60_euclidean_nfull.npz
+knn_neighbors_maxnn40_euclidean_nfull.npz
 leiden_affinity_nn10_euclidean_nfull.npz
 leiden_affinity_nn15_euclidean_nfull.npz
 leiden_affinity_nn20_euclidean_nfull.npz
 leiden_affinity_nn30_euclidean_nfull.npz
 leiden_affinity_nn40_euclidean_nfull.npz
-leiden_affinity_nn60_euclidean_nfull.npz
 leiden_igraph_edges_nn10_euclidean_nfull.npz
 leiden_igraph_edges_nn15_euclidean_nfull.npz
 leiden_igraph_edges_nn20_euclidean_nfull.npz
 leiden_igraph_edges_nn30_euclidean_nfull.npz
 leiden_igraph_edges_nn40_euclidean_nfull.npz
-leiden_igraph_edges_nn60_euclidean_nfull.npz
 summary/leiden_precompute_summary_nfull.tsv
 summary/run_summary_nfull.json
 ```
@@ -143,7 +141,7 @@ This creates `n1000` cache files in the same ignored precompute directory.
 After Step09 has produced the HLCA reference NPZ on Biowulf:
 
 ```bash
-cd /path/to/GeneSPAR
+cd /path/to/MESIC
 bash pipeline/step11_hlca_reference_projection/submit_step11_precompute_graphs.sh
 ```
 

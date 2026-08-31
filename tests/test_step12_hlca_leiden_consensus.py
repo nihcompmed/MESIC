@@ -57,8 +57,8 @@ def test_step12_final_setting_invariants() -> None:
 def test_step12_seed_and_ari_choice() -> None:
     expected = json.loads(EXPECTED_OUTPUTS.read_text())
     seed_summary = json.loads((STEP12_RESULTS / "seed_outcomes/run_summary.json").read_text())
-    assert seed_summary["n_runs"] == 120000
-    assert seed_summary["n_neighbors_values"] == [10, 15, 20, 30, 40, 60]
+    assert seed_summary["n_runs"] == 100000
+    assert seed_summary["n_neighbors_values"] == [10, 15, 20, 30, 40]
     assert len(seed_summary["resolution_values"]) == 20
 
     pairwise = (STEP12_RESULTS / "pairwise_ari/summary/exact_pairwise_ari_summary.tsv").read_text().splitlines()
@@ -69,7 +69,18 @@ def test_step12_seed_and_ari_choice() -> None:
         expected["pairwise_ari_invariants"]["selected_candidate_frac_ari_ge_0p95"]
     )
     assert float(selected["frac_pairwise_ari_ge_0p95"]) > float(rows["nn30_k6_r0p275_all"]["frac_pairwise_ari_ge_0p95"])
-    assert float(selected["frac_pairwise_ari_ge_0p95"]) > float(rows["nn60_k6_r0p275_all"]["frac_pairwise_ari_ge_0p95"])
+
+    recurrent = (STEP12_RESULTS / "seed_outcomes/tables/leiden_recurrent_candidate_settings.tsv").read_text().splitlines()
+    assert len(recurrent) == 28
+    assert "nn40_k6_r0p275_all\t40\t0.275\t6\t983\t0.983" in "\n".join(recurrent)
+
+    candidate_settings = (
+        STEP12_RESULTS / "pairwise_ari/candidate_settings.tsv"
+    ).read_text().splitlines()
+    assert len(candidate_settings) == 28
+    header = candidate_settings[0].split("\t")
+    nn_idx = header.index("n_neighbors")
+    assert sorted({int(line.split("\t")[nn_idx]) for line in candidate_settings[1:]}) == [10, 15, 20, 30, 40]
 
 
 def test_step12_heavy_outputs_are_ignored() -> None:

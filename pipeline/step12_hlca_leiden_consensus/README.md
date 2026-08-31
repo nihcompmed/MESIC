@@ -50,10 +50,10 @@ bash pipeline/step12_hlca_leiden_consensus/run_step12a_make_sweep_grid.sh
 Default grid:
 
 ```text
-n_neighbors = 10,15,20,30,40,60
+n_neighbors = 10,15,20,30,40
 resolution = 0.02,0.04,0.06,0.08,0.10,0.125,0.15,0.175,0.20,0.225,0.25,0.275,0.30,0.35,0.40,0.45,0.50,0.60,0.70,0.80
 seeds = 1..1000
-total Leiden partitions = 120000
+total Leiden partitions = 100000
 bundle size = 200
 algorithm = leidenalg.RBConfigurationVertexPartition
 ```
@@ -103,25 +103,51 @@ Tracked seed-outcome tables are:
 ```text
 results/step12_hlca_leiden_consensus/seed_outcomes/tables/leiden_cluster_count_distribution_by_nn_resolution.tsv
 results/step12_hlca_leiden_consensus/seed_outcomes/tables/leiden_modal_cluster_count_by_nn_resolution.tsv
+results/step12_hlca_leiden_consensus/seed_outcomes/tables/leiden_recurrent_candidate_settings.tsv
 results/step12_hlca_leiden_consensus/seed_outcomes/tables/leiden_cluster_count_stability_candidates_by_nn.tsv
 ```
 
 The final `nn40/resolution=0.275` setting produced exactly six clusters in
 983 of 1,000 seeds. The other 17 seeds at this setting produced five clusters.
 
+Recurrent noncollapsed settings are settings whose modal cluster count appears
+in more than 900 of 1,000 seeds:
+
+| n_neighbors | resolution | modal k | seeds |
+|---:|---:|---:|---:|
+| 10 | 0.080 | 5 | 928/1000 |
+| 10 | 0.100 | 5 | 963/1000 |
+| 10 | 0.125 | 5 | 910/1000 |
+| 10 | 0.225 | 6 | 913/1000 |
+| 15 | 0.100 | 5 | 958/1000 |
+| 15 | 0.125 | 5 | 992/1000 |
+| 15 | 0.225 | 6 | 925/1000 |
+| 15 | 0.250 | 6 | 919/1000 |
+| 20 | 0.100 | 5 | 938/1000 |
+| 20 | 0.125 | 5 | 978/1000 |
+| 20 | 0.225 | 6 | 943/1000 |
+| 20 | 0.250 | 6 | 962/1000 |
+| 30 | 0.100 | 5 | 926/1000 |
+| 30 | 0.125 | 5 | 972/1000 |
+| 30 | 0.150 | 5 | 995/1000 |
+| 30 | 0.225 | 6 | 904/1000 |
+| 30 | 0.250 | 6 | 965/1000 |
+| 30 | 0.275 | 6 | 970/1000 |
+| 30 | 0.400 | 8 | 950/1000 |
+| 40 | 0.100 | 5 | 901/1000 |
+| 40 | 0.125 | 5 | 971/1000 |
+| 40 | 0.150 | 5 | 997/1000 |
+| 40 | 0.175 | 5 | 951/1000 |
+| 40 | 0.250 | 6 | 952/1000 |
+| 40 | 0.275 | 6 | 983/1000 |
+| 40 | 0.400 | 8 | 924/1000 |
+| 40 | 0.450 | 8 | 970/1000 |
+
 ## Step12d: Compute Exact Pairwise ARI For Candidate Settings
 
-The candidate panel keeps the best non-collapsed five- and six-cluster settings
-for each neighbor count:
-
-```text
-nn10: k5 r=0.10, k6 r=0.225
-nn15: k5 r=0.125, k6 r=0.225
-nn20: k5 r=0.125, k6 r=0.25
-nn30: k5 r=0.15, k6 r=0.275
-nn40: k5 r=0.15, k6 r=0.275
-nn60: k5 r=0.175, k6 r=0.275
-```
+The exact-ARI scripts read the 27 recurrent candidate settings from
+`LEIDEN_SETTING_SPECS` in `step12_env.sh`, write selected run tables under
+`pairwise_ari/`, and submit pairwise ARI chunks for those settings.
 
 Submit exact pairwise ARI:
 
@@ -135,14 +161,15 @@ Collect the pairwise summaries and optional survival plot:
 bash pipeline/step12_hlca_leiden_consensus/run_step12d_collect_pairwise_ari.sh
 ```
 
-The selected six-cluster candidate is `nn40_k6_r0p275_all` because it had the
-best fraction of seed pairs with ARI at least 0.95 among the tested
-six-cluster candidates:
+The tracked exact-ARI summary contains the currently available exact-ARI
+comparison rows. A full Step12d rerun regenerates the 27-candidate summary from
+the raw sweep outputs and exact-ARI chunks. In the tracked rows,
+`nn40_k6_r0p275_all` has the best fraction of seed pairs with ARI at least
+0.95:
 
 ```text
 nn30/r0.275 k6: 0.9097277277277277
 nn40/r0.275 k6: 0.9530910910910911
-nn60/r0.275 k6: 0.9192732732732732
 ```
 
 ## Step12e: Build Final Consensus

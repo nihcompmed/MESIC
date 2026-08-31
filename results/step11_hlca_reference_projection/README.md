@@ -29,7 +29,7 @@ source components = 50
 retained components = 49
 dropped component = C25
 graph matrix key = X_leiden
-precompute neighbors = 10,15,20,30,40,60
+precompute neighbors = 10,15,20,30,40
 metric = euclidean
 weight mode = exp_distance_median_scale
 ```

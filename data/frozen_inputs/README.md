@@ -12,8 +12,8 @@ GitHub upload.
 gene_summary_comparison_genePT_vs_geneSPAR_2026_cleaned_for_embedding.tsv.gz
 ```
 
-This gzip file contains the frozen 33,703-row GenePT-vs-GeneSPAR-2026
-comparison table. Step01 expands it into:
+This gzip file contains the frozen 33,703-row comparison between the GenePT
+summary snapshot and the 2026 NCBI summary collection. Step01 expands it into:
 
 ```text
 results/step01_ncbi_summary_texts/

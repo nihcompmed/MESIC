@@ -38,9 +38,11 @@ python pipeline/step07_gene_class_prediction/scripts/build_gencode_v50_gene_type
   --gencode-gtf /path/to/gencode.v50.annotation.gtf.gz
 ```
 
-Assignment rule: exact GeneSPAR symbol to `gene_name` on GENCODE `gene`
+Assignment rule: exact MESIC gene symbol to `gene_name` on GENCODE `gene`
 records. If multiple gene records match one symbol, assign the most frequent
-`gene_type`; ties are resolved lexicographically.
+`gene_type`; ties are resolved lexicographically. The tracked benchmark removes
+genes that still have multiple retained labels after class filtering; in the
+current label table this removes zero genes.
 
 ## Full Benchmark
 

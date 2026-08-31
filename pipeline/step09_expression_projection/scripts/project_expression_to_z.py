@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Project expression matrices into the selected GeneSPAR P basis.
+"""Project expression matrices into the selected MESIC basis.
 
 This script owns only Step09: exact-symbol gene matching, Z = X @ P, optional
 component dropping based on zero component-core overlap, and per-dataset

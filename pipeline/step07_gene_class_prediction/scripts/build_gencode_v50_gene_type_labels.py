@@ -30,7 +30,7 @@ def parse_args() -> argparse.Namespace:
     ap = argparse.ArgumentParser(
         description=(
             "Build exact-symbol GENCODE v50 / Ensembl 116 gene_type labels for "
-            "the GeneSPAR n=21788 gene order."
+            "the MESIC n=21788 gene order."
         )
     )
     ap.add_argument("--basis-npz", default=str(DEFAULT_BASIS_NPZ))
@@ -159,7 +159,7 @@ def main() -> None:
         "gencode_expected_url": DEFAULT_GENCODE_URL,
         "gencode_release_header": gencode_header,
         "gencode_assignment": (
-            "Exact GeneSPAR symbol to GENCODE gene_name on gene records. If "
+            "Exact MESIC gene symbol to GENCODE gene_name on gene records. If "
             "multiple gene records matched a symbol, assign the most frequent "
             "gene_type; ties are resolved lexicographically."
         ),

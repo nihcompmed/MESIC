@@ -210,7 +210,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--summary-dir", type=Path, default=Path(os.environ.get("SUMMARY_DIR", DEFAULT_SUMMARY_DIR)))
     parser.add_argument(
         "--n-neighbors",
-        default=os.environ.get("N_NEIGHBORS_VALUES", "10,15,20,30,40,60"),
+        default=os.environ.get("N_NEIGHBORS_VALUES", "10,15,20,30,40"),
         help="Comma-separated neighbor counts.",
     )
     parser.add_argument("--metric", default=os.environ.get("METRIC", "euclidean"))

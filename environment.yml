@@ -1,4 +1,4 @@
-name: genespar
+name: mesic
 channels:
   - conda-forge
   - pytorch

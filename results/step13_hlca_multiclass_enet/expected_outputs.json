@@ -1,5 +1,5 @@
 {
-  "description": "Multinomial elastic-net logistic regression predicting final HLCA consensus clusters from 49D GeneSPAR Z.",
+  "description": "Multinomial elastic-net logistic regression predicting final HLCA consensus clusters from 49D MESIC Z.",
   "generated_inputs_not_tracked": {
     "results/step09_expression_projection/hlca_banovich_kropski/banovich_newP_corefiltered_for_leiden_precompute.npz": {
       "reason": "Step09 generated HLCA Z matrix; ignored by Git because it is a large generated matrix.",
@@ -73,9 +73,9 @@
   "step": "step13_hlca_multiclass_enet",
   "tracked_inputs": {
     "pipeline/step13_hlca_multiclass_enet/README.md": {
-      "bytes": 1429,
+      "bytes": 1426,
       "rows_including_header": 34,
-      "sha256": "7df12784450d6db06bf55fd2d0a9ac780210bf87ac62cccc3eaf4f2b94beb2b4"
+      "sha256": "c550c43f33db2aed4554210c19ae079975456e752307c5a27dd65687e90f93c4"
     },
     "pipeline/step13_hlca_multiclass_enet/plot_step13_hlca_multiclass_enet_panel.sh": {
       "bytes": 337,
@@ -88,14 +88,14 @@
       "sha256": "03186adc8c578707ece31c4646d97d6c43ab0e19fdf79ce4bbebb39d574806ab"
     },
     "pipeline/step13_hlca_multiclass_enet/scripts/make_hlca_enet_multinomial_panelAB_shortnames.py": {
-      "bytes": 14289,
+      "bytes": 14286,
       "rows_including_header": 414,
-      "sha256": "17807696df443a0cfa06dbe9a1f8a0f8460ab66a0057c9af1688f5ae41c54329"
+      "sha256": "64306bdc9f2ac2a71ac2214444a278b2dedc7414f34d2a5d462fe3f6177e9a4d"
     },
     "pipeline/step13_hlca_multiclass_enet/scripts/run_hlca_multiclass_enet_lr.py": {
-      "bytes": 48587,
+      "bytes": 48581,
       "rows_including_header": 1122,
-      "sha256": "503eed21850d29dd2fe88a04f57270f44a362ed8f5222d5f5fe1fa43c061ee18"
+      "sha256": "392c0055536ce814ac04b455a1235495c98ac73442e86daa285ca5029c6137ca"
     },
     "results/step08_annotation_enrichment/component_go_reactome_rnacentral_theme_coverage_summary.tsv": {
       "bytes": 5602,
@@ -143,9 +143,9 @@
       "sha256": "e5cc782744e9b644169fb67f3906fb216961e891baf0ca306306c8da7f744f33"
     },
     "results/step13_hlca_multiclass_enet/multiclass_enet_citation_supported_interpretation.md": {
-      "bytes": 8173,
+      "bytes": 8164,
       "rows_including_header": 143,
-      "sha256": "8f525e6393029c121273bb6786a7f6f3b14025cfc8d56474f8eee2058c686919"
+      "sha256": "469a77e7026b912752417658396b39d85263009411e8fca50fce64a4eff3d298"
     },
     "results/step13_hlca_multiclass_enet/multiclass_enet_component_coefficients_long.tsv": {
       "bytes": 491377,

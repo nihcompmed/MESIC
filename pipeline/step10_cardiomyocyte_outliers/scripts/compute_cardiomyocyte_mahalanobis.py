@@ -356,7 +356,7 @@ def write_row_iterpr_outputs(
         "row_iterpr_count_min": int(cells["row_iterpr_count"].min()),
         "row_iterpr_count_max": int(cells["row_iterpr_count"].max()),
         "row_iterpr_energy_median": float(cells["row_iterpr_energy"].median()),
-        "row_iterpr_component_scale": "standardized GeneSPAR scores after dropping zero-core-overlap components",
+        "row_iterpr_component_scale": "standardized MESIC scores after dropping zero-core-overlap components",
     }
     (outdir / "run_metadata.json").write_text(json.dumps(metadata, indent=2) + "\n")
     return metadata

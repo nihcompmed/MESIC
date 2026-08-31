@@ -49,7 +49,7 @@ def test_step11_reference_invariants() -> None:
     assert audit["reference_npz"]["sha256"] == expected["generated_outputs_not_tracked"]["reference_npz"]["sha256"]
     assert audit["reference_npz"]["arrays"]["X_leiden"]["shape"] == [121894, 49]
     assert audit["reference_npz"]["arrays"]["X_leiden"]["dtype"] == "float32"
-    assert audit["graph_precompute_parameters"]["n_neighbors_values"] == [10, 15, 20, 30, 40, 60]
+    assert audit["graph_precompute_parameters"]["n_neighbors_values"] == [10, 15, 20, 30, 40]
     assert audit["graph_precompute_parameters"]["metric"] == "euclidean"
     assert audit["graph_precompute_parameters"]["weight_mode"] == "exp_distance_median_scale"
 

@@ -65,7 +65,7 @@ def load_catalog(path: Path) -> pd.DataFrame:
     return df
 
 
-def summarize(catalog: pd.DataFrame, table_dir: Path) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+def summarize(catalog: pd.DataFrame, table_dir: Path) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     table_dir.mkdir(parents=True, exist_ok=True)
     dist = (
         catalog.groupby(["n_neighbors", "resolution", "n_clusters"], as_index=False)
@@ -147,7 +147,35 @@ def summarize(catalog: pd.DataFrame, table_dir: Path) -> tuple[pd.DataFrame, pd.
     )
     candidates["rank_within_nn"] = candidates.groupby("n_neighbors").cumcount() + 1
     candidates.to_csv(table_dir / "leiden_cluster_count_stability_candidates_by_nn.tsv", sep="\t", index=False)
-    return dist, modal, candidates
+
+    recurrent = modal[
+        (modal["noncollapsed_candidate"])
+        & (modal["modal_n_seeds"] > 900)
+    ].copy()
+    recurrent = recurrent.sort_values(["n_neighbors", "resolution"]).reset_index(drop=True)
+    recurrent["setting_id"] = recurrent.apply(
+        lambda row: (
+            f"nn{int(row['n_neighbors'])}_k{int(row['modal_n_clusters'])}_"
+            f"r{fmt_res(float(row['resolution'])).replace('.', 'p')}_all"
+        ),
+        axis=1,
+    )
+    recurrent = recurrent[
+        [
+            "setting_id",
+            "n_neighbors",
+            "resolution",
+            "modal_n_clusters",
+            "modal_n_seeds",
+            "modal_seed_fraction",
+            "n_clusters_min",
+            "n_clusters_max",
+            "max_cluster_fraction_median",
+            "noncollapsed_candidate",
+        ]
+    ]
+    recurrent.to_csv(table_dir / "leiden_recurrent_candidate_settings.tsv", sep="\t", index=False)
+    return dist, modal, candidates, recurrent
 
 
 def plot_panel_a(dist: pd.DataFrame, modal: pd.DataFrame, fig_dir: Path) -> None:
@@ -255,7 +283,7 @@ def main() -> None:
     outdir.mkdir(parents=True, exist_ok=True)
 
     catalog = load_catalog(catalog_path)
-    dist, modal, candidates = summarize(catalog, table_dir)
+    dist, modal, candidates, recurrent = summarize(catalog, table_dir)
     plot_panel_a(dist, modal, fig_dir)
 
     top = candidates[candidates["any_noncollapsed_candidate"]].copy()
@@ -269,6 +297,7 @@ def main() -> None:
             "tables": str(table_dir),
             "figures": str(fig_dir),
             "panelA_png": str(fig_dir / "leiden_seed_outcomes_by_nn_panelA.png"),
+            "recurrent_candidate_settings": str(table_dir / "leiden_recurrent_candidate_settings.tsv"),
         },
         "hostname": platform.node(),
     }
@@ -291,6 +320,19 @@ def main() -> None:
             ]
         ]
         .to_string(index=False)
+    )
+    print()
+    print("Recurrent non-collapsed settings with modal support >900 seeds:")
+    print(
+        recurrent[
+            [
+                "setting_id",
+                "n_neighbors",
+                "resolution",
+                "modal_n_clusters",
+                "modal_n_seeds",
+            ]
+        ].to_string(index=False)
     )
 
 

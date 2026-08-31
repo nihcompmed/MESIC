@@ -76,10 +76,10 @@ def check_step09_handoff(expected: dict[str, Any]) -> None:
     require_equal(npz_facts["arrays"]["matched_genes"]["shape"], [17522], "matched gene count")
 
     params = audit["graph_precompute_parameters"]
-    require_equal(params["n_neighbors_values"], [10, 15, 20, 30, 40, 60], "precompute neighbors")
+    require_equal(params["n_neighbors_values"], [10, 15, 20, 30, 40], "precompute neighbors")
     require_equal(params["metric"], "euclidean", "precompute metric")
     require_equal(params["weight_mode"], "exp_distance_median_scale", "precompute weight mode")
-    require_equal(params["max_n_neighbors"], 60, "precompute max neighbors")
+    require_equal(params["max_n_neighbors"], 40, "precompute max neighbors")
 
 
 def check_reference_npz(expected: dict[str, Any]) -> None:

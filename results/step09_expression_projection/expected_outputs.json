@@ -278,9 +278,9 @@
       "sha256": "d2a6adf28361d202b7d0e85363e0cc34db277343b2ff12932e23cfa27db4fa4e"
     },
     "pipeline/step09_expression_projection/README.md": {
-      "bytes": 5915,
+      "bytes": 5901,
       "rows_including_header": 190,
-      "sha256": "0c8c0a1b5f0066fd430cb5634f0d2b3247fcd774bfb7f4b4533c11d8caee1180"
+      "sha256": "38c2a8c970721fe3c25ef67447d183ecd198a2b5bb965c1cdd758ef877e4d823"
     },
     "pipeline/step09_expression_projection/run_cardiomyocyte_projection.sh": {
       "bytes": 1358,
@@ -298,9 +298,9 @@
       "sha256": "022ed6cb65bf995f32d4c7e44cf3c2fd58feed05d5f58afe753974ff5e2cfb5e"
     },
     "pipeline/step09_expression_projection/scripts/project_expression_to_z.py": {
-      "bytes": 26125,
+      "bytes": 26120,
       "rows_including_header": 632,
-      "sha256": "2dda771aff5d971d52a936cc53280bb5a91765a5e963b641954a63c5d4d572e7"
+      "sha256": "d85fc152858682a186d12ce066fde40bc110202f1e5ceae6fdb41d65fbb3ba18"
     },
     "results/step05_selected_basis/genespar_clean_pubmedbert_k50_selected_rosspca_basis.npz": {
       "bytes": 6927874,
@@ -314,9 +314,9 @@
   },
   "tracked_outputs": {
     "results/step09_expression_projection/README.md": {
-      "bytes": 1451,
+      "bytes": 1438,
       "rows_including_header": 41,
-      "sha256": "48196b3b71ab3a690bc8dc72f6193cd49f3e3a574df0c67f42833329f7b06f6e"
+      "sha256": "aa3734368fce1e1a3052dfaad2b7be7de1eb45c0cb1a88bcd3ccb5984938b1b0"
     },
     "results/step09_expression_projection/cardiomyocyte/cardiomyocyte_seed021_component_core_overlap.tsv": {
       "bytes": 35991,

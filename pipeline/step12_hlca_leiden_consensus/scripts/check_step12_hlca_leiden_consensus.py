@@ -80,10 +80,33 @@ def check_seed_outcomes(expected: dict[str, Any]) -> None:
     modal_row = row_by_keys(modal, n_neighbors="40", resolution="0.275")
     require_equal(int(modal_row["modal_n_clusters"]), 6, "nn40 r0.275 modal cluster count")
     require_equal(int(modal_row["modal_n_seeds"]), 983, "nn40 r0.275 modal seed count")
+    require_equal(
+        sorted({int(row["n_neighbors"]) for row in modal}),
+        invariants["n_neighbors_values"],
+        "modal-table neighbors",
+    )
+
+    recurrent = read_tsv(RESULTS / "seed_outcomes/tables/leiden_recurrent_candidate_settings.tsv")
+    require_equal(len(recurrent), 27, "recurrent candidate count")
+    require_equal(
+        sorted({int(row["n_neighbors"]) for row in recurrent}),
+        invariants["n_neighbors_values"],
+        "recurrent-candidate neighbors",
+    )
+    selected_recurrent = row_by_keys(recurrent, setting_id="nn40_k6_r0p275_all")
+    require_equal(int(selected_recurrent["modal_n_seeds"]), 983, "selected recurrent modal seed count")
 
 
 def check_pairwise_ari(expected: dict[str, Any]) -> None:
     invariants = expected["pairwise_ari_invariants"]
+    candidate_rows = read_tsv(RESULTS / "pairwise_ari/candidate_settings.tsv")
+    require_equal(len(candidate_rows), 27, "Step12d candidate setting count")
+    require_equal(
+        sorted({int(row["n_neighbors"]) for row in candidate_rows}),
+        expected["seed_outcome_invariants"]["n_neighbors_values"],
+        "Step12d candidate neighbors",
+    )
+
     rows = read_tsv(RESULTS / "pairwise_ari/summary/exact_pairwise_ari_summary.tsv")
     selected = row_by_keys(rows, setting_id="nn40_k6_r0p275_all")
     require_equal(int(selected["n_neighbors"]), 40, "selected pairwise n_neighbors")
@@ -102,12 +125,9 @@ def check_pairwise_ari(expected: dict[str, Any]) -> None:
     )
 
     nn30 = row_by_keys(rows, setting_id="nn30_k6_r0p275_all")
-    nn60 = row_by_keys(rows, setting_id="nn60_k6_r0p275_all")
     selected_frac = float(selected["frac_pairwise_ari_ge_0p95"])
     if selected_frac <= float(nn30["frac_pairwise_ari_ge_0p95"]):
         raise SystemExit("nn40 selected candidate does not beat nn30 by ARI >= 0.95 fraction")
-    if selected_frac <= float(nn60["frac_pairwise_ari_ge_0p95"]):
-        raise SystemExit("nn40 selected candidate does not beat nn60 by ARI >= 0.95 fraction")
 
 
 def check_consensus(expected: dict[str, Any]) -> None:

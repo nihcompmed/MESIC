@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-os.environ.setdefault("MPLCONFIGDIR", "/private/tmp/genespar_mpl_cache")
+os.environ.setdefault("MPLCONFIGDIR", "/private/tmp/mesic_mpl_cache")
 import matplotlib.pyplot as plt
 from matplotlib import gridspec
 

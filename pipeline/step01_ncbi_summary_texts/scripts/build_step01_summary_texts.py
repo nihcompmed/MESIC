@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the frozen Step01 GeneSPAR summary-text input from a comparison table."""
+"""Build the frozen Step01 MESIC summary-text input from a comparison table."""
 
 from __future__ import annotations
 
@@ -53,13 +53,13 @@ GROUP_INFO = {
         "filename": "n15029_both-summary-identical-texts.tsv",
         "source_group": "both_summary_identical_texts",
         "include": True,
-        "description": "Both GenePT-collected and GeneSPAR-collected-2026 have non-empty summaries, and the cleaned texts are identical.",
+        "description": "Both GenePT-collected and MESIC-collected-2026 have non-empty summaries, and the cleaned texts are identical.",
     },
     "genePT_empty_geneSPAR_2026_summary": {
         "filename": "n01397_genePT-empty-new2026-summary.tsv",
         "source_group": "genePT_empty_geneSPAR_2026_summary",
         "include": True,
-        "description": "GenePT-collected is empty, but GeneSPAR-collected-2026 has a non-empty summary.",
+        "description": "GenePT-collected is empty, but MESIC-collected-2026 has a non-empty summary.",
     },
     "both_have_summary_different_texts": {
         "filename": "n05362_both-summary-different-texts.tsv",
@@ -71,13 +71,13 @@ GROUP_INFO = {
         "filename": "n00202_genePT-summary-new2026-empty.tsv",
         "source_group": "excluded_genePT_summary_geneSPAR_2026_empty",
         "include": False,
-        "description": "GenePT-collected has a non-empty summary, but GeneSPAR-collected-2026 is empty.",
+        "description": "GenePT-collected has a non-empty summary, but MESIC-collected-2026 is empty.",
     },
     "both_empty_symbol_only": {
         "filename": "n11713_both-empty-symbol-only.tsv",
         "source_group": "excluded_both_empty_symbol_only",
         "include": False,
-        "description": "Both GenePT-collected and GeneSPAR-collected-2026 are empty or symbol-only.",
+        "description": "Both GenePT-collected and MESIC-collected-2026 are empty or symbol-only.",
     },
 }
 
@@ -355,7 +355,7 @@ def main() -> None:
             "changed_genes": [row["gene_name"] for row in changed_rows],
             "patterns": DOWNLOAD_PATTERNS,
             "remaining_pattern_counts": remaining,
-            "rule": "For contaminated rows, keep only the current GeneSPAR/NCBI title before the Homo sapiens/Gene ID/download UI metadata. Do not use GenePT fallback text.",
+            "rule": "For contaminated rows, keep only the current NCBI title before the Homo sapiens/Gene ID/download UI metadata. Do not use GenePT fallback text.",
         },
         "outputs": {
             "final_summary_tsv": str(final_tsv),
