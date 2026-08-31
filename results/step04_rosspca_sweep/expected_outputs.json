@@ -57,10 +57,10 @@
   "selection_rule": {
     "name": "auto_upper_left_random_initialized_rosspca",
     "axis_limits": {
-      "x_min": 13.8,
-      "x_max": 34.2,
-      "y_min": 0.014,
-      "y_max": 0.057
+      "x_min": 14.5,
+      "x_max": 27.5,
+      "y_min": 0.013,
+      "y_max": 0.056
     },
     "distance": "Euclidean distance to the upper-left plot corner after normalizing median core size and retained energy by the plotted axis limits",
     "eligible_points": "random-initialized RossPCA fits only"
@@ -76,7 +76,7 @@
     "median_energy_retained": 0.05057649003181808,
     "one_time_pr_count_median": 2369.0,
     "w_gram_fro_error_per_component": 0.02398477338647836,
-    "upper_left_distance_plot_normalized": 0.25436805733294493
+    "upper_left_distance_plot_normalized": 0.2973104681918624
   },
   "tracked_outputs": {
     "results/step04_rosspca_sweep/manifest/rosspca_run_manifest.tsv": {
@@ -114,8 +114,8 @@
       "rows_including_header": 20201
     },
     "results/step04_rosspca_sweep/figures/fig_k50_lambda_sweep_energy_size.png": {
-      "sha256": "3992c4c7f75c659491aeebf364fd4af18f2edf2b951bf9ee38a1cc5a83628fec",
-      "bytes": 798960
+      "sha256": "a810054bc07b4a4dc8522743bf49312d5d662e348e950c246502995b850c9e36",
+      "bytes": 786597
     }
   },
   "generated_locally_not_tracked": {

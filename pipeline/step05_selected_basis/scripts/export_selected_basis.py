@@ -14,10 +14,10 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_SELECTED_FIT_TAG = "auto_upper_left"
-PLOT_X_MIN = 13.8
-PLOT_X_MAX = 34.2
-PLOT_Y_MIN = 0.014
-PLOT_Y_MAX = 0.057
+PLOT_X_MIN = 14.5
+PLOT_X_MAX = 27.5
+PLOT_Y_MIN = 0.013
+PLOT_Y_MAX = 0.056
 STEP01_INPUT_TSV = (
     "results/step01_ncbi_summary_texts/"
     "n21788_geneSPAR-2026-current-summary-only_no-alias-rescue_citations-kept_"
@@ -153,7 +153,13 @@ def write_tsv(path: Path, rows: list[dict]):
             if key not in columns:
                 columns.append(key)
     with path.open("w", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=columns, delimiter="\t", extrasaction="ignore")
+        writer = csv.DictWriter(
+            handle,
+            fieldnames=columns,
+            delimiter="\t",
+            extrasaction="ignore",
+            lineterminator="\n",
+        )
         writer.writeheader()
         writer.writerows(rows)
 

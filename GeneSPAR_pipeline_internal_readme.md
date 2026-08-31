@@ -1013,8 +1013,8 @@ Plot encoding:
 - x-axis = `median_core_size`;
 - y-axis = `median_energy_retained`;
 - fixed display window:
-  - x-axis `[13.8, 34.2]`
-  - y-axis `[0.014, 0.057]`
+  - x-axis `[14.5, 27.5]`
+  - y-axis `[0.013, 0.056]`
 - default selected fit tag is `auto_upper_left`, meaning the closest
   random-initialized point to the upper-left corner after axis normalization.
 
@@ -1119,8 +1119,8 @@ Selection rule:
   - y = median retained coefficient energy
 - The selected fit was the point closest to the upper-left corner after
   normalizing by the displayed model-selection axes:
-  - x-axis range `[13.8, 34.2]`
-  - y-axis range `[0.014, 0.057]`
+  - x-axis range `[14.5, 27.5]`
+  - y-axis range `[0.013, 0.056]`
 
 Verified selected row:
 

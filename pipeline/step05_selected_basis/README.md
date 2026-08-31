@@ -33,8 +33,8 @@ plot after normalizing by the fixed plot limits.
 ```text
 x = median fixed-point PR core size
 y = median retained coefficient energy
-x-axis range = [13.8, 34.2]
-y-axis range = [0.014, 0.057]
+x-axis range = [14.5, 27.5]
+y-axis range = [0.013, 0.056]
 ```
 
 The selected Step04 fit directory is:

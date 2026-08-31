@@ -4,12 +4,12 @@
   "selection_rule": "auto_upper_left_random_initialized_rosspca",
   "selection_rationale": "Most top-left random-initialized RossPCA fit, defined as the smallest Euclidean distance to the upper-left corner after normalizing by the model-selection plot axes.",
   "plot_axis_limits": {
-    "x_min": 13.8,
-    "x_max": 34.2,
-    "y_min": 0.014,
-    "y_max": 0.057
+    "x_min": 14.5,
+    "x_max": 27.5,
+    "y_min": 0.013,
+    "y_max": 0.056
   },
-  "upper_left_distance_plot_normalized": 0.254368057332946,
+  "upper_left_distance_plot_normalized": 0.2973104681918632,
   "source_fit_dir": "results/step04_rosspca_sweep/fits/k50_ls1_seed021_random_normalized",
   "source_npz": "results/step04_rosspca_sweep/fits/k50_ls1_seed021_random_normalized/pubmedbert_ross_p.npz",
   "canonical_npz": "results/step05_selected_basis/genespar_clean_pubmedbert_k50_selected_rosspca_basis.npz",
@@ -31,7 +31,7 @@
     "one_time_pr_count_median": "2369.0",
     "w_gram_fro_error_per_component": "0.02398477338647836",
     "fit_dir": "results/step04_rosspca_sweep/fits/k50_ls1_seed021_random_normalized",
-    "upper_left_distance_plot_normalized": 0.254368057332946
+    "upper_left_distance_plot_normalized": 0.2973104681918632
   },
   "n_genes": 21788,
   "k": 50,

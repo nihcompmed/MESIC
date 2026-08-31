@@ -1,2 +1,2 @@
 fit_tag	model_type	k	lambda_score	lambda_ortho	init	seed	median_core_size	median_energy_retained	one_time_pr_count_median	w_gram_fro_error_per_component	fit_dir	upper_left_distance_plot_normalized
-k50_ls1_seed021_random_normalized	rosspca	50	1.0	0.1	random_normalized	21	18.0	0.05057649003181808	2369.0	0.02398477338647836	results/step04_rosspca_sweep/fits/k50_ls1_seed021_random_normalized	0.254368057332946
+k50_ls1_seed021_random_normalized	rosspca	50	1.0	0.1	random_normalized	21	18.0	0.05057649003181808	2369.0	0.02398477338647836	results/step04_rosspca_sweep/fits/k50_ls1_seed021_random_normalized	0.2973104681918632

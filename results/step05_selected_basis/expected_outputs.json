@@ -15,10 +15,10 @@
   "selection_rule": {
     "name": "auto_upper_left_random_initialized_rosspca",
     "axis_limits": {
-      "x_min": 13.8,
-      "x_max": 34.2,
-      "y_min": 0.014,
-      "y_max": 0.057
+      "x_min": 14.5,
+      "x_max": 27.5,
+      "y_min": 0.013,
+      "y_max": 0.056
     },
     "eligible_points": "random-initialized RossPCA fits only",
     "distance": "Euclidean distance to the upper-left plot corner after normalizing median core size and retained energy by the plotted axis limits"
@@ -34,7 +34,7 @@
     "median_energy_retained": 0.05057649003181808,
     "one_time_pr_count_median": 2369.0,
     "w_gram_fro_error_per_component": 0.02398477338647836,
-    "upper_left_distance_plot_normalized": 0.254368057332946
+    "upper_left_distance_plot_normalized": 0.2973104681918632
   },
   "canonical_basis_npz": {
     "path": "results/step05_selected_basis/genespar_clean_pubmedbert_k50_selected_rosspca_basis.npz",
@@ -71,17 +71,17 @@
       "bytes": 6927874
     },
     "results/step05_selected_basis/selected_basis_metadata.json": {
-      "sha256": "8f89cc2fb00f30d5955723ea25e9291e4f7593180cd5c374050fc9cdd4e97a9f",
-      "bytes": 2163
+      "sha256": "4ff6ca01f02e8892eec0be2c3b6aae02a131bf50d42760afb7922549004be6e9",
+      "bytes": 2165
     },
     "results/step05_selected_basis/selected_basis_model_selection_row.tsv": {
-      "sha256": "b507a0a324aaae4930a2dc9ae499b9b914cb60fdb84b2c34526def2343b4cfd4",
-      "bytes": 411,
+      "sha256": "03d3598f251cbf60237cc731c31edc4dc9662c0d7db0cdc5a5578c812c322651",
+      "bytes": 410,
       "rows_including_header": 2
     },
     "results/step05_selected_basis/selected_basis_upper_left_distance_audit.tsv": {
-      "sha256": "882a9e8a8e4d9b6d8eed8f683238b6ff83ad38b22fcf59aa4d09e36c74d89f4b",
-      "bytes": 86925,
+      "sha256": "1e7ada7e6569b143a0845f7edd08b5d5a2a20efcbd953b37e5de0f4e6912256e",
+      "bytes": 86913,
       "rows_including_header": 401
     },
     "results/step05_selected_basis/selected_component_summary.tsv": {

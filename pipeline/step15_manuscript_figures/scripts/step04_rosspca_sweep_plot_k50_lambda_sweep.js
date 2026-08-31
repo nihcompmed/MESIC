@@ -161,14 +161,16 @@ const margin = { left: 230, right: 430, top: 42, bottom: 132 };
 const plotW = width - margin.left - margin.right;
 const plotH = height - margin.top - margin.bottom;
 
-// Keep the same display window as the previous manuscript figure for direct
-// visual comparison of the cleaned rerun.
-const xMin = 13.8;
-const xMax = 34.2;
-const yMin = 0.014;
-const yMax = 0.057;
+// Use a compact display window around the model-selection cloud while leaving
+// visible padding for the lowest retained-energy point.
+const xMin = 14.5;
+const xMax = 27.5;
+const yMin = 0.013;
+const yMax = 0.056;
 const xScale = (x) => margin.left + ((x - xMin) / (xMax - xMin)) * plotW;
 const yScale = (y) => margin.top + (1 - (y - yMin) / (yMax - yMin)) * plotH;
+const xTicks = [15, 17, 19, 21, 23, 25, 27];
+const yTicks = [0.015, 0.02, 0.025, 0.03, 0.035, 0.04, 0.045, 0.05, 0.055];
 
 function distanceToUpperLeft(row) {
   const xNorm = (row.x - xMin) / (xMax - xMin);
@@ -197,14 +199,14 @@ ctx.textAlign = "center";
 
 ctx.strokeStyle = "#d7d7d7";
 ctx.lineWidth = 1.2;
-for (let x = 14; x <= 34; x += 2) {
+for (const x of xTicks) {
   const px = xScale(x);
   ctx.beginPath();
   ctx.moveTo(px, margin.top);
   ctx.lineTo(px, margin.top + plotH);
   ctx.stroke();
 }
-for (let y = 0.015; y <= 0.0551; y += 0.005) {
+for (const y of yTicks) {
   const py = yScale(y);
   ctx.beginPath();
   ctx.moveTo(margin.left, py);
@@ -222,7 +224,7 @@ ctx.stroke();
 
 ctx.fillStyle = "#222222";
 ctx.font = "34px Arial";
-for (let x = 14; x <= 34; x += 2) {
+for (const x of xTicks) {
   const px = xScale(x);
   ctx.beginPath();
   ctx.moveTo(px, margin.top + plotH);
@@ -230,7 +232,7 @@ for (let x = 14; x <= 34; x += 2) {
   ctx.stroke();
   ctx.fillText(String(x), px, margin.top + plotH + 36);
 }
-for (let y = 0.015; y <= 0.0551; y += 0.005) {
+for (const y of yTicks) {
   const py = yScale(y);
   ctx.beginPath();
   ctx.moveTo(margin.left - 9, py);
