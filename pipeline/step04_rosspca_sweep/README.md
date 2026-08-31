@@ -68,9 +68,8 @@ subsample_fraction = 0.05
 embedding_key = embeddings
 ```
 
-The historical run used CPU JAX on Biowulf through a JAX-capable environment.
-The vendored `ross_proj` source used by the run is included under
-`code/src/ross_proj/`.
+The Biowulf run uses CPU JAX through a JAX-capable environment. The vendored
+`ross_proj` source used by the run is included under `code/src/ross_proj/`.
 
 ## Run On Biowulf
 
@@ -107,8 +106,7 @@ The same audit can also be run as a standalone Slurm job:
 sbatch pipeline/step04_rosspca_sweep/jobs/audit_environment.sbatch
 ```
 
-That audit file is local generated metadata unless we explicitly decide to track
-a Biowulf run's exact package versions.
+That audit file is local generated metadata.
 
 Important environment overrides:
 
@@ -128,9 +126,7 @@ SUBSAMPLE_FRACTION
 ROSS_ARRAY_MAX_CONCURRENT
 ```
 
-Do not set `ROSS_PCA_INIT_SEEDS` to `1..100` unless you explicitly want a
-different experiment. The current paper branch used only seed `2023` for
-PCA-initialized RossPCA fits.
+Changing these defaults changes the generated sweep outputs.
 
 ## Manual Commands
 
@@ -183,17 +179,5 @@ x = median fixed-point PR core size
 y = median retained coefficient energy
 ```
 
-The selected fit is the random-initialized RossPCA point closest to the
-upper-left plot corner after normalizing both axes by the fixed plot limits:
-
-```text
-selected_fit_tag = k50_ls1_seed021_random_normalized
-lambda_score = 1.0
-lambda_ortho = 0.1
-seed = 21
-median_core_size = 18.0
-median_energy_retained = 0.05057649003181808
-```
-
-This step selects the candidate fit; Step05 copies that fit into the canonical
-stable basis path.
+The selected row is recorded in the Step04 summary tables. Step05 exports that
+fit into the Step05 results folder.

@@ -81,7 +81,7 @@
     "pipeline/step14_hlca_unknown_transfer/README.md": {
       "bytes": 1277,
       "rows_including_header": 34,
-      "sha256": "8ba24fdd9dfde93d2f1f7d073b3cac2ae6ecbce4114ab03a465821f09c2ee0e9"
+      "sha256": "e643fe967657d282c074a1dad1da063a5872a49cceabc513fea6591b064a0f15"
     },
     "pipeline/step14_hlca_unknown_transfer/plot_step14_transfer_figures.sh": {
       "bytes": 626,
@@ -184,9 +184,9 @@
   },
   "tracked_outputs": {
     "results/step14_hlca_unknown_transfer/README.md": {
-      "bytes": 953,
-      "rows_including_header": 21,
-      "sha256": "a1ef9c6f3ce7aada83635b6c98618f41339397af46269ad24c8e4d941a208368"
+      "bytes": 440,
+      "rows_including_header": 9,
+      "sha256": "8080883cd245377d834713fbc4ee387505263a5343d3e24bd331e78a44d0a879"
     },
     "results/step14_hlca_unknown_transfer/comparison_newP_blob_vs_scanvi_annlevel2/annlevel2_unknown_x_scanvi_annlevel2_vs_newP_blob_transfer_summary.json": {
       "bytes": 4460,

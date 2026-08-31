@@ -1,11 +1,11 @@
 # Step06: Component Core Genes
 
 Step06 derives fixed-point participation-ratio core genes for each of the 50
-selected seed021 RossPCA components.
+selected RossPCA components.
 
 ## Inputs
 
-Canonical selected basis from Step05:
+Selected basis from Step05:
 
 ```text
 results/step05_selected_basis/genespar_clean_pubmedbert_k50_selected_rosspca_basis.npz
@@ -49,7 +49,7 @@ python pipeline/step06_component_core_genes/scripts/check_component_core_genes.p
 
 ## Outputs
 
-Canonical tracked outputs are written to:
+Tracked outputs are written to:
 
 ```text
 results/step06_component_core_genes/
@@ -69,5 +69,4 @@ expected_outputs.json
 ```
 
 The exporter also writes fit-specific alias files named with the selected fit
-tag. They are byte-identical to the canonical simple TSV/GMT and are ignored by
-Git because they add no information.
+tag. They duplicate the simple TSV/GMT outputs and are ignored by Git.

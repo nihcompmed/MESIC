@@ -1,11 +1,7 @@
 # Step07: GENCODE v50 Gene-Class Prediction
 
-Step07 benchmarks cleaned PubMedBERT `M` features against the selected seed021
-RossPCA `P` features for predicting GENCODE v50 / Ensembl 116 gene classes.
-
-This is Step07 in the paper-ordered repository. The local provenance folder was
-named as a later step in the old execution order; the final repo uses the paper
-order.
+Step07 benchmarks cleaned PubMedBERT `M` features against selected RossPCA `P`
+features for predicting GENCODE v50 / Ensembl 116 gene classes.
 
 ## Inputs
 
@@ -82,9 +78,8 @@ The script writes deterministic gzip outputs by setting gzip `mtime=0`.
 bash pipeline/step07_gene_class_prediction/run_gene_class_smoke.sh
 ```
 
-The smoke test runs LR only on `M` and `P` with two folds. It is meant to check
-the local ML environment and path configuration, not to reproduce the final
-reported metrics.
+The smoke test runs LR only on `M` and `P` with two folds. It checks the local
+ML environment and path configuration.
 
 ## Validation
 

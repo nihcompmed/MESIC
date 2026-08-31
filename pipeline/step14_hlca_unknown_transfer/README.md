@@ -3,7 +3,7 @@
 This step asks whether full-HLCA cells left as `ann_level_2 == Unknown` can be
 placed by local neighbors in the Step12 semantic cluster reference.
 
-The final branch uses:
+Inputs and parameters:
 
 - query cells: 53,331 full-HLCA cells with `cell_type == unknown` and
   `ann_level_2 == Unknown`

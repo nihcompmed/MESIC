@@ -13,7 +13,5 @@ Tracked support files:
 - `figure_support/hlca_ann_level_2_color_key.tsv`
 - `figure_support/leiden_spectral_consensus_joined_labels_umap.tsv.gz`
 
-The 2.8 MB joined UMAP table is intentionally tracked as figure-support data:
-without it, the final HLCA four-panel figure would depend on an un-migrated
-historical spectral-consensus task. Rendered figures under `figures/` are
-generated locally and ignored by Git.
+These files are inputs used by the manuscript figure scripts. Rendered figures
+under `figures/` are generated locally and ignored by Git.

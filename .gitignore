@@ -153,3 +153,6 @@ results/step15_manuscript_figures/figures/
 # Temporary local staging.
 tmp/
 scratch/
+
+# Internal audit notes are not part of the reader-facing GitHub tree.
+GeneSPAR_pipeline_internal_readme.md

@@ -1,7 +1,7 @@
 # Step05: Selected Basis Export
 
-Step05 exports the canonical seed021 RossPCA basis selected from the Step04
-model-selection sweep.
+Step05 exports the RossPCA basis selected from the Step04 model-selection
+sweep.
 
 ## Inputs
 
@@ -37,7 +37,7 @@ x-axis range = [13.8, 34.2]
 y-axis range = [0.014, 0.057]
 ```
 
-The selected fit is:
+The selected Step04 fit directory is:
 
 ```text
 k50_ls1_seed021_random_normalized
@@ -62,7 +62,7 @@ python pipeline/step05_selected_basis/scripts/export_selected_basis.py \
 
 ## Outputs
 
-The canonical downstream basis file is:
+The downstream basis file is:
 
 ```text
 results/step05_selected_basis/genespar_clean_pubmedbert_k50_selected_rosspca_basis.npz
@@ -84,7 +84,5 @@ W = 50 x 768
 mean = 768
 ```
 
-The exact-tag NPZ copy and `selected_time_v.txt` can be regenerated locally but
-are ignored by Git. The canonical NPZ is tracked because it is small enough for
-GitHub and prevents downstream steps from requiring a complete Step04 sweep
-rerun.
+The exact-tag NPZ copy and `selected_time_v.txt` can be regenerated locally and
+are ignored by Git.

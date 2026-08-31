@@ -138,9 +138,9 @@
   },
   "tracked_outputs": {
     "results/step13_hlca_multiclass_enet/README.md": {
-      "bytes": 572,
-      "rows_including_header": 16,
-      "sha256": "cf3dd5586ae66c77a48329fa8bdc2c28742c532c435c4780b55908553acfdbb5"
+      "bytes": 363,
+      "rows_including_header": 8,
+      "sha256": "e5cc782744e9b644169fb67f3906fb216961e891baf0ca306306c8da7f744f33"
     },
     "results/step13_hlca_multiclass_enet/multiclass_enet_citation_supported_interpretation.md": {
       "bytes": 8173,

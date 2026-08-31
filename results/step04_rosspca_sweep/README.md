@@ -24,20 +24,6 @@ pca_baseline/
 step04_environment_audit.json
 ```
 
-Those generated fit directories contain NPZ arrays and per-fit metadata. They
-are ignored by Git because the historical full Step04 result folder was about
-`2.6G`.
-
-Current selected fit from the tracked Step04 summaries:
-
-```text
-selected_fit_tag = k50_ls1_seed021_random_normalized
-lambda_score = 1.0
-lambda_ortho = 0.1
-seed = 21
-median_core_size = 18.0
-median_energy_retained = 0.05057649003181808
-```
-
-Step05 is responsible for copying the selected fit into the canonical selected
-basis location.
+Those generated fit directories contain NPZ arrays and per-fit metadata and are
+ignored by Git. Step05 reads the selected fit directory and exports the selected
+basis.

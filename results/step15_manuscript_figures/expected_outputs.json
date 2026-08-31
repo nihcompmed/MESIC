@@ -120,9 +120,9 @@
   },
   "tracked_outputs": {
     "results/step15_manuscript_figures/README.md": {
-      "bytes": 822,
-      "rows_including_header": 19,
-      "sha256": "1e49af41a947fbf2f70391f7d06587ecd529fe64626d9f1dcde467cffd671670"
+      "bytes": 694,
+      "rows_including_header": 17,
+      "sha256": "76118814baab867449b846121b14d41f9fb75c685686765c88958fff818b8abb"
     },
     "results/step15_manuscript_figures/figure_support/component_short_labels_for_manuscript_figures.tsv": {
       "bytes": 6114,

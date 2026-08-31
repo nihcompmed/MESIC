@@ -1,7 +1,6 @@
 # Step05 Results
 
-This folder contains the canonical selected seed021 RossPCA basis and compact
-provenance tables.
+This folder contains the selected MESIC basis and compact result tables.
 
 Tracked outputs:
 
@@ -24,16 +23,4 @@ k50_ls1_seed021_random_normalized_pubmedbert_ross_p.npz
 selected_time_v.txt
 ```
 
-The ignored exact-tag NPZ is byte-identical to the canonical NPZ. It is useful
-locally for tracing the source fit but redundant for the GitHub release.
-
-Canonical selected fit:
-
-```text
-k50_ls1_seed021_random_normalized
-lambda_score = 1.0
-lambda_ortho = 0.1
-seed = 21
-median_core_size = 18.0
-median_energy_retained = 0.05057649003181808
-```
+The ignored exact-tag NPZ is a local duplicate of the tracked basis file.

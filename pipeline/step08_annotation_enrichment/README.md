@@ -1,13 +1,9 @@
 # Step08: GO/Reactome/RNAcentral Annotation Enrichment
 
 Step08 assigns reproducible external annotation themes to the Step06
-fixed-point PR component cores. It is an annotation layer over the selected
-seed021 component cores, not an independent proof that a semantic component is
-a biological pathway.
-
-This is Step08 in the paper-ordered repository. The local provenance folder
-used the old execution order, where annotation enrichment came before the
-gene-class benchmark.
+fixed-point PR component cores. It is an annotation layer over the component
+cores, not an independent proof that a semantic component is a biological
+pathway.
 
 ## Inputs
 

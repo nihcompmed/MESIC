@@ -135,9 +135,9 @@
   "step": "step12_hlca_leiden_consensus",
   "tracked_inputs": {
     "pipeline/step12_hlca_leiden_consensus/README.md": {
-      "bytes": 6437,
-      "rows_including_header": 251,
-      "sha256": "be2cf0458816ddc6a3b4fd9395e98c180ff3ef0228507738f94933b22e2db3e0"
+      "bytes": 6301,
+      "rows_including_header": 249,
+      "sha256": "84729ed24fda74ce0c16d771460e90beae279d8e272ff90a6eec070f04afbfb8"
     },
     "pipeline/step12_hlca_leiden_consensus/config.sh": {
       "bytes": 117,
@@ -295,9 +295,9 @@
   },
   "tracked_outputs": {
     "results/step12_hlca_leiden_consensus/README.md": {
-      "bytes": 1390,
-      "rows_including_header": 52,
-      "sha256": "fef13aac8fca0b7796487f3e02911bdcc16e75c941b9fdbd8ad1e88901985fd8"
+      "bytes": 1022,
+      "rows_including_header": 38,
+      "sha256": "14280be1126012b283ddab81a9c7e0d3181205eb1022b54d657c9a7b87032c10"
     },
     "results/step12_hlca_leiden_consensus/consensus/consensus_settings.tsv": {
       "bytes": 270,

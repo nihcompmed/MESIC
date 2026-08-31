@@ -69,8 +69,8 @@
   },
   "tracked_outputs": {
     "results/step06_component_core_genes/README.md": {
-      "sha256": "42c6d7b3c3b1c44e2983cbe1fc9cd769cea65720941ed1d9056e64289d21412f",
-      "bytes": 1160
+      "sha256": "6148861ffa76b8b3bbad4334e72a6ec94f68b4d4e928b4b233a4a8a3ceecbb8d",
+      "bytes": 743
     },
     "results/step06_component_core_genes/selected_component_iterpr_gene_sets_simple.tsv": {
       "sha256": "04644a7b01b1fcbfeb1d5e0fb3bfa83b03ab876f92d2eeffc3ca809209d6e036",

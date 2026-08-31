@@ -1,13 +1,11 @@
 # Step12: HLCA Leiden Sweep And Consensus
 
 Step12 runs the Banovich/Kropski HLCA Leiden robustness sweep on the Step11
-core-filtered reference graph caches and derives the final consensus labels.
-The final branch uses the seed021 GeneSPAR basis, drops original component C25
-from the HLCA reference projection, and clusters the 49 retained axes.
+core-filtered reference graph caches and derives consensus labels. The graph
+caches contain 49 retained axes after component C25 was excluded in Step11.
 
-This step does not remake the selected P basis, does not download the HLCA
-expression object, and does not use the older 50-axis exploratory Leiden
-objects.
+This step does not remake the selected basis and does not download the HLCA
+expression object.
 
 ## Inputs
 

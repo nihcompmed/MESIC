@@ -1,7 +1,7 @@
 # Step01: NCBI Summary Texts
 
-Step01 builds the frozen gene-summary text input used by the final PubMedBERT
-embedding step.
+Step01 builds the gene-summary text input used by the PubMedBERT embedding
+step.
 
 The guaranteed reproduction path does not redownload live NCBI Gene pages.
 Instead, it starts from a compressed frozen 33,703-row
@@ -29,8 +29,7 @@ The deterministic Step01 builder:
    - both empty or symbol-only.
 3. Excludes the last two groups from PubMedBERT embedding.
 4. Uses the 2026 current-NCBI summary text for every retained row.
-5. Applies the narrow 43-row NCBI Datasets download-package contamination
-   repair.
+5. Applies the documented 43-row NCBI Datasets download-package text repair.
 6. Writes the final 21,788-row summary-only input TSV.
 
 ## Run
@@ -57,8 +56,5 @@ results/step01_ncbi_summary_texts/
 ```
 
 These generated TSVs may remain in the local working copy after the step is
-run, but they are intentionally not tracked as source files. A fresh clone
-recreates them by running the command above.
-
-The 202-gene alias-rescue branch was audited historically but is not used in
-the final input. This final branch is deliberately named `no-alias-rescue`.
+run, but they are not tracked as source files. A fresh clone recreates them by
+running the command above.
