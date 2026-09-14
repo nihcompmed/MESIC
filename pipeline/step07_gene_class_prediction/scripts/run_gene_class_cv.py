@@ -1,4 +1,27 @@
 #!/usr/bin/env python
+"""Run the Step07 GENCODE gene-class prediction benchmark.
+
+This script compares two fixed gene-level feature matrices for the same MESIC
+gene universe: the Step02 PubMedBERT summary embedding matrix `M` and the
+Step05 selected MESIC basis scores `P`. It reads the Step07-generated GENCODE
+v50 / Ensembl 116 gene-type label table by default, filters to non-missing
+classes with at least 20 genes, and runs repeated stratified cross-validation
+for the requested feature/classifier combinations.
+
+Default reported benchmark design:
+
+    features = M,P
+    classifiers = LR,RF,XGB
+    n_splits = 5
+    n_repeats = 5
+    seed = 20260717
+    min_class_count = 20
+
+Inputs are generated upstream Step02/Step05 outputs plus the Step07-generated
+GENCODE label TSV. The label TSV itself is generated from the raw public
+versioned `gencode.v50.annotation.gtf.gz` file by
+`build_gencode_v50_gene_type_labels.py`.
+"""
 import json
 import os
 import time
@@ -31,6 +54,10 @@ STEP05_NPZ = (
     "genespar_clean_pubmedbert_k50_selected_rosspca_basis.npz"
 )
 STEP07_OUTDIR = "results/step07_gene_class_prediction"
+DEFAULT_LABELS_TSV = Path(
+    "results/step07_gene_class_prediction/label_input/"
+    "mesic_n21788_gencode_v50_ensembl116_gene_type_by_symbol.tsv"
+)
 GZIP_COMPRESSION = {"method": "gzip", "mtime": 0}
 
 
@@ -56,7 +83,7 @@ def env_path(name: str, default: Path) -> Path:
 
 
 def resolve_runtime_paths():
-    root = env_path("GENESPAR_ROOT", ROOT)
+    root = env_path("MESIC_ROOT", ROOT)
     step_dir = env_path("STEP07_DIR", root / "pipeline" / "step07_gene_class_prediction")
     outdir = env_path(
         "OUTDIR",
@@ -78,7 +105,7 @@ def resolve_runtime_paths():
     )
     labels_tsv = env_path(
         "GENCODE_LABELS_TSV",
-        step_dir / "input_data" / "genespar_n21788_gencode_v50_ensembl116_gene_type_by_symbol.tsv",
+        root / DEFAULT_LABELS_TSV,
     )
     return root, step_dir, outdir, m_npz, p_npz, labels_tsv
 
@@ -445,7 +472,7 @@ def main() -> None:
         repeat_summary.to_csv(outdir / "summary_by_condition_repeat_pooled.tsv", sep="\t", index=False)
 
     metadata = {
-        "task": "Cleaned redo PubMedBERT M vs selected RossPCA P GENCODE v50 gene-class prediction",
+        "task": "PubMedBERT M vs selected MESIC P GENCODE v50 gene-class prediction",
         "repository_step": "step07_gene_class_prediction",
         "step07_dir": repo_path(step_dir, root),
         "pubmedbert_m_npz": repo_path(m_npz, root),
@@ -478,7 +505,12 @@ def main() -> None:
             },
         },
         "label_construction": {
-            "source": "GENCODE v50 / Ensembl 116 exact-symbol labels; label table copied into Step07 input_data and revalidated against the Step05 seed021 gene order",
+            "source": (
+                "Step07-generated GENCODE v50 / Ensembl 116 exact-symbol "
+                "labels generated from the raw versioned external "
+                "gencode.v50.annotation.gtf.gz file and revalidated against "
+                "the Step05 selected basis gene order"
+            ),
             "rule": labels.attrs.get("label_selection_rule"),
             "n_pubmedbert_genes_with_gencode_label": labels.attrs.get("n_pubmedbert_genes_with_gencode_label"),
             "n_ambiguous_removed": labels.attrs.get("n_ambiguous_removed"),

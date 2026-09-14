@@ -1,0 +1,116 @@
+{
+  "counts": {
+    "n_annotation_rows": 121894,
+    "n_confident_cells": 117928,
+    "n_joined_rows": 121894,
+    "n_label_rows": 121894,
+    "n_uncertain_cells": 3966
+  },
+  "description": "Agreement between high-confidence Leiden consensus labels and HLCA annotation levels.",
+  "inputs": {
+    "annotation_levels_tsv": {
+      "bytes": 1115577,
+      "path": "data/frozen_inputs/hlca_banovich_kropski_annlevels_cell_ids.tsv.gz",
+      "sha256": "545a76ec5ff041b593d8c201ede5730b94ce610081e3a42815e76a8d32c324d0"
+    },
+    "leiden_labels_tsv": {
+      "bytes": 846024,
+      "path": "data/frozen_inputs/hlca_newp_leiden_consensus95_cell_labels.tsv.gz",
+      "sha256": "4ef242d3a007322853c2c2f0ee9d25a6e972a88e34ecb4a447fc5e5544716a88"
+    }
+  },
+  "metrics": [
+    {
+      "AMI_nonblank_only": 0.6157297812386239,
+      "AMI_same_cells_blank_as_category": 0.6157297812386239,
+      "ARI_nonblank_only": 0.5125869682585449,
+      "ARI_same_cells_blank_as_category": 0.5125869682585449,
+      "HLCA_annotation": "ann_level_1",
+      "V_measure_nonblank_only": 0.6157480959904875,
+      "V_measure_same_cells_blank_as_category": 0.6157480959904875,
+      "completeness_same_cells_blank_as_category": 0.7488918083037645,
+      "coverage_percent": 100.0,
+      "homogeneity_same_cells_blank_as_category": 0.522800606423794,
+      "n_cells_compared": 117928,
+      "n_labels_same_cell_including_blank": 4
+    },
+    {
+      "AMI_nonblank_only": 0.7213521377141143,
+      "AMI_same_cells_blank_as_category": 0.7213521377141143,
+      "ARI_nonblank_only": 0.7137019143766761,
+      "ARI_same_cells_blank_as_category": 0.7137019143766761,
+      "HLCA_annotation": "ann_level_2",
+      "V_measure_nonblank_only": 0.7213887468807577,
+      "V_measure_same_cells_blank_as_category": 0.7213887468807577,
+      "completeness_same_cells_blank_as_category": 0.7005933139691096,
+      "coverage_percent": 100.0,
+      "homogeneity_same_cells_blank_as_category": 0.7434564698128163,
+      "n_cells_compared": 117928,
+      "n_labels_same_cell_including_blank": 11
+    },
+    {
+      "AMI_nonblank_only": 0.6715613561982782,
+      "AMI_same_cells_blank_as_category": 0.666540775518146,
+      "ARI_nonblank_only": 0.5659722937550803,
+      "ARI_same_cells_blank_as_category": 0.561103121016644,
+      "HLCA_annotation": "ann_level_3",
+      "V_measure_nonblank_only": 0.671644352202894,
+      "V_measure_same_cells_blank_as_category": 0.6666276450303293,
+      "completeness_same_cells_blank_as_category": 0.5528597772383974,
+      "coverage_percent": 99.39963367478461,
+      "homogeneity_same_cells_blank_as_category": 0.8393495835462657,
+      "n_cells_compared": 117928,
+      "n_labels_same_cell_including_blank": 25
+    },
+    {
+      "AMI_nonblank_only": 0.5831216263458116,
+      "AMI_same_cells_blank_as_category": 0.5677958718655118,
+      "ARI_nonblank_only": 0.3477067937053673,
+      "ARI_same_cells_blank_as_category": 0.35300291693320984,
+      "HLCA_annotation": "ann_level_4",
+      "V_measure_nonblank_only": 0.5833316207929251,
+      "V_measure_same_cells_blank_as_category": 0.5679608832255614,
+      "completeness_same_cells_blank_as_category": 0.46174231465152554,
+      "coverage_percent": 72.9919951156638,
+      "homogeneity_same_cells_blank_as_category": 0.7376485417515132,
+      "n_cells_compared": 117928,
+      "n_labels_same_cell_including_blank": 38
+    },
+    {
+      "AMI_nonblank_only": 0.694582924208679,
+      "AMI_same_cells_blank_as_category": 0.2980481423680875,
+      "ARI_nonblank_only": 0.7607323137164695,
+      "ARI_same_cells_blank_as_category": 0.060455729830428614,
+      "HLCA_annotation": "ann_level_5",
+      "V_measure_nonblank_only": 0.6948846630289791,
+      "V_measure_same_cells_blank_as_category": 0.2982266690814489,
+      "completeness_same_cells_blank_as_category": 0.4373141000734248,
+      "coverage_percent": 21.466488026592497,
+      "homogeneity_same_cells_blank_as_category": 0.22626367276677317,
+      "n_cells_compared": 117928,
+      "n_labels_same_cell_including_blank": 15
+    }
+  ],
+  "outputs": {
+    "agreement_metrics_tsv": {
+      "bytes": 1304,
+      "path": "results/step12h_hlca_annlevel_agreement/hlca_annotation_level_agreement_with_leiden_consensus95_confident_cells.tsv",
+      "sha256": "3ce33520dd88a343faba9f70a8b55bc67741ad7d42d69d952c0861ebafeac0f6"
+    }
+  },
+  "parameters": {
+    "ami_average_method": "arithmetic",
+    "annotation_levels": [
+      "ann_level_1",
+      "ann_level_2",
+      "ann_level_3",
+      "ann_level_4",
+      "ann_level_5"
+    ],
+    "blank_category": "__blank__",
+    "cell_id_col": "cell_id",
+    "label_col": "leiden_final_label",
+    "uncertain_label": "uncertain"
+  },
+  "step": "step12h_hlca_annlevel_agreement"
+}

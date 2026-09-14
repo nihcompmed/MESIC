@@ -1,8 +1,8 @@
 # Step02 Results
 
-In the GitHub-tracked state, this folder contains this README and
-`expected_outputs.json`. In a local post-run working copy, this folder also
-contains the generated PubMedBERT matrix and chunk outputs:
+This is a local output directory. It may be empty in the GitHub repository
+before Step02 is run. In a post-run working copy, this folder contains the
+generated PubMedBERT matrix and chunk outputs:
 
 ```text
 genespar_2026_summary_only_external_download_cleaned_n21788_pubmedbert_dense.npz
@@ -13,6 +13,10 @@ summary/
 Those generated files are ignored by Git so they can remain locally without
 being uploaded.
 
+The generated NPZ is the uncentered Step02 PubMedBERT embedding matrix `M`
+with 21,788 rows and 768 columns. Centering is performed downstream for
+Horn/PCA-related analysis, not in Step02.
+
 To recreate them, first run Step01, then run Step02 from the repository root:
 
 ```bash
@@ -20,9 +24,9 @@ source pipeline/step02_pubmedbert_embedding/step02_env.sh
 bash pipeline/step02_pubmedbert_embedding/submit_pubmedbert_embedding.sh
 ```
 
-The tracked `expected_outputs.json` records the expected row counts, model
-configuration, chunk text hashes, matrix shape, and observed current local
-checksums.
+The durable reviewer-facing contract for this step is documented in
+`pipeline/step02_pubmedbert_embedding/README.md`; do not treat pre-existing
+files under `results/` as required shipped inputs.
 
 The PubMedBERT model revision is pinned to:
 

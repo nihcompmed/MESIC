@@ -1,0 +1,404 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Supplementary Methods for MESIC
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[utf8]{frontiers_suppmat}
+
+\usepackage{url,hyperref,lineno,microtype}
+\usepackage[onehalfspacing]{setspace}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{xcolor}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\graphicspath{{./}}
+\newcommand{\Mmat}{\ensuremath{M}}
+\newcommand{\Mcent}{\ensuremath{\widetilde{M}}}
+\newcommand{\Wmat}{\ensuremath{W}}
+\newcommand{\Pmat}{\ensuremath{P}}
+\newcommand{\Xmat}{\ensuremath{X}}
+\newcommand{\Zmat}{\ensuremath{Z}}
+
+\linenumbers
+
+\begin{document}
+\onecolumn
+\firstpage{1}
+
+\title[Supplementary Material]{{\helveticaitalic{Supplementary Material}}}
+\maketitle
+
+\section{Supplementary Methods}
+
+\subsection{Overview}
+
+MESIC maps gene-summary text into a lower-dimensional, interpretable semantic
+space and then uses that space to analyze gene classes and single-cell
+expression datasets. The analysis begins with NCBI Gene summary text, embeds
+each retained gene summary with PubMedBERT, selects the number of semantic
+dimensions by Horn parallel analysis, and fits a sparse projection of the
+PubMedBERT space. The resulting gene components are then summarized by their
+core genes, annotated by external gene-set resources, compared with the
+original dense PubMedBERT representation, and used as a projection basis for
+single-cell expression data.
+
+The methods below describe the statistical and data-processing procedures. Full
+shell commands, file-system paths, checksums, database URLs, and scheduler
+details are provided in the repository README and step-specific READMEs rather
+than repeated here.
+
+\subsection{Gene-summary corpus}
+
+NCBI Gene summaries are live text records that are revised over time, and NCBI
+does not provide a versioned release of summary text corresponding to a past
+collection date. MESIC therefore provides two gene-summary corpus options. The
+first option is the frozen July 7, 2026 corpus used for the reported analyses;
+this option supports exact row counts and downstream number matching. The
+second option is a current-source corpus built from the NCBI bulk summary files
+available at the time of rerun; this option lets readers generate their own
+current PubMedBERT input, but it is expected to differ from the frozen corpus.
+
+Both options begin from the same 33,703 human gene-symbol universe. In the
+frozen option, genes without non-empty July 2026 NCBI summary text were
+excluded before text embedding, leaving 21,788 genes. The embedded text field
+contained summary text only; aliases and other metadata were not appended to
+the model input.
+
+The same summary-text cleaning rule was applied before embedding. The procedure
+removed leading gene-symbol prefixes, trailing boilerplate, and terminal
+bracketed provider/source suffixes. PubMed citation parentheticals and
+non-terminal source text were retained. A small set of 43 retained rows
+contained NCBI Datasets download-package page text in the archived source and
+were repaired before embedding.
+
+The current-source option was used to quantify how much a later NCBI download
+would differ. In the September 4, 2026 audit, the current download produced
+21,819 genes with non-empty cleaned summaries. Of these, 21,729 overlapped the
+frozen 21,788-gene input; 90 genes appeared only in the current input and 59
+frozen genes were absent from the current input. Among overlapping genes,
+21,171 summary texts were identical and 558 differed. Expressed as
+proportions, the current download recovered 99.7\% of the frozen genes,
+99.6\% of current genes were present in the frozen input, the gene-set overlap
+was 99.3\%, and 97.4\% of overlapping genes had identical cleaned text. Thus,
+the frozen corpus is required for exact reproduction of the reported numbers,
+whereas the current-source corpus supports a transparent from-current-NCBI
+rerun that should remain largely overlapping but not identical.
+
+\subsection{PubMedBERT gene embeddings}
+
+Each retained NCBI summary was embedded with the PubMedBERT-base uncased model
+trained on PubMed abstracts and full text. The embedding used mean pooling over
+final hidden states after applying the attention mask. Texts were truncated or
+padded to a maximum length of 512 tokens. Historical inference used a batch
+size of 32 and stored the merged gene-by-feature matrix as 32-bit floating
+point values.
+
+The resulting dense PubMedBERT matrix, denoted \Mmat, had 21,788 rows and 768
+columns. Rows followed the frozen gene-summary input order. This matrix was not
+centered at the embedding stage; centering was applied only in downstream
+dimension-selection and projection analyses.
+
+\subsection{Dimension selection}
+
+The number of semantic dimensions was selected by Horn parallel analysis. The
+PubMedBERT matrix \Mmat{} was centered across genes to obtain \Mcent. The real
+eigenvalue spectrum was computed from \Mcent. Null spectra were generated by
+independently permuting each embedding coordinate across genes, preserving the
+marginal distribution of each coordinate while breaking gene-level covariance.
+
+The analysis used 200 null permutations and compared the real eigenvalues with
+the 95th percentile of the null eigenvalue distribution. The selected dimension
+was the first crossing where the real eigenvalue was less than or equal to the
+corresponding 95th-percentile null eigenvalue. This rule selected 50
+dimensions. The first 50 dimensions explained 82.2\% of variance in the
+centered PubMedBERT matrix; 43 dimensions explained 80\% and 99 dimensions
+explained 90\%.
+
+\subsection{Sparse semantic projection}
+
+ROSS-PCA was used to obtain a sparse, interpretable projection of the
+50-dimensional semantic subspace. In this manuscript, ROSS-PCA refers to the
+sparse-projection PCA method used to produce the MESIC basis. The method fits
+gene scores \Pmat, loadings, and a centering mean from the PubMedBERT matrix.
+In the repository output, the loading matrix is stored as \texttt{W} with
+shape \(50 \times 768\), following the scikit-learn PCA convention in which
+component directions are stored as rows. In the main text, \(\Wmat\) denotes
+the transpose of this stored matrix, so that \(\Pmat=\Mcent\Wmat\) with
+\(\Wmat\) written as a \(768 \times 50\) direction matrix. The repository field
+\texttt{Z} is identical to \Pmat{} in the reported basis export.
+
+Model selection was based on a sweep of sparse projection fits. Randomly
+initialized fits were evaluated across four score penalties
+\(\lambda_{\mathrm{score}}\in\{0.01,0.1,0.5,1.0\}\) and 100 random seeds per
+penalty. PCA-initialized fits at the same penalties and ordinary dense PCA were
+included as comparators. All sparse projection fits used
+\(\lambda_{\mathrm{ortho}}=0.1\), 5000 optimization steps, and a 5\%
+subsampling fraction.
+
+Each fitted basis was summarized by two quantities: the median fixed-point
+participation-ratio core size across components and the median fraction of
+squared component scores retained within those cores. Selection was restricted
+to randomly initialized sparse-projection fits within prespecified plot ranges:
+median core size 14.5--27.5 and retained squared-score fraction 1.3--5.6\%.
+After normalizing both axes within these ranges, the selected fit was the point
+closest to the upper-left corner, favoring smaller core size and larger
+retained core energy.
+
+The selected model used 50 components, \(\lambda_{\mathrm{score}}=1.0\),
+\(\lambda_{\mathrm{ortho}}=0.1\), and random seed 21. Its median core size was
+18 genes and its median retained squared-score fraction was 5.06\%. The
+orthogonality diagnostic, measured as Frobenius error per component of the
+loading Gram matrix, was 0.024. The selected basis contained a 21,788-by-50
+gene score matrix and a 50-by-768 loading matrix.
+
+\subsection{Component core genes}
+
+Core genes were assigned separately for each of the 50 MESIC components using a
+fixed-point participation-ratio rule. For a given component, genes were ranked
+by descending absolute score; stable ties retained the frozen input gene order.
+The dense participation ratio,
+\[
+  \frac{\left(\sum_i s_i\right)^2}{\sum_i s_i^2},
+\]
+where \(s_i\) denotes the squared score for gene \(i\), was rounded to
+initialize the retained set size. The participation ratio was then recomputed
+on the current retained set, rounded again, and iterated until the retained
+size stabilized.
+
+This procedure yielded 4,412 component-core gene assignments representing
+4,165 unique genes. A total of 223 genes appeared in more than one component
+core. Component core sizes ranged from 6 to 1,821 genes, with median 18. The
+largest core belonged to component 25. The median retained squared-score
+fraction across components was 5.06\%.
+
+\subsection{Gene-class prediction benchmark}
+
+The gene-class benchmark asked whether the compact MESIC representation
+preserved gene-class information present in the original dense PubMedBERT
+embedding. GENCODE v50 gene annotations were matched to MESIC genes by exact
+gene symbol. When multiple records mapped to a symbol, the most frequent
+gene-type label was used, with deterministic lexical tie-breaking. Genes with
+missing labels were excluded, classes represented by fewer than 20 genes were
+excluded, and genes with multiple retained labels after filtering would have
+been removed. No genes were removed by this final ambiguity rule.
+
+The final benchmark contained 21,674 genes across 13 GENCODE classes. The
+original 768-dimensional PubMedBERT matrix \Mmat{} and the 50-dimensional MESIC
+matrix \Pmat{} were compared with the same supervised design. Three
+classifiers were evaluated: scikit-learn logistic regression, random forest,
+and XGBoost. The cross-validation design used 5 repeats of 5-fold stratified
+splitting. Logistic regression used standardized features, maximum 5000
+iterations, and the L-BFGS solver. Random forest used 500 trees with
+square-root feature subsampling. XGBoost used a multiclass soft-probability
+objective, 500 trees, maximum depth 4, learning rate 0.05, 90\% row
+subsampling, 90\% column subsampling, multiclass log-loss evaluation, and
+histogram tree construction.
+
+\subsection{Component annotation}
+
+Component annotation was performed after core genes had been defined. It was
+used as an interpretive summary of component gene sets, not as a criterion for
+selecting the MESIC basis or for downstream clustering. Frozen Gene Ontology,
+Reactome, and RNAcentral gene-set snapshots were used to avoid changes caused
+by future database updates.
+
+Over-representation was tested against the 21,788-gene modeled background with
+hypergeometric tests. Gene sets were filtered by overlap with the modeled
+background and by size. The minimum component overlap was 2 genes; the minimum
+term size was 5 genes; the maximum term size was 500 genes for Gene Ontology
+and Reactome and 2500 genes for RNAcentral. Benjamini-Hochberg correction was
+applied within components, and retained terms met \(q \leq 0.05\). Related
+terms were collapsed by a deterministic overlap rule using Jaccard overlap
+0.50 and overlap coefficient 0.70.
+
+After filtering, 13,029 gene sets were tested, producing 1,981 enrichment rows
+and 118 collapsed annotation themes. Eight components remained unresolved by
+the retained gene-set themes. A phrase audit classified summary-text phrases
+linked to components as real biological words, boilerplate/name-template
+phrases, or intermediate cases. Among 42 resolved phrase-classification rows,
+28 were classified as real biological words, 8 as boilerplate or name-template
+phrases, and 6 as intermediate.
+
+\subsection{Projection of expression data into MESIC space}
+
+Single-cell expression matrices were projected into MESIC space by matching
+expression genes to MESIC basis genes and multiplying the matched expression
+matrix by the corresponding rows of the gene score matrix:
+\[
+  \Zmat = \Xmat_{\mathrm{matched}}\Pmat_{\mathrm{matched}} .
+\]
+Projected component scores were standardized within each dataset before
+downstream cell-level analyses.
+
+For the cardiomyopathy single-nucleus dataset, the expression input contained
+15,846 cardiomyocytes and 36,601 genes. Of these, 18,558 genes matched the
+MESIC basis. All 50 MESIC components were retained for projection. Component
+25 had no matched core-gene overlap in this dataset but was retained at the
+projection stage so that downstream analyses could decide whether to filter it.
+
+For the Banovich/Kropski subset of the Human Lung Cell Atlas, the prepared
+reference expression matrix contained 121,894 cells and 17,522 genes, all of
+which matched the MESIC basis. Component 25 had no matched core-gene overlap in
+this lung reference and was removed before graph construction, leaving 49
+standardized MESIC dimensions for HLCA analyses.
+
+\subsection{Cardiomyocyte outlier analysis}
+
+Cardiomyocyte outlier analysis used the standardized cardiomyocyte MESIC scores
+after removing component 25, leaving 49 dimensions. A Ledoit-Wolf covariance
+model was fit to all 15,846 cardiomyocytes, and squared Mahalanobis distances
+were computed for each cell. The top 1\% of cells by global Mahalanobis
+distance were called outliers, yielding 159 cells. Enrichment of outlier status
+was tested against available disease, biosample, cell-type, and subcluster
+labels using one-sided Fisher exact tests.
+
+An elastic-net logistic regression model was used to summarize which MESIC
+components distinguished the top 1\% outliers from the remaining
+cardiomyocytes. The model used the SAGA optimizer, elastic-net penalty, no
+class weighting, 5-fold stratified shuffled cross-validation, 16 regularization
+strengths from 0.001 to 1.0, and six \(\ell_1\) ratios from 0.1 to 1.0. The
+selection rule required candidate models to remain within prespecified
+tolerances of the best AUROC, average precision, F1 at prevalence, and
+accuracy at prevalence, then selected the model with the smallest
+coefficient-energy effective number.
+
+The selected setting used regularization strength \(C=0.075\) and
+\(\ell_1\) ratio 0.9. Its mean validation AUROC was 0.947, mean average
+precision was 0.445, and mean F1 at prevalence was 0.428. The final model had
+30 nonzero coefficients. The Ledoit-Wolf shrinkage was \(5.33\times10^{-4}\).
+Squared Mahalanobis distances had median 46.7, 95th percentile 83.5, 99th
+percentile 104.7, and maximum 246.4.
+
+\subsection{HLCA Leiden consensus clustering}
+
+The Banovich/Kropski HLCA reference was clustered in the 49-dimensional
+standardized MESIC space. A nearest-neighbor graph was built with Euclidean
+distances. Graph edge weights used an exponential transform of neighbor
+distance scaled by the median neighbor distance. Leiden clustering was then
+evaluated over neighbor values 10, 15, 20, 30, and 40; 20 resolution values
+from 0.02 to 0.80; and random seeds 1--1000.
+
+Candidate settings were first summarized by the distribution of cluster counts
+across seeds. Recurrent noncollapsed settings were those whose modal cluster
+count appeared in more than 900 of 1000 seeds. Exact pairwise adjusted Rand
+index was then computed for recurrent candidates. The selected setting used
+40 neighbors and resolution 0.275. It produced exactly six clusters in 983 of
+1000 seeds. The median pairwise ARI for this candidate was 0.977, and 95.3\%
+of pairwise comparisons had ARI at least 0.95.
+
+Final Leiden labels were built from the 983 exact-six partitions at the
+selected setting. The consensus procedure computed pairwise ARI among these
+partitions, selected the medoid seed with highest mean ARI, aligned cluster
+labels to the medoid by maximum overlap, and assigned each cell by vote
+confidence. The medoid seed was 493. The primary manuscript label set used a
+0.95 confidence threshold, assigning 117,928 cells and leaving 3,966 cells
+uncertain. Final Leiden label counts were L1: 39,728; L2: 26,839; L3: 23,677;
+L4: 17,730; L5: 6,794; L6: 3,160; and uncertain: 3,966.
+
+Agreement with existing HLCA annotation levels was evaluated only after the
+Leiden consensus labels were fixed. Agreement was summarized with adjusted
+Rand index, adjusted mutual information, and V-measure on confidently assigned
+cells.
+
+\subsection{Auxiliary spectral consensus for Figure 5}
+
+An auxiliary spectral-consensus branch was used only for Figure 5. This branch
+was not used for the Leiden consensus labels, the multiclass interpretation
+model, or the unknown-cell transfer analysis. It used the same 49-dimensional
+HLCA MESIC matrix and nearest-neighbor cache, computed spectral embeddings, ran
+KMeans assignments, and generated medoid-aligned consensus labels.
+
+The Figure 5 spectral panel used the 30-neighbor, six-cluster,
+threshold-0.95 spectral result after aligning spectral labels to the Leiden
+label order. Spectral embedding used 12 dimensions and KMeans was run for
+1000 seeds with row-normalized spectral coordinates. The selected spectral
+consensus had medoid seed 135, median pairwise ARI 1.000, 5th-percentile
+pairwise ARI 1.000, and 95th-percentile pairwise ARI 1.000 after rounding to
+three decimals. Spectral label counts were S1: 36,081; S2: 30,325; S3:
+23,402; S4: 17,974; S5: 7,301; S6: 6,784; and uncertain: 27.
+
+\subsection{HLCA multiclass elastic-net interpretation}
+
+A multinomial elastic-net logistic regression model was fit to interpret the
+Leiden labels in MESIC space. Cells with uncertain Leiden labels were excluded,
+leaving 117,928 confidently assigned cells. The features were the
+49-dimensional standardized MESIC scores, and the outcome labels were L1--L6.
+
+The model used the SAGA optimizer, multinomial elastic-net penalty, balanced
+class weights, a 20\% stratified held-out test set, and four-fold stratified
+cross-validation on the remaining cells. The grid included 18 regularization
+strengths from \(10^{-4}\) to 0.1 and \(\ell_1\) ratios 0.9 and 1.0. The primary
+selection rule chose the sparsest model within 0.5 percentage points of the
+best mean balanced accuracy.
+
+The selected model used \(C=0.007\) and \(\ell_1\) ratio 1.0. Held-out
+balanced accuracy was 98.5\%, held-out macro F1 was 0.971, and the final model
+fit on all confident cells had 114 nonzero coefficients. For the Figure 6
+component-weight display, each raw coefficient was squared and normalized
+within its L1--L6 class:
+\[
+  100 \times \beta_j^2 / \sum_j \beta_j^2 .
+\]
+The figure displayed the five largest component weights for each Leiden label.
+
+\subsection{Unknown-cell label transfer}
+
+Unknown-cell transfer analyzed 53,331 cells from the full HLCA object satisfying
+\texttt{cell\_type}=\texttt{unknown} and
+\texttt{ann\_level\_2}=\texttt{Unknown}. Two transfer spaces were compared.
+The first used the 49-dimensional MESIC projection and transferred the Step12
+final Leiden labels. The uncertain reference label was retained as a possible
+transfer outcome, but only confident assignments to L1--L6 were counted as
+MESIC cluster placements. The second used the 30-dimensional scANVI
+(single-cell variational inference) embedding \texttt{obsm/X\_scanvi\_emb}
+available in HLCA and transferred level-2 annotation labels.
+
+Both transfer analyses used Euclidean 50-nearest-neighbor voting from the
+121,894-cell Banovich/Kropski reference. Neighbor votes used the HLCA-style
+distance weighting implemented in the repository: for a query cell with
+neighbor distances \(d_i\) and neighbor-distance standard deviation \(\sigma\),
+unnormalized weights were
+\(\exp\{-d_i/(2/\sigma)^2\}\) and were then normalized to sum to one. Rows
+with near-zero \(\sigma\) used uniform weights. Transfer uncertainty was
+defined as one minus the top-label weighted vote; labels with uncertainty at
+most 0.2 were considered confident, equivalent to requiring top-label vote
+weight at least 80\%.
+
+The MESIC Leiden-label transfer was confident for 28,114 query cells, whereas
+the scANVI level-2 transfer was confident for 19,044 query cells. Both methods
+were confident for 9,646 cells. MESIC-only confidence occurred for 18,468
+cells, scANVI-only confidence occurred for 9,398 cells, and neither method was
+confident for 15,819 cells.
+
+\section{Supplementary Figures}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]
+    {Figure_S1.jpg}
+    \caption{
+    Selection of the ROSS-PCA MESIC gene embedding. Each point represents one
+    candidate embedding from the sparse projection model sweep. The x-axis
+    shows the median fixed-point participation-ratio core size across the 50
+    components, and the y-axis shows the median fraction of squared component
+    scores retained within those fixed-point cores. Colors indicate
+    \(\lambda_{\mathrm{score}}\). Filled circles show randomly initialized
+    runs, open squares show PCA-initialized runs, and the black diamond shows
+    ordinary 50-component PCA. The selected model is the randomly initialized
+    run with the smallest normalized distance from the upper-left corner within
+    the fixed model-selection ranges.
+    }
+    \label{fig:rosspca_model_selection}
+\end{figure}
+
+\end{document}

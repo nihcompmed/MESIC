@@ -1,4 +1,22 @@
 #!/usr/bin/env python
+"""Build one Step12e Leiden consensus label set.
+
+Inputs:
+    ``consensus_settings.tsv`` and ignored ``consensus_runs.tsv`` from
+    ``make_consensus_inputs.py``, partition NPZ files from the Step12a sweep,
+    and optional HLCA metadata supplied through ``METADATA_NPZ`` or
+    ``Z49_METADATA_TSV`` for enriched row-level label export.
+
+Outputs:
+    Exact within-setting pairwise ARI values, medoid scores, cluster-ID mapping
+    to the medoid partition, per-cell consensus confidence, thresholded final
+    label TSV files, and a compact consensus summary JSON.
+
+Role:
+    Heavy generating script for the final Step12 consensus branch. It reuses a
+    complete existing consensus summary/output bundle unless ``FORCE_RERUN=1``.
+"""
+
 from __future__ import annotations
 
 import argparse
@@ -18,6 +36,7 @@ from partition_metrics import (
     match_to_reference,
     rank_cluster_names,
 )
+from runtime_provenance import package_versions, threading_report
 
 
 def parse_args() -> argparse.Namespace:
@@ -28,6 +47,41 @@ def parse_args() -> argparse.Namespace:
 
 def threshold_tag(threshold: float) -> str:
     return f"{threshold:.2f}".replace(".", "p")
+
+
+def existing_consensus_is_complete(summary_path: Path, setting_id: str, thresholds: list[float]) -> bool:
+    if not summary_path.exists() or summary_path.stat().st_size == 0:
+        return False
+    summary = json.loads(summary_path.read_text())
+    if summary.get("setting_id") != setting_id:
+        raise SystemExit(f"Existing {summary_path} setting_id={summary.get('setting_id')!r}, expected {setting_id!r}")
+    required_summary_paths = [
+        "cell_confidence_tsv",
+        "cluster_summary_tsv",
+        "cluster_label_mapping_tsv",
+    ]
+    missing = []
+    for key in required_summary_paths:
+        raw = summary.get(key, "")
+        if not raw or not Path(raw).exists() or Path(raw).stat().st_size == 0:
+            missing.append(key)
+    medoid_path = summary_path.parent / f"medoid_scores__{setting_id}.tsv"
+    if not medoid_path.exists() or medoid_path.stat().st_size == 0:
+        missing.append(str(medoid_path))
+    ari_path = Path(os.environ["ARI_VECTOR_DIR"]) / f"within_method_pairwise_ari__{setting_id}.npz"
+    if not ari_path.exists() or ari_path.stat().st_size == 0:
+        missing.append(str(ari_path))
+    for threshold in thresholds:
+        key = f"final_labels_tsv_threshold_{threshold_tag(threshold)}"
+        raw = summary.get(key, "")
+        if not raw or not Path(raw).exists() or Path(raw).stat().st_size == 0:
+            missing.append(key)
+    if missing:
+        print(f"[rerun_incomplete] {summary_path} has missing companions: {missing[0]}", flush=True)
+        return False
+    if "threading" not in summary or "package_versions" not in summary:
+        print(f"[warn_existing_without_provenance] {summary_path} lacks runtime provenance", flush=True)
+    return True
 
 
 def read_metadata(n_cells: int) -> pd.DataFrame:
@@ -168,7 +222,12 @@ def main() -> None:
         path.mkdir(parents=True, exist_ok=True)
 
     summary_path = summary_dir / f"consensus_summary__{args.setting_id}.json"
-    if os.environ.get("FORCE_RERUN", "0") != "1" and summary_path.exists() and summary_path.stat().st_size > 0:
+    thresholds = [float(x) for x in os.environ["UNCERTAIN_THRESHOLDS"].split(",") if x.strip()]
+    if os.environ.get("FORCE_RERUN", "0") != "1" and existing_consensus_is_complete(
+        summary_path,
+        args.setting_id,
+        thresholds,
+    ):
         print(f"[skip] {summary_path}", flush=True)
         return
 
@@ -179,7 +238,6 @@ def main() -> None:
     setting_info = setting.iloc[0].to_dict()
     runs_all = pd.read_csv(os.environ["CONSENSUS_RUNS_TSV"], sep="\t")
     runs = runs_all[runs_all["setting_id"] == args.setting_id].sort_values("seed").reset_index(drop=True)
-    thresholds = [float(x) for x in os.environ["UNCERTAIN_THRESHOLDS"].split(",") if x.strip()]
 
     started = time.perf_counter()
     labels = []
@@ -369,6 +427,8 @@ def main() -> None:
         "cluster_summary_tsv": str(cluster_summary_path),
         "cluster_label_mapping_tsv": str(map_path),
         "plot_outputs": plot_outputs,
+        "threading": threading_report("step12e_consensus"),
+        "package_versions": package_versions(["numpy", "pandas", "scipy", "scikit-learn"]),
         **final_label_outputs,
         **final_counts,
     }

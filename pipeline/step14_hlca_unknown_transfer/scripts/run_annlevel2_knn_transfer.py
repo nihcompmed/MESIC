@@ -1,4 +1,25 @@
 #!/usr/bin/env python3
+"""Run one Step14 KNN label-transfer pass from cached reference/query matrices.
+
+This script performs the shared Step14 nearest-neighbor voting procedure. It
+does not extract HLCA H5AD data or project expression into MESIC Z space; those
+cache-building operations are handled by ``prepare_annlevel2_query_caches.py``,
+``cache_banovich_reference_scanvi.py``, and
+``run_annlevel2_unknown_newp_local_transfer.py``.
+
+Required inputs are a reference NPZ matrix, a query NPZ matrix, and a
+cell-ID-keyed reference-label TSV. The Step14c wrapper uses this script for the
+scANVI expression-space comparator with ``X_scanvi_emb`` features and
+``ann_level_2`` labels.
+
+Default transfer choices through the wrapper are Euclidean brute-force
+50-nearest-neighbor voting, HLCA-style distance weighting, and uncertainty
+threshold ``0.2``. The confidence rule is therefore top-label weight at least
+``0.8``. Outputs are the per-cell assignment table plus compact candidate,
+transferred-label, status-count, and summary files under the requested output
+directory.
+"""
+
 from __future__ import annotations
 
 import argparse

@@ -16,7 +16,7 @@
   "exact_npz": "results/step05_selected_basis/k50_ls1_seed021_random_normalized_pubmedbert_ross_p.npz",
   "upper_left_distance_audit_tsv": "results/step05_selected_basis/selected_basis_upper_left_distance_audit.tsv",
   "selection_points_tsv": "results/step04_rosspca_sweep/summary/combined_model_selection_points.tsv",
-  "input_tsv": "results/step01_ncbi_summary_texts/n21788_geneSPAR-2026-current-summary-only_no-alias-rescue_citations-kept_external-download-cleaned.tsv",
+  "input_tsv": "results/step01_ncbi_summary_pubmedbert_input/n21788_geneSPAR-2026-current-summary-only_no-alias-rescue_citations-kept_external-download-cleaned.tsv",
   "gene_column": "gene_name",
   "selected_model_selection_row": {
     "fit_tag": "k50_ls1_seed021_random_normalized",

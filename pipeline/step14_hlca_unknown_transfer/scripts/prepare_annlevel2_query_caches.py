@@ -1,4 +1,29 @@
 #!/usr/bin/env python3
+"""Prepare the full-HLCA ann_level_2 Unknown query caches for Step14.
+
+This script generates Step14 query-side cache files from the versioned full
+Human Lung Cell Atlas H5AD. It selects rows where ``cell_type == unknown`` and
+``ann_level_2 == Unknown``, writes a compact metadata table, and extracts the
+same cells' ``obsm/X_scanvi_emb`` coordinates for the expression-space KNN
+comparator.
+
+Default input:
+
+- ``external_artifacts/hlca_full/hlca_lung_v1_0_full_2282447cells.h5ad``
+
+Default outputs:
+
+- ``results/step14_hlca_unknown_transfer/query_cache/
+  hlca_annlevel2_unknown_metadata.tsv.gz``
+- ``results/step14_hlca_unknown_transfer/query_cache/
+  hlca_annlevel2_unknown_scanvi.npz``
+- ``results/step14_hlca_unknown_transfer/query_cache/query_cache_summary.json``
+
+The generated caches are local Step14 intermediates and are intentionally not
+tracked by Git. Existing caches are schema-checked and reused unless
+``--force 1`` or ``FORCE_REBUILD_QUERY_CACHE=1`` is set.
+"""
+
 from __future__ import annotations
 
 import argparse
@@ -81,6 +106,59 @@ def resolve_path(path_text: str) -> Path:
     raise FileNotFoundError(path_text)
 
 
+def expected_query_summary(args: argparse.Namespace) -> dict[str, object]:
+    return {
+        "full_h5ad": display_path(Path(args.full_h5ad)),
+        "query_filter": {
+            "cell_type_col": args.cell_type_col,
+            "cell_type_value": args.cell_type_value,
+            "label_col": args.label_col,
+            "unknown_value": args.unknown_value,
+        },
+        "embedding_key": args.embedding_key,
+    }
+
+
+def validate_existing_cache(
+    *,
+    summary_path: Path,
+    metadata_tsv: Path,
+    scanvi_npz: Path,
+    args: argparse.Namespace,
+) -> dict[str, object]:
+    summary = json.loads(summary_path.read_text())
+    expected = expected_query_summary(args)
+    mismatches = {
+        key: {"expected": value, "observed": summary.get(key)}
+        for key, value in expected.items()
+        if summary.get(key) != value
+    }
+    if mismatches:
+        raise RuntimeError(
+            "Existing Step14 query cache does not match requested inputs/settings. "
+            f"Use --force 1 or FORCE_REBUILD_QUERY_CACHE=1 to rebuild. Mismatches: {mismatches}"
+        )
+    meta = pd.read_csv(metadata_tsv, sep="\t", usecols=["cell_id"])
+    with np.load(scanvi_npz, allow_pickle=False) as zf:
+        required = {"X_scanvi_emb", "cell_ids", "row_indices_in_full_hlca"}
+        missing = required.difference(zf.files)
+        if missing:
+            raise RuntimeError(f"Existing Step14 query cache NPZ is missing keys: {sorted(missing)}")
+        shape = tuple(np.asarray(zf["X_scanvi_emb"]).shape)
+        n_cell_ids = int(np.asarray(zf["cell_ids"]).shape[0])
+    if shape[0] != len(meta) or n_cell_ids != len(meta):
+        raise RuntimeError(
+            "Existing Step14 query cache row counts disagree: "
+            f"metadata={len(meta):,}, scanvi_rows={shape[0]:,}, cell_ids={n_cell_ids:,}"
+        )
+    if "n_query_cells" in summary and int(summary["n_query_cells"]) != len(meta):
+        raise RuntimeError(
+            f"Existing Step14 query cache summary has n_query_cells={summary['n_query_cells']}, "
+            f"but metadata has {len(meta):,} rows."
+        )
+    return summary
+
+
 def decode_value(value: object) -> str:
     if isinstance(value, bytes):
         return value.decode("utf-8")
@@ -149,7 +227,13 @@ def main() -> None:
     out_scanvi = outdir / "hlca_annlevel2_unknown_scanvi.npz"
     out_summary = outdir / "query_cache_summary.json"
     if out_meta.exists() and out_scanvi.exists() and out_summary.exists() and not args.force:
-        print(out_summary.read_text(), flush=True)
+        summary = validate_existing_cache(
+            summary_path=out_summary,
+            metadata_tsv=out_meta,
+            scanvi_npz=out_scanvi,
+            args=args,
+        )
+        print(json.dumps(summary, indent=2), flush=True)
         return
 
     requested_columns = [x.strip() for x in str(args.obs_columns).split(",") if x.strip()]

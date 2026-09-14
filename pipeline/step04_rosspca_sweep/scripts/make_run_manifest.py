@@ -1,4 +1,28 @@
 #!/usr/bin/env python
+"""Create the Step04 RossPCA sweep manifest.
+
+This script defines the Step04 hyperparameter grid; it does not fit models.
+The `rosspca` name is a repository alias for the Step04 sparse-projection PCA
+method; `rosspca` and `ross_proj` refer to the same implementation in this
+pipeline.
+The historical repository defaults are:
+
+    k = 50
+    lambda_score = 0.01, 0.1, 0.5, 1.0
+    random_normalized seeds = 1..100 for each lambda_score
+    pca initialization seed = 2023 for each lambda_score
+
+The generated manifest has 404 RossPCA rows: 400 random-normalized fits and
+4 PCA-initialized fits. Rows are indexed `1..404`, and the Slurm array job uses
+these `run_index` values to decide which fit to run.
+
+Output:
+
+    results/step04_rosspca_sweep/manifest/rosspca_run_manifest.tsv
+
+The manifest records `run_index`, `k`, `lambda_score`, `init`, `seed`,
+`fit_tag`, `outdir`, `expected_npz`, and `expected_metrics`.
+"""
 from __future__ import annotations
 
 import argparse

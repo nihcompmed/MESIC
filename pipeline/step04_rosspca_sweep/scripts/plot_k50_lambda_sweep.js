@@ -1,4 +1,19 @@
 #!/usr/bin/env node
+/*
+ * Plot the Step04 k=50 model-selection figure.
+ *
+ * Input is results/step04_rosspca_sweep/summary/
+ * combined_model_selection_points.tsv. The plot displays median fixed-point
+ * PR core size versus median retained squared-coordinate fraction for Step04
+ * candidates and the ordinary PCA baseline. By default, the selected marker is chosen from
+ * random-initialized Step04 fits by normalized Euclidean distance to the
+ * upper-left corner of the fixed plotting window:
+ *
+ *   x_min = 14.5, x_max = 27.5
+ *   y_min = 0.013, y_max = 0.056
+ *
+ * The historical selected point is k50_ls1_seed021_random_normalized.
+ */
 const fs = require("fs");
 const path = require("path");
 let createCanvas;
@@ -24,7 +39,7 @@ const selectionPoints =
   path.join(step04Results, "summary", "combined_model_selection_points.tsv");
 
 const outPng =
-  process.env.OUT_PNG || path.join(figureDir, "fig_k50_lambda_sweep_energy_size.png");
+  process.env.OUT_PNG || path.join(figureDir, "Figure_S1.png");
 const selectedFitTag = process.env.SELECTED_FIT_TAG || "auto_upper_left";
 
 function readTsv(file) {
@@ -146,7 +161,7 @@ const plotW = width - margin.left - margin.right;
 const plotH = height - margin.top - margin.bottom;
 
 // Use a compact display window around the model-selection cloud while leaving
-// visible padding for the lowest retained-energy point.
+// visible padding for the lowest retained squared-coordinate fraction point.
 const xMin = 14.5;
 const xMax = 27.5;
 const yMin = 0.013;
@@ -232,7 +247,7 @@ ctx.fillText("Median fixed-point PR core size", margin.left + plotW / 2, height 
 ctx.save();
 ctx.translate(48, margin.top + plotH / 2);
 ctx.rotate(-Math.PI / 2);
-ctx.fillText("Median retained coefficient energy", 0, 0);
+ctx.fillText("Median retained squared-coordinate fraction", 0, 0);
 ctx.restore();
 
 for (const lam of lambdas) {

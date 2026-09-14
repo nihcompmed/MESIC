@@ -1,17 +1,17 @@
 """Defining sets: which items each component (column of Z) focuses on.
 
 Pure **interpretation** — no reconstruction, no pruning sweep. For each component
-`j` (a column of the scores `Z`), the participation ratio
+`j` (a column of the coordinate matrix `Z`), the participation ratio
 
     PR_j = (Σ_i Z_ij²)² / Σ_i Z_ij⁴
 
 is its *effective number of items*. The **defining set** of component `j` is the
-`round(PR_j)` items with the largest `|score|`, and we report the fraction of the
-column's score energy those items carry — the justification for the selection:
+`round(PR_j)` items with the largest `|Z_ij|`, and we report the fraction of the
+column's squared-coordinate mass those items carry — the justification for the selection:
 
     energy_retained_j = Σ_{i ∈ set} Z_ij²  /  Σ_i Z_ij² .
 
-This is the same "drop the smallest |score| first" ordering as Cosine-Preserving
+This is the same "drop the smallest |coordinate| first" ordering as Cosine-Preserving
 Pruning (`ross_proj.cpp_z`), but with a **parameter-free, per-component stopping
 count** (`round(PR_j)`) instead of a globally swept angle θ. Equivalently, the
 set retains `energy_retained` of the column, i.e. it matches CPP at the implied
@@ -41,11 +41,11 @@ class DefiningSets:
 
 
 def defining_sets(Z, labels=None):
-    """Per-component defining set from the dense scores `Z` (n × k).
+    """Per-component defining set from the dense coordinates `Z` (n × k).
 
     Returns a `DefiningSets`. Each `components[j]` is a dict with `component`,
     `pr`, `count`, `energy_retained`, and `items` — the selected items ordered by
-    descending `|score|`, each `{index, label, score}` (signed weight).
+    descending `|Z_ij|`, each `{index, label, score}` (signed coordinate).
     """
     Z = np.asarray(Z, dtype=np.float64)
     n, k = Z.shape

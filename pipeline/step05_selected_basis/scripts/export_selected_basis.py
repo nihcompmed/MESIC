@@ -1,4 +1,22 @@
 #!/usr/bin/env python
+"""Export the selected Step04 RossPCA fit as the canonical Step05 basis.
+
+Step05 does not fit a model. It reads the generated Step04 model-selection
+table, applies the documented `auto_upper_left` selection rule by default,
+copies the selected Step04 RossPCA NPZ to a canonical Step05 filename, and
+copies the selected fit metadata/metrics with repository-relative paths.
+
+Required generated upstream inputs:
+
+    results/step04_rosspca_sweep/summary/combined_model_selection_points.tsv
+    results/step04_rosspca_sweep/fits/<selected_fit_tag>/pubmedbert_ross_p.npz
+    results/step01_ncbi_summary_pubmedbert_input/
+    n21788_geneSPAR-2026-current-summary-only_no-alias-rescue_citations-kept_external-download-cleaned.tsv
+
+No top-level `data/` input or Supplemental Data file is read directly by this
+step. Supplemental Data enters earlier when Step01 materializes the PubMedBERT
+input TSV.
+"""
 from __future__ import annotations
 
 import argparse
@@ -19,16 +37,13 @@ PLOT_X_MAX = 27.5
 PLOT_Y_MIN = 0.013
 PLOT_Y_MAX = 0.056
 STEP01_INPUT_TSV = (
-    "results/step01_ncbi_summary_texts/"
+    "results/step01_ncbi_summary_pubmedbert_input/"
     "n21788_geneSPAR-2026-current-summary-only_no-alias-rescue_citations-kept_"
     "external-download-cleaned.tsv"
 )
-STEP02_NPZ = (
-    "results/step02_pubmedbert_embedding/"
-    "genespar_2026_summary_only_external_download_cleaned_n21788_pubmedbert_dense.npz"
-)
 STEP04_OUTBASE = "results/step04_rosspca_sweep"
 STEP05_OUTDIR = "results/step05_selected_basis"
+STEP04_SELECTION_POINTS = "summary/combined_model_selection_points.tsv"
 DEFAULT_SELECTION_RATIONALE = (
     "Most top-left random-initialized RossPCA fit, defined as the smallest "
     "Euclidean distance to the upper-left corner after normalizing by the "
@@ -46,10 +61,11 @@ def parse_args():
     ap.add_argument("--selected-fit-tag", default=os.environ.get("SELECTED_FIT_TAG", DEFAULT_SELECTED_FIT_TAG))
     ap.add_argument(
         "--selection-points-tsv",
-        default=str(
-            ROOT
-            / STEP04_OUTBASE
-            / "summary/combined_model_selection_points.tsv"
+        default=os.environ.get("SELECTION_POINTS_TSV", ""),
+        help=(
+            "Generated Step04 combined model-selection table. If omitted, the "
+            "script uses SOURCE_OUTBASE/summary/combined_model_selection_points.tsv "
+            "when --source-outbase is provided, otherwise the local Step04 results path."
         ),
     )
     ap.add_argument(
@@ -66,8 +82,9 @@ def parse_args():
         "--source-outbase",
         default=os.environ.get("STEP04_SOURCE_OUTBASE", ""),
         help=(
-            "Optional Step04 result root used only to find ignored fit directories. "
-            "Metadata is still written with public repo-relative Step04 paths."
+            "Optional Step04 result root used to find generated Step04 selection "
+            "tables and fit directories stored outside this checkout. Metadata is "
+            "still written with public repo-relative Step04 paths."
         ),
     )
     ap.add_argument("--outdir", default=str(ROOT / STEP05_OUTDIR))
@@ -255,13 +272,33 @@ def main():
     args = parse_args()
     outdir = Path(args.outdir)
     outdir.mkdir(parents=True, exist_ok=True)
-    selection_points_raw = pd.read_csv(args.selection_points_tsv, sep="\t", dtype=str, keep_default_na=False)
+    source_outbase = Path(args.source_outbase) if args.source_outbase else None
+    if args.selection_points_tsv:
+        selection_points_tsv = Path(args.selection_points_tsv)
+    elif source_outbase is not None:
+        selection_points_tsv = source_outbase / STEP04_SELECTION_POINTS
+    else:
+        selection_points_tsv = ROOT / STEP04_OUTBASE / STEP04_SELECTION_POINTS
+    input_tsv = Path(args.input_tsv)
+
+    if not selection_points_tsv.exists():
+        raise FileNotFoundError(
+            f"Missing Step04 model-selection table: {selection_points_tsv}. "
+            "Run Step04 first or pass --selection-points-tsv."
+        )
+    if not input_tsv.exists():
+        raise FileNotFoundError(
+            f"Missing Step01 gene-order TSV: {input_tsv}. Run Step01 first."
+        )
+
+    selection_points_raw = pd.read_csv(
+        selection_points_tsv, sep="\t", dtype=str, keep_default_na=False
+    )
     selection_points = add_upper_left_distance(selection_points_raw)
     selected_row = select_row(selection_points, args.selected_fit_tag)
     resolved_selected_fit_tag = str(selected_row["fit_tag"])
 
-    outbase = Path(args.selection_points_tsv).resolve().parents[1]
-    source_outbase = Path(args.source_outbase) if args.source_outbase else None
+    outbase = selection_points_tsv.resolve().parents[1]
     fit_dir = resolve_fit_dir(outbase, selected_row, source_outbase=source_outbase)
     source_npz = fit_dir / "pubmedbert_ross_p.npz"
     if not source_npz.exists():
@@ -287,7 +324,7 @@ def main():
     if time_file.exists():
         shutil.copy2(time_file, outdir / "selected_time_v.txt")
 
-    validation = validate_basis(canonical_npz, Path(args.input_tsv), args.gene_column)
+    validation = validate_basis(canonical_npz, input_tsv, args.gene_column)
     selected_dict = normalize_object(selection_points_raw.iloc[selected_row.name].to_dict())
     selected_dict["upper_left_distance_plot_normalized"] = float(
         selected_row["upper_left_distance_plot_normalized"]
@@ -320,8 +357,8 @@ def main():
         "canonical_npz": repo_path(canonical_npz),
         "exact_npz": repo_path(exact_npz),
         "upper_left_distance_audit_tsv": repo_path(audit_path),
-        "selection_points_tsv": repo_path(Path(args.selection_points_tsv)),
-        "input_tsv": repo_path(Path(args.input_tsv)),
+        "selection_points_tsv": repo_path(selection_points_tsv),
+        "input_tsv": repo_path(input_tsv),
         "gene_column": args.gene_column,
         "selected_model_selection_row": selected_dict,
         **validation,

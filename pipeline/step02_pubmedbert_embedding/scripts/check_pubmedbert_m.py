@@ -1,5 +1,20 @@
 #!/usr/bin/env python3
-"""Validate the merged PubMedBERT embedding matrix produced by Step02."""
+"""Validate the merged PubMedBERT embedding matrix produced by Step02.
+
+This is a reviewer-facing file-contract check, not an embedding run. It reads
+the Step01 21,788-row NCBI summary TSV and the Step02 merged NPZ, then verifies
+that:
+
+* the matrix has shape 21,788 x 768 by default;
+* NPZ gene order matches the Step01 TSV gene order;
+* all embedding values are finite;
+* `token_lengths` is present;
+* an optional expected NPZ SHA-256 matches.
+
+The matrix checked here is the uncentered Step02 PubMedBERT matrix `M`, stored
+in the NPZ `embeddings` key. Centering is intentionally left to later
+Horn/PCA-related steps.
+"""
 
 from __future__ import annotations
 
@@ -16,7 +31,7 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_INPUT_TSV = (
     REPO_ROOT
     / "results"
-    / "step01_ncbi_summary_texts"
+    / "step01_ncbi_summary_pubmedbert_input"
     / "n21788_geneSPAR-2026-current-summary-only_no-alias-rescue_citations-kept_external-download-cleaned.tsv"
 )
 DEFAULT_NPZ = (

@@ -1,4 +1,27 @@
 #!/usr/bin/env python3
+"""Fit the Step13 HLCA multiclass elastic-net interpretation model.
+
+Inputs:
+    The primary inputs are the Step09 Banovich/Kropski HLCA projection NPZ
+    containing ``X_leiden`` and ``cell_ids``, the Step12 0.95 final Leiden
+    consensus-label TSV, the Step09 component-overlap metadata TSV, and the
+    Step08 component annotation summary TSV.
+
+Outputs:
+    The script writes cross-validation grid summaries, selected-model
+    summaries, held-out test metrics, per-selection coefficient tables,
+    top-component tables, an interpretation Markdown summary, ignored per-cell
+    held-out predictions, and ignored diagnostic figures under
+    ``results/step13_hlca_multiclass_enet``.
+
+Role:
+    Analysis-generating step. It fits scikit-learn multinomial logistic
+    regression models with ``solver='saga'`` and ``penalty='elasticnet'``.
+    The wrapper fixes BLAS/OpenMP thread defaults to one thread and the model
+    itself uses ``n_jobs=1``. ``--reuse-cv-grid`` reuses only an existing CV
+    grid table; selected and final models are still refit.
+"""
+
 from __future__ import annotations
 
 import argparse
@@ -81,10 +104,7 @@ def c_to_l(label: str) -> str:
 
 
 def default_short_label_tsv() -> Path:
-    return (
-        default_root()
-        / "results/step15_manuscript_figures/figure_support/component_short_labels_for_manuscript_figures.tsv"
-    )
+    return default_root() / "figure_plotting/data/figure6_hlca_enet_top_component_weights.tsv"
 
 
 def component_int_from_code(code: object) -> int | None:

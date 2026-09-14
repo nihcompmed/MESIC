@@ -1,15 +1,21 @@
 #!/usr/bin/env python
-"""fit.py — core ROSS-Proj fit.
+"""fit.py - core RossPCA / ROSS-Proj fit.
+
+Naming note for the MESIC repository: `ross`, `RossPCA`, `rosspca`, and
+`ross_proj`/`ROSS-Proj` are aliases for the same Step04 sparse-projection PCA
+method; they are not separate algorithms. The manuscript describes this
+estimator generically as a sparse PCA-like method because the standalone
+ROSS-PCA method manuscript was under review at the time of submission.
 
 The first pipeline stage: given data `X` and the sparsity weights, fit the
 estimator and return everything downstream stages need (`mean`, loadings `W`,
-scores `Z`). A thin functional wrapper around :class:`SparseProjectionPCA` that
-returns a :class:`FitResult`.
+coordinate matrix `Z`). A thin functional wrapper around
+:class:`SparseProjectionPCA` that returns a :class:`FitResult`.
 
 Usage (library):
     from ross_proj import fit_projection
     res = fit_projection(X, n_components=k, lambda_score=1.0, lambda_ortho=0.1)
-    res.mean, res.W, res.Z      # X_mean, loadings (k×p), scores (n×k)
+    res.mean, res.W, res.Z      # X_mean, loadings (k×p), coordinates (n×k)
 
 Usage (CLI):
     python -m ross_proj.fit --data X.npz --n-components 39 \
@@ -26,7 +32,7 @@ from .io import load_data, save_fit
 
 
 def fit_projection(X, n_components, lambda_score=1.0, lambda_ortho=0.1, **kwargs):
-    """Fit ROSS-Proj on `X` (n_samples × n_features) and return a FitResult.
+    """Fit the RossPCA/ROSS-Proj estimator on `X` and return a FitResult.
 
     Pass UNCENTERED `X`; the estimator centers internally. Extra keyword args are
     forwarded to :class:`SparseProjectionPCA` (e.g. ``batch_size``,
@@ -45,7 +51,7 @@ def fit_projection(X, n_components, lambda_score=1.0, lambda_ortho=0.1, **kwargs
 
 def parse_args():
     ap = argparse.ArgumentParser(
-        description="Core ROSS-Proj fit (X -> mean, loadings W, scores Z).")
+        description="Core ROSS-Proj fit (X -> mean, loadings W, coordinates Z).")
     ap.add_argument("--data", required=True, help=".npz (key 'X') or .h5ad")
     ap.add_argument("--output-dir", required=True)
     ap.add_argument("--n-components", type=int, required=True)

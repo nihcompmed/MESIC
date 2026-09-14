@@ -1,7 +1,8 @@
 # Step03 Results
 
-In the GitHub-tracked state, this folder contains this README,
-`expected_outputs.json`, and the small Horn decision summary:
+This is a local output directory. It may be empty in the GitHub repository
+before Step03 is run. In a post-run working copy, this folder contains the
+generated Horn decision summary:
 
 ```text
 summary/pubmedbert_clean_n21788_horn_result.json
@@ -18,6 +19,10 @@ summary/pubmedbert_clean_n21788_horn_result.npz
 
 Those generated array files are ignored by Git so they can remain locally
 without being uploaded.
+
+The durable reviewer-facing contract for this step is documented in
+`pipeline/step03_horn_parallel_analysis/README.md`; do not treat pre-existing
+files under `results/` as required shipped inputs.
 
 To recreate them, first run Step02, then run Step03 from the repository root:
 

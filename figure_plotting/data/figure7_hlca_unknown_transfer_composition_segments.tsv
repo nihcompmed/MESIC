@@ -1,0 +1,16 @@
+subset_key	label	count	percent	total
+z_six_blob_confident_x_annlevel2_not	L1	845	4.575481914663201	18468
+z_six_blob_confident_x_annlevel2_not	L2	13536	73.2943469785575	18468
+z_six_blob_confident_x_annlevel2_not	L3	2615	14.15962746372103	18468
+z_six_blob_confident_x_annlevel2_not	L4	1020	5.523066926575698	18468
+z_six_blob_confident_x_annlevel2_not	L5	258	1.3970110461338532	18468
+z_six_blob_confident_x_annlevel2_not	L6	194	1.0504656703487114	18468
+x_annlevel2_confident_z_six_blob_not	Alveolar epithelium	4702	50.031921685464994	9398
+x_annlevel2_confident_z_six_blob_not	Myeloid	2123	22.58991274739306	9398
+x_annlevel2_confident_z_six_blob_not	Lymphoid	872	9.27856990849117	9398
+x_annlevel2_confident_z_six_blob_not	Airway epithelium	614	6.53330495850181	9398
+x_annlevel2_confident_z_six_blob_not	Fibroblast lineage	446	4.745690572462226	9398
+x_annlevel2_confident_z_six_blob_not	Blood vessels	378	4.0221323685890615	9398
+x_annlevel2_confident_z_six_blob_not	Mesothelium	160	1.7024898914662694	9398
+x_annlevel2_confident_z_six_blob_not	Lymphatic EC	81	0.861885507554799	9398
+x_annlevel2_confident_z_six_blob_not	Smooth muscle	22	0.23409236007661205	9398

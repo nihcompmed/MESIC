@@ -1,0 +1,28 @@
+{
+  "figure": "Figure 7",
+  "notebook": "figure_plotting/notebooks/figure7_hlca_unknown_transfer_composition.ipynb",
+  "step14_bridge_script": "pipeline/step14_hlca_unknown_transfer/scripts/export_figure7_hlca_unknown_transfer_composition.py",
+  "step14_plotting_wrapper": "pipeline/step14_hlca_unknown_transfer/plot_step14_transfer_figures.sh",
+  "output_png": "figure/Figure_7.png",
+  "output_tiff": "figure/Figure_7.tif",
+  "output_pdf": "figure/Figure_7.pdf",
+  "output_jpeg": "figure/Figure_7.jpg",
+  "manuscript_png_alias": "figure/fig_hlca_annlevel2_unknown_newp_transfer_composition_notitle.png",
+  "manuscript_tiff_alias": "figure/fig_hlca_annlevel2_unknown_newp_transfer_composition_notitle.tif",
+  "manuscript_pdf_alias": "figure/fig_hlca_annlevel2_unknown_newp_transfer_composition_notitle.pdf",
+  "manuscript_jpeg_alias": "figure/fig_hlca_annlevel2_unknown_newp_transfer_composition_notitle.jpg",
+  "source_inputs": [
+    "results/step14_hlca_unknown_transfer/comparison_newP_blob_vs_scanvi_annlevel2/annlevel2_unknown_x_scanvi_annlevel2_vs_newP_blob_transfer_joined.tsv.gz",
+    "results/step14_hlca_unknown_transfer/reference/reference_labels_newP_corefiltered_consensus95_and_annlevel2.tsv"
+  ],
+  "upstream_reference_source": [
+    "results/step12_hlca_leiden_consensus/consensus/final_labels/final_consensus_labels_threshold_0p95.tsv",
+    "external_artifacts/hlca_banovich_kropski/banovich_hlca_log_normalized_X_matched_genes_with_annlevels_csr.npz"
+  ],
+  "plotting_inputs": [
+    "figure_plotting/data/figure7_hlca_unknown_transfer_composition_segments.tsv",
+    "figure_plotting/data/figure7_hlca_unknown_transfer_composition_exact_segments.tsv",
+    "figure_plotting/data/figure7_hlca_unknown_transfer_l2_reference_composition.tsv"
+  ],
+  "notes": "The Step14 bridge derives the notebook tables from Step14 outputs and does not read Step15 manuscript-support files. The exact and plotted segment tables are currently identical because no small-segment collapsing is applied. Historical newP/z_blob names in paths and columns refer to MESIC Z-space and Step12 final Leiden clusters."
+}

@@ -1,0 +1,59 @@
+{
+  "figure": "Figure 5",
+  "output_png": "figure/Figure_5.png",
+  "output_tiff": "figure/Figure_5.tif",
+  "output_pdf": "figure/Figure_5.pdf",
+  "output_jpeg": "figure/Figure_5.jpg",
+  "manuscript_png_alias": "figure/fig_hlca_newp_z_umap_consensus_spectral_annlevel2_heatmap_four_panel_2x2_experiment.png",
+  "manuscript_tiff_alias": "figure/fig_hlca_newp_z_umap_consensus_spectral_annlevel2_heatmap_four_panel_2x2_experiment.tif",
+  "manuscript_pdf_alias": "figure/fig_hlca_newp_z_umap_consensus_spectral_annlevel2_heatmap_four_panel_2x2_experiment.pdf",
+  "manuscript_jpeg_alias": "figure/fig_hlca_newp_z_umap_consensus_spectral_annlevel2_heatmap_four_panel_2x2_experiment.jpg",
+  "step12_bridge_script": "figure_plotting/scripts/figure5_hlca_umap_inputs_from_step12.py",
+  "step12_input": "results/step12_hlca_leiden_consensus/consensus/final_labels/final_consensus_labels_threshold_0p95.tsv",
+  "non_step12_plotting_support": [
+    "figure_plotting/data/figure5_hlca_umap_points.tsv.gz",
+    "figure_plotting/data/figure5_hlca_ann_level_2_color_key.tsv"
+  ],
+  "plotting_inputs": [
+    "figure_plotting/data/figure5_hlca_umap_points.tsv.gz",
+    "figure_plotting/data/figure5_hlca_umap_category_counts.tsv",
+    "figure_plotting/data/figure5_hlca_umap_panel_d_counts.tsv",
+    "figure_plotting/data/figure5_hlca_ann_level_2_color_key.tsv"
+  ],
+  "step12_fed_panels": [
+    "Panel A Leiden consensus labels",
+    "Panel D Leiden cluster axis and counts"
+  ],
+  "non_step12_panel_inputs": [
+    "UMAP coordinates used by panels A-C",
+    "Panel B spectral labels, optionally validated from the auxiliary Biowulf spectral-consensus final-label TSV",
+    "Panel C HLCA level-2 labels",
+    "Panel D HLCA level-2 axis"
+  ],
+  "label_mapping": {
+    "C1": "L1",
+    "C2": "L2",
+    "C3": "L3",
+    "C4": "L4",
+    "C5": "L5",
+    "C6": "L6",
+    "uncertain": "uncertain"
+  },
+  "spectral_provenance_bridge": {
+    "historical_runtime": "Biowulf genespar_jaxgpu spectral provenance audit captured on 2026-09-04T01:23:17-04:00 on cn0031; Python 3.10.20, numpy 2.2.6, pandas 2.3.3, scipy 1.15.2, scikit-learn 1.7.2, matplotlib 3.10.9.",
+    "historical_tasks": [
+      "Biowulf Task006 spectral precompute from the Step11/Leiden KNN cache for n_neighbors 30 and 40",
+      "Biowulf Task008 spectral k=6 assignment sweep with seeds 1..1000 for each neighbor setting",
+      "Biowulf Task009 pairwise ARI and medoid-aligned consensus labels"
+    ],
+    "source_label_file": "results/step12_hlca_spectral_consensus/consensus/final_labels/final_consensus_labels__spectral_nn30_k06_exact6__threshold_0p95.tsv",
+    "source_label_sha256": "8a86bff0f56e5a283c04bbe0e8c74e483225c85bb4c5694bd910992ee57c03ce",
+    "selection": "Figure 5 panel B uses the nn=30, k=6, exact-six-cluster, threshold-0.95 spectral consensus.",
+    "alignment_to_step12": "Raw spectral C labels are aligned to Step12 Leiden C labels by maximum overlap on confident cells; the local audit mapping was C1->C1, C2->C2, C3->C3, C4->C4, C5->C6, C6->C5.",
+    "figure5_column": "spectral_label",
+    "validation_status": "0 mismatches between Figure 5 spectral_label and aligned Biowulf Task009 nn30 threshold-0.95 labels in the local audit."
+  },
+  "row_alignment_contract": "The current Figure 5 points table has no stable cell ID. The bridge aligns Step12 final labels to points by row order and requires Step12 cell_index to be exactly 0..n-1.",
+  "n_cells": 121894,
+  "notes": "The notebook only redraws panels and legends. The Step12 bridge validates the existing Leiden labels and overlap-count heatmap without reading Step15. The same bridge can also validate panel B spectral labels from the auxiliary Biowulf spectral-consensus final-label TSV when that file is copied into the documented results path. UMAP coordinates and HLCA level-2 labels remain non-Step12 plotting support. Panel C and D use shortened display labels for publication-size layout; the input tables retain the full HLCA level-2 names."
+}

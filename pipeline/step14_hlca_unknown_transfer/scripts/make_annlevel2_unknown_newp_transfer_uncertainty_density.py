@@ -1,4 +1,17 @@
 #!/usr/bin/env python3
+"""Plot the Step14 uncertainty-density comparison.
+
+This Step14 plotting helper reads the joined Step14 comparison ledger produced
+by ``run_annlevel2_unknown_newp_local_transfer.py`` and writes a diagnostic
+two-dimensional density plot of scANVI ann_level_2 transfer uncertainty versus
+MESIC Z-space cluster-transfer uncertainty. It also writes compact summary and
+quadrant-count TSV files under ``results/step14_hlca_unknown_transfer/figures``.
+
+The script only renders/exports diagnostic figure support from already
+generated Step14 outputs. It does not build query/reference caches, rerun KNN
+transfer, or read Step15 manuscript-support files.
+"""
+
 from __future__ import annotations
 
 import os

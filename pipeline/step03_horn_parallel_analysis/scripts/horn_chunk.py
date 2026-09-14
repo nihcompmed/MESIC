@@ -1,4 +1,26 @@
 #!/usr/bin/env python
+"""Compute one Step03 Horn parallel-analysis chunk.
+
+Input is the uncentered Step02 PubMedBERT matrix:
+
+    results/step02_pubmedbert_embedding/
+    genespar_2026_summary_only_external_download_cleaned_n21788_pubmedbert_dense.npz
+
+The script reads the `embeddings` key by default, centers the matrix across
+genes, computes the real eigenvalue spectrum as squared singular values, and
+then computes null spectra from independently coordinate-permuted matrices.
+The Slurm array grid is controlled by `--chunk-id`, `--n-chunks`, and
+`--n-perm`; this chunk handles permutation IDs satisfying
+`perm_id % n_chunks == chunk_id`.
+
+For the historical run, `n_chunks=20`, `n_perm=200`, and `seed=2023`, giving
+10 null permutations per chunk. Output chunk NPZ files are written under:
+
+    results/step03_horn_parallel_analysis/chunks/
+
+Each chunk NPZ stores `real_eigs`, `null_eigs`, `perm_ids`, `genes`, and run
+metadata. The final `k` is selected later by `collect_horn.py`.
+"""
 from __future__ import annotations
 
 import argparse

@@ -28,7 +28,7 @@
       }
     },
     "step01_embedding_input_tsv": {
-      "path": "results/step01_ncbi_summary_texts/n21788_geneSPAR-2026-current-summary-only_no-alias-rescue_citations-kept_external-download-cleaned.tsv",
+      "path": "results/step01_ncbi_summary_pubmedbert_input/n21788_geneSPAR-2026-current-summary-only_no-alias-rescue_citations-kept_external-download-cleaned.tsv",
       "sha256": "65fc3b5b4a7158835d6a75c15f2f1b841668148393e90b06574cfc48034c854a",
       "n_genes": 21788,
       "note": "Generated locally by Step01 and ignored by Git."
@@ -69,8 +69,8 @@
   },
   "tracked_outputs": {
     "results/step06_component_core_genes/README.md": {
-      "sha256": "6148861ffa76b8b3bbad4334e72a6ec94f68b4d4e928b4b233a4a8a3ceecbb8d",
-      "bytes": 743
+      "sha256": "521f6182de556356792826e095cac1e2b59299275af78e5f6904ce9a5f4da265",
+      "bytes": 973
     },
     "results/step06_component_core_genes/selected_component_iterpr_gene_sets_simple.tsv": {
       "sha256": "04644a7b01b1fcbfeb1d5e0fb3bfa83b03ab876f92d2eeffc3ca809209d6e036",
@@ -92,6 +92,12 @@
       "bytes": 747755,
       "rows_including_header": 4413
     },
+    "results/step06_component_core_genes/selected_component_core_genes_wide.tsv": {
+      "sha256": "46114b2371dadde6604a1487fb5ce091418ab9b394d7fa8a817e429c4c88f121",
+      "bytes": 122649,
+      "rows_including_header": 1822,
+      "columns": 50
+    },
     "results/step06_component_core_genes/selected_component_core_genes_top20_preview.tsv": {
       "sha256": "2a693f60a909dd99d0b2f2b82e7257328c4b397da8cab242fb50de2e95d72fc7",
       "bytes": 136548,
@@ -103,8 +109,8 @@
       "rows": 21788
     },
     "results/step06_component_core_genes/step06_component_core_genes_metadata.json": {
-      "sha256": "6929e049053df3fc3c6c4c9cb04c7878d723b5c81f94b6aeb38b6b7331d8d500",
-      "bytes": 2495
+      "sha256": "afe653b1df707399379701f25c98a62fd4294cc86604432d29e23d504e75c271",
+      "bytes": 2589
     }
   },
   "generated_locally_not_tracked": {

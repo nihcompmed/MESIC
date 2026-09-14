@@ -1,8 +1,10 @@
 # Step05 Results
 
-This folder contains the selected MESIC basis and compact result tables.
+This is a local output directory. It may be empty in the repository release
+before Step05 is run. In a post-run working copy, it contains the selected
+MESIC basis and compact result tables generated from Step04.
 
-Tracked outputs:
+Generated outputs:
 
 ```text
 genespar_clean_pubmedbert_k50_selected_rosspca_basis.npz
@@ -13,14 +15,11 @@ selected_component_summary.tsv
 selected_lambda_sweep_metrics.json
 selected_lambda_sweep_metrics.tsv
 selected_metadata.json
-expected_outputs.json
-```
-
-Local generated outputs that are ignored by Git:
-
-```text
 k50_ls1_seed021_random_normalized_pubmedbert_ross_p.npz
 selected_time_v.txt
 ```
 
-The ignored exact-tag NPZ is a local duplicate of the tracked basis file.
+The exact-tag NPZ is a duplicate of the canonical basis file. The durable
+reviewer-facing contract for this step is documented in
+`pipeline/step05_selected_basis/README.md`; do not treat pre-existing files
+under `results/` as required shipped inputs.

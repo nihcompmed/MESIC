@@ -14,4 +14,6 @@ source pipeline/step02_pubmedbert_embedding/step02_env.sh
 "${PYTHON_BIN}" pipeline/step02_pubmedbert_embedding/scripts/check_step02_input.py \
   --input-tsv "${INPUT_TSV}" \
   --gene-column "${GENE_COLUMN}" \
-  --text-column "${TEXT_COLUMN}"
+  --text-column "${TEXT_COLUMN}" \
+  --expected-rows "${EXPECTED_INPUT_ROWS}" \
+  --expected-sha256 "${EXPECTED_INPUT_SHA256}"

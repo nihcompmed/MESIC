@@ -33,7 +33,7 @@ class FitResult:
     """Output of the core ROSS-Proj fit."""
     mean: np.ndarray                  # (p,)   X_mean (per-feature)
     W: np.ndarray                     # (k, p) loadings (= components_)
-    Z: np.ndarray                     # (n, k) scores  (= (X - mean) @ Wᵀ)
+    Z: np.ndarray                     # (n, k) coordinates (= (X - mean) @ Wᵀ)
     n_components: int
     lambda_score: float
     lambda_ortho: float
@@ -43,13 +43,13 @@ class FitResult:
 
 @dataclass
 class PruneResult:
-    """Output of cosine-preserving pruning of the scores + reporting."""
-    theta_deg: float                  # operating-point angle used for the pruned scores
-    sparsity: float                   # overall fraction of zeroed scores at theta
+    """Output of cosine-preserving pruning of coordinates + reporting."""
+    theta_deg: float                  # operating-point angle used for the pruned coordinates
+    sparsity: float                   # overall fraction of zeroed coordinates at theta
     var_explained: float              # joint VE at theta (1 - ‖X_c - Z_p Wᵀ‖²/‖X_c‖²)
     ve_subspace: float                # VE at θ=0 (the k-subspace ceiling)
-    Z_pruned: np.ndarray              # (n, k) scores pruned at theta
-    participation_ratio: np.ndarray   # (k,) per-component PR on the DENSE scores
+    Z_pruned: np.ndarray              # (n, k) coordinates pruned at theta
+    participation_ratio: np.ndarray   # (k,) per-component PR on dense coordinates
     pareto: List[dict]                # full (sparsity, VE) sweep
     operating_point: dict             # dθ/ds-selected point
     elbow: dict                       # distance-to-chord elbow point

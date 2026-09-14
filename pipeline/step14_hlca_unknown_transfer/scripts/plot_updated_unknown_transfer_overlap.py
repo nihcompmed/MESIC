@@ -1,4 +1,16 @@
 #!/usr/bin/env python3
+"""Plot a legacy optional Step14 confidence-overlap comparison.
+
+This optional helper compares Step14 ann_level_2 confidence categories with a
+locally generated level-1 diagnostic table when that optional table is present.
+It writes a stacked-count figure and compact TSV under
+``results/step14_hlca_unknown_transfer/figures``.
+
+This script is not part of the primary Step14 transfer contract or the Figure 7
+notebook bridge. It only renders an optional local diagnostic from generated
+Step14 outputs and does not read Step15 manuscript-support files.
+"""
+
 from __future__ import annotations
 
 import os

@@ -1,0 +1,23 @@
+{
+  "step": "step00_ncbi_summary_sources",
+  "phase": "gene_universe",
+  "source": "GenePT-released NCBI_summary_of_genes.json",
+  "input_json": "supplemental_data/ncbi_summary_pubmedbert_input/data/00_genept_released_ncbi_summary_snapshot_n33703.json.gz",
+  "input_file_sha256": "e45b08aa64e8039635267c93e9f5a8be48da64b19547f92d575256cce3d037d8",
+  "input_json_sha256": "3db721b7cfbc35795428c6a7ab4e8a9c59fb5f5ccb8c64af50dd3c97c2d4de2e",
+  "n_gene_symbols": 33703,
+  "n_symbols_with_summary_beyond_gene_symbol": 20593,
+  "n_symbol_only_or_empty_text": 13110,
+  "n_empty_values": 0,
+  "symbol_order": "preserved from JSON insertion order",
+  "output_checksums": {
+    "symbols_txt_sha256": "2ef632c48693ea4f81379c14cb937fff5c951857cf34bfa428cbf0998058794a",
+    "symbols_tsv_sha256": "0ec917622a088b869ad9edb847b30fdc2d7001d42ab045311cad83bacb4f34fb"
+  },
+  "outputs": {
+    "symbols_txt": "results/step00_ncbi_summary_sources/gene_universe_n33703_symbols.txt",
+    "symbols_tsv": "results/step00_ncbi_summary_sources/gene_universe_n33703_symbols.tsv",
+    "metadata_json": "results/step00_ncbi_summary_sources/step00_gene_universe_metadata.json",
+    "checksums_txt": "results/step00_ncbi_summary_sources/step00_gene_universe_checksums.sha256"
+  }
+}

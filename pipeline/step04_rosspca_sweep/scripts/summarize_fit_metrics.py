@@ -1,4 +1,29 @@
 #!/usr/bin/env python
+"""Summarize one Step04 fit into selection metrics.
+
+Input is one generated fit directory containing a RossPCA/sparse-projection or
+ordinary PCA NPZ. The script reads coordinate matrix `Z` if present, otherwise
+`P`, and reads loading matrix `W`.
+
+For each component it computes:
+
+* one-time participation ratio of the full component-coordinate vector;
+* rounded one-time PR core size;
+* fixed-point PR core size after sorting squared coordinates;
+* retained squared-coordinate fraction in that fixed-point core;
+* fixed-point iteration diagnostics.
+
+Across components it writes median/mean/min/max/quartile summaries and
+row-normalized `W` orthogonality diagnostics. Outputs are:
+
+    lambda_sweep_metrics.json
+    lambda_sweep_metrics.tsv
+    component_summary.tsv
+
+These files are generated per fit under `results/step04_rosspca_sweep/fits/`
+or `results/step04_rosspca_sweep/pca_baseline/`; `collect_ross_sweep.py`
+combines them into generated Step04 summary tables.
+"""
 from __future__ import annotations
 
 import argparse

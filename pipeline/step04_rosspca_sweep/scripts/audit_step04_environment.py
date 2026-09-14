@@ -1,4 +1,16 @@
 #!/usr/bin/env python
+"""Record the local Python/JAX environment used for Step04.
+
+The Step04 submit wrapper runs this before submitting the RossPCA sweep. It
+does not fit models or validate scientific outputs. It records the Python
+executable/version, platform, selected package versions, JAX backend, and JAX
+devices to:
+
+    results/step04_rosspca_sweep/step04_environment_audit.json
+
+That JSON is generated local metadata and is ignored by Git unless a specific
+release package decides to preserve one final environment audit.
+"""
 from __future__ import annotations
 
 import importlib.metadata as metadata

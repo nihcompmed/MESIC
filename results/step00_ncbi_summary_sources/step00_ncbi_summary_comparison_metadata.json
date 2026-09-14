@@ -1,0 +1,28 @@
+{
+  "step": "step00_ncbi_summary_sources",
+  "phase": "frozen_july2026_summary_comparison",
+  "purpose": "Rebuild the frozen GenePT-vs-2026 NCBI summary comparison table consumed by Step01.",
+  "source_archived_comparison_tsv": "supplemental_data/ncbi_summary_pubmedbert_input/data/01_july2026_genept_vs_ncbi_gene_summary_snapshot_n33703.tsv.gz",
+  "source_archived_comparison_tsv_sha256": "04403644023f10b671f70a62136fbdb308eb4552af7fc80cb23b4a893fbb9078",
+  "frozen_output_gzip": "results/step00_ncbi_summary_sources/gene_summary_comparison_genePT_vs_geneSPAR_2026_cleaned_for_embedding.tsv.gz",
+  "frozen_output_gzip_sha256": "772d3143a2f7cc333c2bf9bcbd7a850055cbd3d665b9d70cd2cdacf2533f579f",
+  "frozen_output_uncompressed_sha256": "3e8b4a38da1b9a99c1004faf1fd21a48f7933afb25dde3a98985065bf59d908f",
+  "counts": {
+    "n_genes": 33703,
+    "n_genePT_collected_has_summary": 20593,
+    "n_geneSPAR_collected_2026_has_summary": 21788,
+    "n_both_have_summary": 20391,
+    "n_genePT_only_has_summary": 202,
+    "n_geneSPAR_2026_only_has_summary": 1397,
+    "n_neither_has_summary": 11713,
+    "n_cleaned_summary_equal": 26742,
+    "n_cleaned_summary_different": 6961
+  },
+  "cleaning_rules": [
+    "Remove leading 'Gene Symbol <gene>' prefix from released and current summary text.",
+    "Remove trailing 'Gene page Transcripts and proteins table' boilerplate.",
+    "Remove terminal bracketed provider/source/date suffixes only when they occur at the end of the summary.",
+    "Do not remove PubMed citation parentheticals or non-terminal provider/source text."
+  ],
+  "deterministic_scope": "This step rebuilds the archived Step01 frozen comparison artifact from the archived July 2026 comparison snapshot. It does not redownload live NCBI Gene pages."
+}

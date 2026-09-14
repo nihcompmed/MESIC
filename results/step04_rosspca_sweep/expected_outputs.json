@@ -113,9 +113,21 @@
       "bytes": 3032945,
       "rows_including_header": 20201
     },
-    "results/step04_rosspca_sweep/figures/fig_k50_lambda_sweep_energy_size.png": {
-      "sha256": "a810054bc07b4a4dc8522743bf49312d5d662e348e950c246502995b850c9e36",
-      "bytes": 786597
+    "results/step04_rosspca_sweep/figures/Figure_S1.png": {
+      "sha256": "7a17b4df893b0a4c5376bab3cee141ff12711be38454d8f0c3e7760affe62665",
+      "bytes": 280859
+    },
+    "results/step04_rosspca_sweep/figures/Figure_S1.jpg": {
+      "sha256": "8f230b953f0ccd026cee70dddc0211b493d612b9b8d32e41f2fb53bc8f01b236",
+      "bytes": 290853
+    },
+    "results/step04_rosspca_sweep/figures/Figure_S1.tif": {
+      "sha256": "23295886c029e953a36929992274224ef5e29e12a35f70503192e5a6b5871693",
+      "bytes": 339122
+    },
+    "results/step04_rosspca_sweep/figures/Figure_S1.pdf": {
+      "sha256": "e31ef9dc237bd53a6062090e938b294bd14b9d3ea35446436ad667d74ad635a4",
+      "bytes": 39614
     }
   },
   "generated_locally_not_tracked": {

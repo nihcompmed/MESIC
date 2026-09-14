@@ -1,4 +1,20 @@
 #!/usr/bin/env python
+"""Select Step12e exact-k Leiden runs for final consensus.
+
+Inputs:
+    The Step12b sweep catalog and final-selection variables from
+    ``step12_env.sh``: ``LEIDEN_FINAL_N_NEIGHBORS``,
+    ``LEIDEN_FINAL_RESOLUTION``, and ``LEIDEN_FINAL_K``.
+
+Outputs:
+    ``consensus_settings.tsv`` plus the ignored ``consensus_runs.tsv`` listing
+    the exact-k partition NPZ files used by the final consensus job.
+
+Role:
+    Generating preparation script. It selects completed sweep partitions but
+    does not compute pairwise ARI or final labels.
+"""
+
 from __future__ import annotations
 
 import os
@@ -31,7 +47,7 @@ def main() -> None:
     if runs.empty:
         raise SystemExit("No Leiden exact-K runs selected.")
 
-    missing_paths = [p for p in runs["partition_npz"].astype(str).head(10) if not Path(p).exists()]
+    missing_paths = [p for p in runs["partition_npz"].astype(str) if not Path(p).exists()]
     if missing_paths:
         raise SystemExit(f"Partition path missing on this filesystem: {missing_paths[0]}")
 

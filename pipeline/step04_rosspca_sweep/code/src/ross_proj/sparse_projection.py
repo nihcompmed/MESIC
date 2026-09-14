@@ -1,4 +1,32 @@
 # ross_pca/sparse_pca.py
+"""Core sparse-projection PCA estimator used by Step04 RossPCA fits.
+
+Naming note: `ross`, `RossPCA`, `rosspca`, and `ross_proj`/`ROSS-Proj` are
+repository aliases for the same Step04 sparse-projection PCA implementation;
+they do not denote separate methods in the MESIC pipeline. The manuscript
+describes this estimator generically as a sparse PCA-like method because the
+standalone ROSS-PCA method manuscript was under review at the time of
+submission.
+
+Step04 calls this module through `ross_proj.fit.fit_projection`. The estimator
+accepts the uncentered Step02 PubMedBERT matrix, computes and stores the
+feature mean internally, and optimizes a centered reconstruction objective with
+a smooth component-coordinate sparsity penalty and an orthogonality penalty on
+the loading directions.
+
+For the MESIC Step04 sweep, wrapper scripts use:
+
+    n_components = 50
+    lambda_score = 0.01, 0.1, 0.5, or 1.0
+    lambda_ortho = 0.1
+    init = random_normalized or pca
+    total_steps = 5000
+    subsample_fraction = 0.05
+
+The fitted object provides `mean_`, `components_`/`W`, and transformed
+coordinates `Z`. The Step04 wrapper writes those arrays to each per-fit
+`pubmedbert_ross_p.npz` file.
+"""
 import jax
 import jax.numpy as jnp
 import optax
@@ -491,23 +519,24 @@ def compute_pca_recon_loss(pca_components, input_matrix, global_mean,
 # -----------------------------------------------------------------------------
 
 class SparseProjectionPCA(BaseEstimator, TransformerMixin):
-    """Sparse-projection PCA: a smooth penalty that sparsifies the *scores*.
+    """Sparse-projection PCA with a smooth penalty on component coordinates.
 
-    A sibling of ROSS-PCA (SmoothSparsePCA). The reconstruction stays centered
-    PCA — minimizing ‖X_c − X_c W Wᵀ‖² with orthonormal W maximizes captured
-    variance — but a smooth log penalty is added on the projections
-    Z = X_c·W so that each component's scores are sparse (each factor active
-    for only a few samples). The aim is interpretability: component j ↔ a small
-    set of high-scoring samples.
+    In the MESIC manuscript this estimator is described generically as a
+    sparse PCA-like method. In the codebase, this same implementation is called
+    RossPCA, rosspca, ROSS-Proj, or `ross_proj` because the smooth sparsity
+    penalty is applied to the projections Z = X_c W. The reconstruction stays
+    centered PCA - minimizing ||X_c - X_c W W.T||^2 with orthonormal W
+    maximizes captured variance - but a smooth log penalty is added on Z so
+    that each component is concentrated on a small set of rows.
 
-    The score penalty mirrors the W penalty's dimensionless construction:
+    The coordinate penalty mirrors the W penalty's dimensionless construction:
     log(1 + Z̃²/ε_z²) on column-normalized Z̃ (unit-L2 columns over the batch,
     so scale-free), averaged over entries (size-free), with ε_z Otsu-adaptive
     floored at 1/√b, and ×pca_recon_loss for commensurability.
 
     Orthogonality on W is retained as the identifiability anchor: with
     orthonormal W, reconstruction depends only on the subspace W Wᵀ, so
-    sparsifying Z is a rotation of the basis within the principal subspace —
+    concentrating Z is a rotation of the basis within the principal subspace —
     nearly free in reconstruction. W-sparsity (lambda_sparsity) defaults to 0;
     lambda_score is the primary knob.
 

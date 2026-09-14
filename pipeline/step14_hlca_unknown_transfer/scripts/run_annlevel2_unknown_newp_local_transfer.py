@@ -1,4 +1,30 @@
 #!/usr/bin/env python3
+"""Project full-HLCA Unknown query cells into Step09 MESIC Z and transfer labels.
+
+This script is Step14d. It consumes the Step14a query metadata cache, the
+versioned full HLCA H5AD, the Step09 Banovich/Kropski 49-axis MESIC projection
+NPZ, the Step09-prepared HLCA annotation CSR NPZ, and the Step12 final 0.95
+Leiden-label table.
+
+Processing:
+
+1. project the full-HLCA ``ann_level_2 == Unknown`` query rows into the same
+   49 retained MESIC axes as the Step09 Banovich/Kropski reference;
+2. standardize query Z values with the Step09 reference mean and standard
+   deviation;
+3. build reference labels combining Step12 final clusters and HLCA
+   ``ann_level_2`` annotations;
+4. run Euclidean 50-nearest-neighbor voting in MESIC Z space for Step12 cluster
+   labels and separately for HLCA ``ann_level_2`` labels;
+5. join the MESIC cluster transfer to the Step14c scANVI ann_level_2 transfer
+   for the confidence-category comparison.
+
+The historical internal filenames use ``newP`` and ``z_blob``. In the current
+public terminology these refer to the Step09 MESIC Z representation and Step12
+final Leiden clusters. This script generates Step14 outputs; it does not read
+Step15 manuscript-support files.
+"""
+
 from __future__ import annotations
 
 import argparse
@@ -64,14 +90,23 @@ def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(
         description="Project HLCA ann_level_2 Unknown cells into the newP corefiltered Z49 space and run kNN transfers."
     )
-    p.add_argument("--query-metadata-tsv", default=str(DEFAULT_QUERY_METADATA))
-    p.add_argument("--full-h5ad", default=str(DEFAULT_FULL_H5AD))
-    p.add_argument("--reference-npz", default=str(DEFAULT_REFERENCE_NPZ))
-    p.add_argument("--reference-obs-tsv", default=None)
-    p.add_argument("--reference-annlevels-csr-npz", default=str(DEFAULT_REFERENCE_ANNLEVELS_CSR))
-    p.add_argument("--blob-labels-tsv", default=str(DEFAULT_BLOB_LABELS))
-    p.add_argument("--scanvi-annlevel2-assignments", default=str(DEFAULT_SCANVI_ANN2))
-    p.add_argument("--outdir", default=str(DEFAULT_OUTDIR))
+    p.add_argument("--query-metadata-tsv", default=os.environ.get("QUERY_METADATA_TSV", str(DEFAULT_QUERY_METADATA)))
+    p.add_argument("--full-h5ad", default=os.environ.get("HLCA_FULL_H5AD", str(DEFAULT_FULL_H5AD)))
+    p.add_argument(
+        "--reference-npz",
+        default=os.environ.get("STEP09_HLCA_REFERENCE_NPZ", os.environ.get("REFERENCE_NPZ", str(DEFAULT_REFERENCE_NPZ))),
+    )
+    p.add_argument("--reference-obs-tsv", default=os.environ.get("REFERENCE_OBS_TSV"))
+    p.add_argument(
+        "--reference-annlevels-csr-npz",
+        default=os.environ.get("HLCA_BANOVICH_CSR_NPZ", str(DEFAULT_REFERENCE_ANNLEVELS_CSR)),
+    )
+    p.add_argument("--blob-labels-tsv", default=os.environ.get("STEP12_FINAL_LABELS_TSV", str(DEFAULT_BLOB_LABELS)))
+    p.add_argument(
+        "--scanvi-annlevel2-assignments",
+        default=os.environ.get("SCANVI_ANNLEVEL2_ASSIGNMENTS", str(DEFAULT_SCANVI_ANN2)),
+    )
+    p.add_argument("--outdir", default=os.environ.get("STEP14_OUTDIR", str(DEFAULT_OUTDIR)))
     p.add_argument("--label-col", default="ann_level_2")
     p.add_argument("--unknown-value", default="Unknown")
     p.add_argument("--chunk-query-cells", type=int, default=int(os.environ.get("CHUNK_QUERY_CELLS", "1000")))
@@ -181,12 +216,67 @@ def resolve_path(path_text: str) -> Path:
     raise FileNotFoundError(path_text)
 
 
+def expected_projection_summary(args: argparse.Namespace) -> dict[str, object]:
+    return {
+        "query_metadata_tsv": display_path(Path(args.query_metadata_tsv)),
+        "full_h5ad": display_path(Path(args.full_h5ad)),
+        "reference_npz": display_path(Path(args.reference_npz)),
+    }
+
+
+def validate_existing_projection_cache(
+    *,
+    summary_path: Path,
+    query_npz: Path,
+    matched_genes_tsv: Path,
+    args: argparse.Namespace,
+) -> dict:
+    summary = json.loads(summary_path.read_text())
+    expected = expected_projection_summary(args)
+    mismatches = {
+        key: {"expected": value, "observed": summary.get(key)}
+        for key, value in expected.items()
+        if summary.get(key) != value
+    }
+    if mismatches:
+        raise RuntimeError(
+            "Existing Step14 MESIC query projection cache does not match requested inputs. "
+            f"Use --force-project to rebuild. Mismatches: {mismatches}"
+        )
+    if not matched_genes_tsv.exists() or matched_genes_tsv.stat().st_size == 0:
+        raise RuntimeError(f"Existing projection summary is present but matched-gene TSV is missing: {matched_genes_tsv}")
+    with np.load(query_npz, allow_pickle=False) as zf:
+        required = {"Z_raw", "X_leiden", "cell_ids", "row_indices_in_full_hlca"}
+        missing = required.difference(zf.files)
+        if missing:
+            raise RuntimeError(f"Existing Step14 MESIC query projection NPZ is missing keys: {sorted(missing)}")
+        x_shape = tuple(np.asarray(zf["X_leiden"]).shape)
+        n_cell_ids = int(np.asarray(zf["cell_ids"]).shape[0])
+    if "n_query_cells" in summary and int(summary["n_query_cells"]) != x_shape[0]:
+        raise RuntimeError(
+            f"Projection summary n_query_cells={summary['n_query_cells']}, but query NPZ has {x_shape[0]:,} rows."
+        )
+    if "n_features" in summary and int(summary["n_features"]) != x_shape[1]:
+        raise RuntimeError(
+            f"Projection summary n_features={summary['n_features']}, but query NPZ has {x_shape[1]:,} columns."
+        )
+    if n_cell_ids != x_shape[0]:
+        raise RuntimeError(f"Projection NPZ cell_ids length {n_cell_ids:,} != X_leiden rows {x_shape[0]:,}")
+    return summary
+
+
 def project_query_if_needed(args: argparse.Namespace, outdir: Path) -> tuple[Path, dict]:
     query_npz = outdir / "query_cache/hlca_annlevel2_unknown_newP_corefiltered_z49.npz"
     summary_path = outdir / "query_cache/projection_summary.json"
     matched_path = outdir / "query_cache/matched_genes_annlevel2_unknown_hlca_to_newP_corefiltered.tsv"
     if query_npz.exists() and summary_path.exists() and not args.force_project:
-        return query_npz, json.loads(summary_path.read_text())
+        summary = validate_existing_projection_cache(
+            summary_path=summary_path,
+            query_npz=query_npz,
+            matched_genes_tsv=matched_path,
+            args=args,
+        )
+        return query_npz, summary
 
     started = time.time()
     query_npz.parent.mkdir(parents=True, exist_ok=True)

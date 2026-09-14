@@ -1,4 +1,19 @@
 #!/usr/bin/env python
+"""Run one Step12a Leiden-sweep bundle from the generated parameter grid.
+
+Inputs:
+    A slice of ``leiden_sweep_grid.tsv`` plus Step11 igraph edge-cache NPZ
+    files referenced in the grid. Runtime options come from ``step12_env.sh``.
+
+Outputs:
+    For each run, this script generates a partition NPZ, cluster-count TSV, and
+    metadata JSON under the Step12 sweep directory. It also writes a bundle
+    summary TSV. Existing complete outputs are reused unless ``FORCE_RERUN=1``.
+
+Role:
+    Heavy generating script for the 100,000-run Leiden robustness sweep.
+"""
+
 from __future__ import annotations
 
 import argparse
@@ -12,6 +27,8 @@ import igraph as ig
 import leidenalg
 import numpy as np
 import pandas as pd
+
+from runtime_provenance import package_versions, threading_report
 
 
 def parse_args() -> argparse.Namespace:
@@ -76,6 +93,93 @@ def write_partition_tsv(path: Path, row_index: np.ndarray, cell_ids: np.ndarray,
     df.to_csv(path, sep="\t", index=False)
 
 
+def scalar_int_from_npz(zf: np.lib.npyio.NpzFile, key: str) -> int:
+    return int(np.asarray(zf[key]).reshape(-1)[0])
+
+
+def scalar_float_from_npz(zf: np.lib.npyio.NpzFile, key: str) -> float:
+    return float(np.asarray(zf[key]).reshape(-1)[0])
+
+
+def scalar_str_from_npz(zf: np.lib.npyio.NpzFile, key: str) -> str:
+    return str(np.asarray(zf[key]).reshape(-1)[0])
+
+
+def validate_existing_run(
+    row: pd.Series,
+    partition_npz: Path,
+    metadata_path: Path,
+    counts_path: Path,
+    partition_tsv: Path,
+) -> dict | None:
+    required_files = [partition_npz, metadata_path, counts_path]
+    if os.environ.get("WRITE_PARTITION_TSV", "0") == "1":
+        required_files.append(partition_tsv)
+    missing = [path for path in required_files if not path.exists() or path.stat().st_size == 0]
+    if missing:
+        print(f"[rerun_incomplete] {row.run_id} missing {missing[0]}", flush=True)
+        return None
+
+    with np.load(partition_npz, allow_pickle=True) as zf:
+        required_arrays = {"labels", "cell_ids", "row_index_in_full_z", "run_id", "resolution", "seed", "n_neighbors"}
+        missing_arrays = sorted(required_arrays.difference(zf.files))
+        if missing_arrays:
+            print(f"[rerun_incomplete] {partition_npz} missing arrays {missing_arrays}", flush=True)
+            return None
+        observed = {
+            "run_id": scalar_str_from_npz(zf, "run_id"),
+            "resolution": scalar_float_from_npz(zf, "resolution"),
+            "seed": scalar_int_from_npz(zf, "seed"),
+            "n_neighbors": scalar_int_from_npz(zf, "n_neighbors"),
+        }
+
+    metadata = json.loads(metadata_path.read_text())
+    expected = {
+        "run_id": str(row.run_id),
+        "method": "leiden",
+        "algorithm": "leidenalg.RBConfigurationVertexPartition",
+        "resolution": float(row.resolution),
+        "seed": int(row.seed),
+        "n_neighbors": int(row.n_neighbors),
+        "graph_npz": str(row.graph_npz),
+    }
+    for key, expected_value in expected.items():
+        if key == "resolution":
+            if abs(float(metadata.get(key)) - expected_value) > 1e-12 or abs(observed[key] - expected_value) > 1e-12:
+                raise SystemExit(f"Existing {row.run_id} has mismatched resolution")
+            continue
+        if metadata.get(key) != expected_value:
+            raise SystemExit(
+                f"Existing metadata for {row.run_id} has {key}={metadata.get(key)!r}, "
+                f"expected {expected_value!r}"
+            )
+        if key in observed and observed[key] != expected_value:
+            raise SystemExit(
+                f"Existing partition NPZ for {row.run_id} has {key}={observed[key]!r}, "
+                f"expected {expected_value!r}"
+            )
+    for provenance_key in ["threading", "package_versions"]:
+        if provenance_key not in metadata:
+            print(f"[warn_existing_without_provenance] {metadata_path} lacks {provenance_key}", flush=True)
+
+    counts = pd.read_csv(counts_path, sep="\t")
+    required_count_cols = {"run_id", "method", "resolution", "seed", "n_neighbors", "cluster", "n_cells", "fraction"}
+    missing_count_cols = sorted(required_count_cols.difference(counts.columns))
+    if missing_count_cols:
+        print(f"[rerun_incomplete] {counts_path} missing columns {missing_count_cols}", flush=True)
+        return None
+    if int(counts["n_cells"].sum()) != int(metadata["n_cells"]):
+        raise SystemExit(f"Existing cluster counts for {row.run_id} do not sum to n_cells")
+    return {
+        "run_id": str(row.run_id),
+        "status": "skipped_existing",
+        "partition_npz": str(partition_npz),
+        "metadata_json": str(metadata_path),
+        "cluster_counts_tsv": str(counts_path),
+        **metadata,
+    }
+
+
 def run_one(row: pd.Series, graph_cache: dict[str, dict]) -> dict:
     run_id = str(row.run_id)
     partition_npz = Path(os.environ["PARTITION_NPZ_DIR"]) / f"{run_id}.npz"
@@ -84,7 +188,9 @@ def run_one(row: pd.Series, graph_cache: dict[str, dict]) -> dict:
     partition_tsv = Path(os.environ["PARTITION_TSV_DIR"]) / f"{run_id}.tsv"
 
     if os.environ.get("FORCE_RERUN", "0") != "1" and partition_npz.exists() and partition_npz.stat().st_size > 0:
-        return {"run_id": run_id, "status": "skipped_existing", "partition_npz": str(partition_npz)}
+        existing = validate_existing_run(row, partition_npz, metadata_path, counts_path, partition_tsv)
+        if existing is not None:
+            return existing
 
     graph_path = str(row.graph_npz)
     if graph_path not in graph_cache:
@@ -152,6 +258,8 @@ def run_one(row: pd.Series, graph_cache: dict[str, dict]) -> dict:
         "graph_npz": graph_path,
         "graph_metadata_json": graph_data["metadata_json"],
         "hostname": platform.node(),
+        "threading": threading_report("step12a_leiden_sweep"),
+        "package_versions": package_versions(["numpy", "pandas", "igraph", "leidenalg"]),
         "partition_npz": str(partition_npz),
         "partition_tsv": str(partition_tsv) if os.environ.get("WRITE_PARTITION_TSV", "0") == "1" else "",
         "cluster_counts_tsv": str(counts_path),

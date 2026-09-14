@@ -1,4 +1,21 @@
 #!/usr/bin/env python
+"""Validate the Step03 Horn selected-dimension record.
+
+This is a file-contract check, not a rerun of Horn analysis. It reads the
+Step03 JSON and TSV summaries, checks that they agree, and verifies the
+expected historical decision values:
+
+    k = 50
+    d80 = 43
+    d90 = 99
+    n_perm = 200
+    percentile = 95
+
+With `--require-npz`, it also checks that the generated local summary NPZ is
+present and has permutation IDs exactly `0..n_perm-1`. The summary NPZ is not
+the downstream decision record; it is a generated array artifact used to audit
+the spectra behind the generated JSON/TSV decision.
+"""
 from __future__ import annotations
 
 import argparse

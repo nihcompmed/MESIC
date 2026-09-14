@@ -1,4 +1,21 @@
 #!/usr/bin/env python3
+"""Plot the Step14 unknown-cell transfer composition panel.
+
+This Step14 plotting script reads the joined Step14 comparison ledger generated
+by ``run_annlevel2_unknown_newp_local_transfer.py`` and writes a two-panel
+composition plot under ``results/step14_hlca_unknown_transfer/figures/``.
+It also exports the same segment tables used by
+``figure_plotting/notebooks/figure7_hlca_unknown_transfer_composition.ipynb``.
+
+The L2 reference-composition note is derived from the Step14 reference-label
+table, which Step14d builds from the Step12 final 0.95 labels and Step09 HLCA
+annotation arrays. This script does not read Step15 manuscript-support files.
+
+Historical filenames and internal column names still contain ``newP`` and
+``z_blob``. In the current manuscript terminology those refer to the MESIC
+Z-space representation and Step12 final Leiden clusters.
+"""
+
 from __future__ import annotations
 
 import json
@@ -33,11 +50,17 @@ def display_path(path: Path | str) -> str:
 RESULT_ROOT = ROOT / "results/step14_hlca_unknown_transfer"
 COMPARE_DIR = RESULT_ROOT / "comparison_newP_blob_vs_scanvi_annlevel2"
 JOINED = COMPARE_DIR / "annlevel2_unknown_x_scanvi_annlevel2_vs_newP_blob_transfer_joined.tsv.gz"
-REFERENCE_COUNTS_TSV = (
-    ROOT
-    / "results/step15_manuscript_figures/figure_support"
-    / "nn40_r0p275_consensus95_by_ann_level_2_counts_full.tsv"
+REFERENCE_LABELS_TSV = (
+    RESULT_ROOT
+    / "reference"
+    / "reference_labels_newP_corefiltered_consensus95_and_annlevel2.tsv"
 )
+FIGURE_PLOTTING_DATA_DIR = ROOT / "figure_plotting" / "data"
+FIGURE7_SEGMENTS_TSV = FIGURE_PLOTTING_DATA_DIR / "figure7_hlca_unknown_transfer_composition_segments.tsv"
+FIGURE7_EXACT_SEGMENTS_TSV = (
+    FIGURE_PLOTTING_DATA_DIR / "figure7_hlca_unknown_transfer_composition_exact_segments.tsv"
+)
+FIGURE7_L2_REFERENCE_TSV = FIGURE_PLOTTING_DATA_DIR / "figure7_hlca_unknown_transfer_l2_reference_composition.tsv"
 
 OUTDIR = RESULT_ROOT / "figures/annlevel2_unknown_newp_transfer_composition"
 STEM = "fig_hlca_annlevel2_unknown_newp_transfer_composition_notitle"
@@ -189,23 +212,69 @@ def collapse_small_segments(counts: pd.DataFrame, subset_key: str) -> pd.DataFra
 
 
 def load_l2_reference_composition() -> list[dict[str, object]]:
-    counts = pd.read_csv(REFERENCE_COUNTS_TSV, sep="\t").set_index("leiden_final_label")
-    if L2_REFERENCE_CLUSTER not in counts.index:
-        raise ValueError(f"{L2_REFERENCE_CLUSTER} missing from {REFERENCE_COUNTS_TSV}")
-    row = counts.loc[L2_REFERENCE_CLUSTER].astype(float)
-    total = float(row.sum())
+    if not REFERENCE_LABELS_TSV.exists() or REFERENCE_LABELS_TSV.stat().st_size == 0:
+        raise FileNotFoundError(
+            "Missing Step14 reference labels used for the L2 composition note: "
+            f"{REFERENCE_LABELS_TSV}. Run "
+            "pipeline/step14_hlca_unknown_transfer/run_step14d_newp_transfer_and_compare.sh first."
+        )
+    reference = pd.read_csv(
+        REFERENCE_LABELS_TSV,
+        sep="\t",
+        usecols=["newp_leiden_final_label", "ann_level_2"],
+        dtype=str,
+    )
+    subset = reference[reference["newp_leiden_final_label"].eq(L2_REFERENCE_CLUSTER)].copy()
+    if subset.empty:
+        raise ValueError(f"{L2_REFERENCE_CLUSTER} missing from {REFERENCE_LABELS_TSV}")
+    total = int(len(subset))
     if total <= 0:
         return []
-    top = row[row > 0].sort_values(ascending=False).head(L2_REFERENCE_TOP_N)
+    top = (
+        subset["ann_level_2"]
+        .fillna("")
+        .astype(str)
+        .str.strip()
+        .loc[lambda values: values.ne("")]
+        .value_counts()
+        .head(L2_REFERENCE_TOP_N)
+    )
     return [
         {
             "label": str(label),
-            "count": int(count),
+            "count": float(count),
             "percent": float(count / total * 100.0),
-            "total": int(total),
+            "total": total,
         }
         for label, count in top.items()
     ]
+
+
+def write_figure7_notebook_inputs(
+    *,
+    exact: pd.DataFrame,
+    plotted: pd.DataFrame,
+    l2_reference: list[dict[str, object]],
+    stem: str,
+) -> None:
+    """Write the Figure 7 notebook input tables for the main composition panel."""
+    if stem != STEM:
+        return
+    FIGURE_PLOTTING_DATA_DIR.mkdir(parents=True, exist_ok=True)
+    plotted.to_csv(FIGURE7_SEGMENTS_TSV, sep="\t", index=False)
+    exact.to_csv(FIGURE7_EXACT_SEGMENTS_TSV, sep="\t", index=False)
+    pd.DataFrame(
+        [
+            {
+                "ann_level_2": row["label"],
+                "count": row["count"],
+                "total": row["total"],
+                "percent": row["percent"],
+            }
+            for row in l2_reference
+        ],
+        columns=["ann_level_2", "count", "total", "percent"],
+    ).to_csv(FIGURE7_L2_REFERENCE_TSV, sep="\t", index=False)
 
 
 def format_xtick_label(label: str, subset_key: str) -> str:
@@ -361,6 +430,7 @@ def plot_composition(
     plotted_path = OUTDIR / f"{stem}_plotted_segments.tsv"
     exact.to_csv(exact_path, sep="\t", index=False)
     plotted.to_csv(plotted_path, sep="\t", index=False)
+    write_figure7_notebook_inputs(exact=exact, plotted=plotted, l2_reference=l2_reference, stem=stem)
 
     fig, axes = plt.subplots(
         1,

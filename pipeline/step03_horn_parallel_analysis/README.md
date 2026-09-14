@@ -3,6 +3,10 @@
 Step03 selects the semantic dimension `k` used by the RossPCA sweep. It runs
 Horn parallel analysis on the cleaned PubMedBERT matrix `M` from Step02.
 
+The input `M` from Step02 is uncentered. Step03 centers it internally by
+subtracting the mean of each embedding dimension across genes before computing
+the real eigenvalue spectrum.
+
 ## Input
 
 Run Step02 first so this generated local file exists:
@@ -44,6 +48,15 @@ percentile = 95
 embedding_key = embeddings
 ```
 
+Parallelization grid:
+
+```text
+chunk_id = 0, 1, ..., 19
+perm_id assigned to a chunk when perm_id % 20 == chunk_id
+10 null permutations per chunk
+200 total null permutations
+```
+
 The crossing rule is zero-based:
 
 ```python
@@ -78,6 +91,23 @@ pipeline/step03_horn_parallel_analysis/jobs/horn_chunk_array.sbatch
 pipeline/step03_horn_parallel_analysis/jobs/collect_horn.sbatch
 ```
 
+The wrapper first validates the Step02 matrix contract with:
+
+```bash
+python pipeline/step02_pubmedbert_embedding/scripts/check_pubmedbert_m.py
+```
+
+Then it submits the Horn computation as a Slurm array and submits collection as
+a dependency:
+
+```bash
+sbatch --parsable --array=0-$((HORN_N_CHUNKS - 1)) \
+  pipeline/step03_horn_parallel_analysis/jobs/horn_chunk_array.sbatch
+
+sbatch --parsable --dependency=afterok:${horn_job} \
+  pipeline/step03_horn_parallel_analysis/jobs/collect_horn.sbatch
+```
+
 Important environment overrides:
 
 ```text
@@ -110,6 +140,9 @@ python pipeline/step03_horn_parallel_analysis/scripts/collect_horn.py
 python pipeline/step03_horn_parallel_analysis/scripts/check_horn_result.py --require-npz
 ```
 
+These commands do not change the Step02 matrix. They compute or validate the
+Horn spectra and the selected dimensionality record.
+
 ## Output
 
 Generated local output:
@@ -123,6 +156,23 @@ results/step03_horn_parallel_analysis/
   summary/pubmedbert_clean_n21788_horn_result.npz
 ```
 
-The JSON and TSV summary are small and should be kept in the GitHub upload
-because they document the exact `k=50` decision used downstream. Chunk files and
-the collected NPZ are generated outputs and are ignored by Git.
+The JSON and TSV summary are generated Step03 outputs. Step04 reads the JSON
+file as its generated upstream input. In a fresh checkout they do not exist
+until Step03 has been run.
+
+Generated decision summary:
+
+```text
+results/step03_horn_parallel_analysis/summary/pubmedbert_clean_n21788_horn_result.json
+results/step03_horn_parallel_analysis/summary/pubmedbert_clean_n21788_horn_result.tsv
+```
+
+Generated local array output shapes:
+
+```text
+each chunk real_eigs = 768
+each chunk null_eigs = 10 x 768
+collected null_eigs = 200 x 768
+collected null_percentile = 768
+collected null_mean = 768
+```

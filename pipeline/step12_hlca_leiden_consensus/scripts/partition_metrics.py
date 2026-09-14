@@ -1,3 +1,17 @@
+"""Partition-label utilities shared by Step12 exact ARI and consensus scripts.
+
+Inputs:
+    Dense or raw integer label arrays loaded from Step12 partition NPZ files.
+
+Outputs:
+    Helper return values for dense relabeling, ARI/NMI calculation, Hungarian
+    alignment to a reference partition, and rank-based cluster names.
+
+Role:
+    Library module only. It does not read Step11 inputs or generate Step12
+    output files by itself.
+"""
+
 from __future__ import annotations
 
 from pathlib import Path

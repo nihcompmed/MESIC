@@ -1,4 +1,19 @@
 #!/usr/bin/env python3
+"""Plot Step12d exact pairwise-ARI survival curves by graph size.
+
+Inputs:
+    Candidate setting tables, exact-pairwise chunk manifests, and generated ARI
+    chunk NPZ files under the pairwise-ARI directory.
+
+Outputs:
+    ``pairwise_ari_survival_plot_summary.tsv`` plus optional PNG/PDF diagnostic
+    plots under the ignored pairwise figure directory.
+
+Role:
+    Diagnostic collection/plotting script. It reads existing exact ARI chunks
+    and does not run Leiden or compute missing chunks.
+"""
+
 from __future__ import annotations
 
 import os

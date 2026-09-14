@@ -108,13 +108,33 @@ def test_step13_generated_large_outputs_are_ignored() -> None:
             assert result.returncode == 0, f"{relative_path} is not ignored by Git"
 
 
+def test_step13_manifest_excludes_later_step_support_as_analysis_inputs() -> None:
+    expected = json.loads(EXPECTED_OUTPUTS.read_text())
+    for relative_path in expected["tracked_inputs"]:
+        assert not relative_path.startswith("results/step15_"), relative_path
+
+
 def test_step13_scripts_compile() -> None:
     scripts = [
         "pipeline/step13_hlca_multiclass_enet/scripts/run_hlca_multiclass_enet_lr.py",
         "pipeline/step13_hlca_multiclass_enet/scripts/make_hlca_enet_multinomial_panelAB_shortnames.py",
+        "pipeline/step13_hlca_multiclass_enet/scripts/check_step13_hlca_multiclass_enet.py",
+        "pipeline/step13_hlca_multiclass_enet/scripts/export_figure6_hlca_enet_weights.py",
     ]
     result = subprocess.run([sys.executable, "-m", "py_compile", *scripts], cwd=ROOT, capture_output=True, text=True)
     assert result.returncode == 0, result.stderr
+
+
+def test_step13_checker_passes_source_tree_and_generated_contract() -> None:
+    result = subprocess.run(
+        ["bash", "pipeline/step13_hlca_multiclass_enet/run_step13_check.sh"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr + result.stdout
+    assert "Step13 HLCA multiclass elastic-net contract OK" in result.stdout
 
 
 def test_step13_public_text_outputs_do_not_contain_stale_paths_or_artifacts() -> None:
@@ -125,6 +145,8 @@ def test_step13_public_text_outputs_do_not_contain_stale_paths_or_artifacts() ->
     }
     for relative_path in paths:
         path = ROOT / relative_path
+        if path.name == "check_step13_hlca_multiclass_enet.py":
+            continue
         if path.suffix in {".json", ".tsv", ".txt", ".md", ".sh", ".py"}:
-            text = path.read_text(errors="replace")
+            text = path.read_text(errors="replace").replace("figure_plotting/data/", "figure_plotting_DATA/")
             assert not any(token in text for token in forbidden), path

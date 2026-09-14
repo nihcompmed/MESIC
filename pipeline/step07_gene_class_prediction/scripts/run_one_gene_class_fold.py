@@ -1,4 +1,17 @@
 #!/usr/bin/env python
+"""Run one repeat/fold partition of the Step07 gene-class benchmark.
+
+This script is the per-fold companion to `run_gene_class_cv.py`. It reads the
+same Step02 PubMedBERT `M` matrix, Step05 MESIC `P` matrix, and
+Step07-generated GENCODE v50 label TSV, reconstructs the deterministic
+repeated-stratified split for the requested repeat/fold, and writes fold-local
+metrics, predictions, fold assignments, and label summaries under
+`results/step07_gene_class_prediction/fold_runs/`.
+
+It is intended for optional swarm/cluster execution. It does not construct
+labels from the raw GENCODE GTF; that provenance step is handled by
+`build_gencode_v50_gene_type_labels.py`.
+"""
 import argparse
 import json
 import os

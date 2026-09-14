@@ -1,23 +1,24 @@
 # Step15 Results
 
-This folder contains manuscript-facing figure support and workflow assets.
+This folder contains Step15 audit outputs and the manual workflow schematic
+source. The current manuscript plotting inputs are in `figure_plotting/data/`,
+not in this result folder.
 
-Tracked support files:
+Current Step15 audit outputs:
 
+- `figure_plotting_contract_audit.json`
+- `figure_plotting_input_inventory.tsv`
 - `manuscript_figure_inventory.tsv`
+
+Manual Figure 1 assets:
+
 - `workflow260825.pdf`
 - `workflow260825_editable_source.pptx`
-- `figure_support/component_short_labels_for_manuscript_figures.tsv`
-- `figure_support/nn40_r0p275_consensus95_by_ann_level_2_counts_top9.tsv`
-- `figure_support/nn40_r0p275_consensus95_by_ann_level_2_counts_full.tsv`
-- `figure_support/hlca_ann_level_2_color_key.tsv`
-- `figure_support/leiden_spectral_consensus_joined_labels_umap.tsv.gz`
 
-These files are inputs used by the manuscript figure scripts. Rendered figures
-under `figures/` are generated locally and ignored by Git.
+Rendered figures are written to the top-level `figure/` directory by the
+`figure_plotting/notebooks/` notebooks. They are local render products and are
+ignored by Git.
 
-The spectral-label columns in
-`figure_support/leiden_spectral_consensus_joined_labels_umap.tsv.gz` are tracked
-figure-support data. The repository can regenerate the rendered figure from this
-file, but the upstream spectral consensus-label generation is not yet a clean
-numbered pipeline step.
+If older `figure_support/` files are present in a local checkout, treat them as
+historical manuscript-support leftovers. They are not read by the recreated
+Step15 wrapper or by the active Figure 2-7 plotting notebooks.

@@ -1,0 +1,968 @@
+{
+  "step": "step15_manuscript_figures",
+  "purpose": "Audit and run reader-facing manuscript figure plotting from figure_plotting.",
+  "figure_plotting_root": "figure_plotting",
+  "does_not_read_notused_step15": true,
+  "prepared_plotting_inputs_are_required": true,
+  "require_upstream_source_inputs": false,
+  "summary": {
+    "n_figures": 7,
+    "direct_step_bridge_figures": [
+      "Figure 2",
+      "Figure 3",
+      "Figure 4",
+      "Figure 6",
+      "Figure 7"
+    ],
+    "partial_step_bridge_figures": [
+      "Figure 5"
+    ],
+    "manual_static_figures": [
+      "Figure 1"
+    ],
+    "missing_required_count": 0,
+    "missing_upstream_source_input_count": 2
+  },
+  "residual_gaps": [
+    "Figure 1 is a manual schematic, not a code-generated result.",
+    "Figure 5 is not fully regenerated from Steps 00-14: the Step12 bridge validates Leiden labels and overlap counts, panel B spectral labels can be validated from the auxiliary Biowulf spectral consensus file, and prepared UMAP coordinates plus HLCA level-2 labels remain plotting support."
+  ],
+  "missing_required": [],
+  "missing_upstream_source_inputs": [
+    "results/step14_hlca_unknown_transfer/comparison_newP_blob_vs_scanvi_annlevel2/annlevel2_unknown_x_scanvi_annlevel2_vs_newP_blob_transfer_joined.tsv.gz",
+    "results/step14_hlca_unknown_transfer/reference/reference_labels_newP_corefiltered_consensus95_and_annlevel2.tsv"
+  ],
+  "figures": [
+    {
+      "figure": "Figure 1",
+      "status": "manual_static_asset",
+      "upstream_step": "manual",
+      "fully_regenerated_from_steps_00_14": false,
+      "notebook": null,
+      "bridge_scripts": [],
+      "metadata_json": null,
+      "metadata_summary": null,
+      "plotting_inputs": [],
+      "upstream_source_inputs": [
+        {
+          "path": "results/step15_manuscript_figures/workflow260825_editable_source.pptx",
+          "role": "upstream_source_input",
+          "required": true,
+          "exists": true,
+          "size_bytes": 200277,
+          "sha256": "dbcb13f3aa51417fe09d34692870a98998405f86f0ca3562d27369ad2a1aa70f"
+        }
+      ],
+      "optional_upstream_source_inputs": [],
+      "generated_outputs": [
+        {
+          "path": "figure/Figure_1.png",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 231759,
+          "sha256": "ea0481489824fc9574e4d9bb4220a11ca8e73634dfce4da5cd927144febb86d0"
+        },
+        {
+          "path": "figure/Figure_1.tif",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 338716,
+          "sha256": "fe3d3955cba1dadf7c7c4a8a6df979dc75730b1ebc4b623c2435df550ffe2b8f"
+        },
+        {
+          "path": "figure/Figure_1.pdf",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 132727,
+          "sha256": "8908b5a3af5526198eaeb026dd3b55c8d066e9800c0878f2ee4ec21f306250fa"
+        },
+        {
+          "path": "figure/Figure_1.jpg",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 481164,
+          "sha256": "316eeefe89e62cc7905ac17dcb08009eb5bb18ee3cc10a027671683a52b9ff55"
+        }
+      ],
+      "panel_provenance": {
+        "all": "Manual workflow schematic, not a computational pipeline output."
+      },
+      "caveat": "Static schematic; Step15 records the source asset but does not regenerate it from code."
+    },
+    {
+      "figure": "Figure 2",
+      "status": "direct_step_bridge",
+      "upstream_step": "Step07",
+      "fully_regenerated_from_steps_00_14": true,
+      "notebook": {
+        "path": "figure_plotting/notebooks/figure2_gene_type_confusion_matrices.ipynb",
+        "role": "notebook",
+        "required": true,
+        "exists": true,
+        "size_bytes": 14610,
+        "sha256": "e7551f5e3c3eecbf34e4c8b4617449abddd8ec32696f29de41e8304336e07b92"
+      },
+      "bridge_scripts": [
+        {
+          "path": "pipeline/step07_gene_class_prediction/scripts/export_figure2_gene_type_confusion_matrices.py",
+          "role": "bridge_script",
+          "required": true,
+          "exists": true,
+          "size_bytes": 17445,
+          "sha256": "af4aab3dee5239a51d4a2fc44985d2ebd3dc7a89bb6bca323aa496cbb7f90f4d"
+        }
+      ],
+      "metadata_json": {
+        "path": "figure_plotting/data/figure2_gene_type_confusion_matrices_metadata.json",
+        "role": "metadata_json",
+        "required": true,
+        "exists": true,
+        "size_bytes": 2140,
+        "sha256": "5662c443b4ff61209205524cb8dc5a4fd12047c0352f30ac79efb56ff6da01b1"
+      },
+      "metadata_summary": {
+        "figure": "Figure 2",
+        "sha256": "cae99cc4762141bdb76f76eddc81c74b11b526fd36aa3060d1b0b2f6c3ea0002",
+        "notes": null
+      },
+      "plotting_inputs": [
+        {
+          "path": "figure_plotting/data/figure2_gene_type_confusion_matrices_row_percent.tsv",
+          "role": "plotting_input",
+          "required": true,
+          "exists": true,
+          "size_bytes": 40772,
+          "sha256": "cae99cc4762141bdb76f76eddc81c74b11b526fd36aa3060d1b0b2f6c3ea0002"
+        }
+      ],
+      "upstream_source_inputs": [
+        {
+          "path": "results/step07_gene_class_prediction/predictions.tsv.gz",
+          "role": "upstream_source_input",
+          "required": false,
+          "exists": true,
+          "size_bytes": 2618597,
+          "sha256": "c9ea1d09e652f87a7dfee850687b6e47f9569457d3918329063b70931100f250"
+        },
+        {
+          "path": "results/step07_gene_class_prediction/metadata.json",
+          "role": "upstream_source_input",
+          "required": false,
+          "exists": true,
+          "size_bytes": 2320,
+          "sha256": "16a988334c0014d18f825c46381e455ffda5db8b9ad8ff14ce4642668fd34aa7"
+        },
+        {
+          "path": "results/step07_gene_class_prediction/label_counts.tsv",
+          "role": "upstream_source_input",
+          "required": false,
+          "exists": true,
+          "size_bytes": 239,
+          "sha256": "6d8d43678ccf5e1b08f8f88ec518bbd47423adf8c9eea41528e77dd4d8d54f9b"
+        }
+      ],
+      "optional_upstream_source_inputs": [],
+      "generated_outputs": [
+        {
+          "path": "figure/Figure_2.png",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 247781,
+          "sha256": "0457ac42d850d8830a74f4f64eb08e12992c7880d58a56793359f09a3bff0067"
+        },
+        {
+          "path": "figure/Figure_2.tif",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 334750,
+          "sha256": "1343aa1f3ab186726cb2dd012b908c27e6e19876bd747eb0890fb919c6ad2e64"
+        },
+        {
+          "path": "figure/Figure_2.pdf",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 71112,
+          "sha256": "6c553dfe11e8e055ee026c0e04a388db52f03a2a5ab00675a1a5d8f00e08e38c"
+        },
+        {
+          "path": "figure/Figure_2.jpg",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 410842,
+          "sha256": "d454dbe382f2b87c08bd24ffd60f5874354b0ecd1fe6bcc771ef82f982af5fb7"
+        },
+        {
+          "path": "figure/figure2_gene_type_xgb_confusion_matrices.png",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 247781,
+          "sha256": "0457ac42d850d8830a74f4f64eb08e12992c7880d58a56793359f09a3bff0067"
+        },
+        {
+          "path": "figure/figure2_gene_type_xgb_confusion_matrices.tif",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 334750,
+          "sha256": "1343aa1f3ab186726cb2dd012b908c27e6e19876bd747eb0890fb919c6ad2e64"
+        },
+        {
+          "path": "figure/figure2_gene_type_xgb_confusion_matrices.pdf",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 71112,
+          "sha256": "6c553dfe11e8e055ee026c0e04a388db52f03a2a5ab00675a1a5d8f00e08e38c"
+        },
+        {
+          "path": "figure/figure2_gene_type_xgb_confusion_matrices.jpg",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 410842,
+          "sha256": "d454dbe382f2b87c08bd24ffd60f5874354b0ecd1fe6bcc771ef82f982af5fb7"
+        }
+      ],
+      "panel_provenance": {
+        "A": "Step07 XGBoost held-out predictions for PubMedBERT M.",
+        "B": "Step07 XGBoost held-out predictions for MESIC P."
+      },
+      "caveat": ""
+    },
+    {
+      "figure": "Figure 3",
+      "status": "direct_step_bridge",
+      "upstream_step": "Step08",
+      "fully_regenerated_from_steps_00_14": true,
+      "notebook": {
+        "path": "figure_plotting/notebooks/figure3_component_annotation_cards_9x5.ipynb",
+        "role": "notebook",
+        "required": true,
+        "exists": true,
+        "size_bytes": 29010,
+        "sha256": "c6a863a4dee99d626552bcd3b740890b5d3334911d84b5c22ec1b480523ea600"
+      },
+      "bridge_scripts": [
+        {
+          "path": "pipeline/step08_annotation_enrichment/scripts/export_figure3_component_cards_9x5_plotting_table.py",
+          "role": "bridge_script",
+          "required": true,
+          "exists": true,
+          "size_bytes": 21189,
+          "sha256": "1836b21026eeb0b761ad79a18c6afb9c2d8227643a3ff78e618a7e9c2ef1da86"
+        }
+      ],
+      "metadata_json": {
+        "path": "figure_plotting/data/figure3_component_annotation_cards_9x5_metadata.json",
+        "role": "metadata_json",
+        "required": true,
+        "exists": true,
+        "size_bytes": 2097,
+        "sha256": "0fad90ec5fecdcefe7e194418f14c6b9220598f15bfaf6f649f8a8aa6630d8b6"
+      },
+      "metadata_summary": {
+        "figure": "Figure 3",
+        "sha256": "f30934c33fc5463b916c54c0a83ac83f336c998851ed582e4c901f537f2b4e8a",
+        "notes": null
+      },
+      "plotting_inputs": [
+        {
+          "path": "figure_plotting/data/figure3_component_annotation_cards_9x5.tsv",
+          "role": "plotting_input",
+          "required": true,
+          "exists": true,
+          "size_bytes": 12496,
+          "sha256": "f30934c33fc5463b916c54c0a83ac83f336c998851ed582e4c901f537f2b4e8a"
+        }
+      ],
+      "upstream_source_inputs": [
+        {
+          "path": "results/step08_annotation_enrichment/component_card_display_table.tsv",
+          "role": "upstream_source_input",
+          "required": false,
+          "exists": true,
+          "size_bytes": 9713,
+          "sha256": "4adf19b17e9f5407aa283d586ca63f127553810ef5825e406506406f896f586a"
+        }
+      ],
+      "optional_upstream_source_inputs": [],
+      "generated_outputs": [
+        {
+          "path": "figure/Figure_3.png",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 921260,
+          "sha256": "95fed39bde952a7d2a760661556eabecc5515daa60e7404c1d6d990720eacd2a"
+        },
+        {
+          "path": "figure/Figure_3.tif",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 1288338,
+          "sha256": "ae60fc6653b2753ce9fc5b0aa85b1b4d7564736fa5233c0de96199241e89aff3"
+        },
+        {
+          "path": "figure/Figure_3.pdf",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 1067948,
+          "sha256": "afd0f19ad274221ca8b4ee05cb2036977250938391a2a976d13565dcbf741363"
+        },
+        {
+          "path": "figure/Figure_3.jpg",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 2539231,
+          "sha256": "f861d8582c42f1952be97c9dd20517729b2e9e039ee79e24979b51650a0c4b5a"
+        },
+        {
+          "path": "figure/fig_go_reactome_rnacentral_newP_resolved_component_cards_9x5.png",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 921260,
+          "sha256": "95fed39bde952a7d2a760661556eabecc5515daa60e7404c1d6d990720eacd2a"
+        },
+        {
+          "path": "figure/fig_go_reactome_rnacentral_newP_resolved_component_cards_9x5.tif",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 1288338,
+          "sha256": "ae60fc6653b2753ce9fc5b0aa85b1b4d7564736fa5233c0de96199241e89aff3"
+        },
+        {
+          "path": "figure/fig_go_reactome_rnacentral_newP_resolved_component_cards_9x5.pdf",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 1068052,
+          "sha256": "4986e01fbd60d312af59d4c3aca6ff53a067e32bab5c3ec943ef320a645a96c3"
+        },
+        {
+          "path": "figure/fig_go_reactome_rnacentral_newP_resolved_component_cards_9x5.jpg",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 2539231,
+          "sha256": "f861d8582c42f1952be97c9dd20517729b2e9e039ee79e24979b51650a0c4b5a"
+        }
+      ],
+      "panel_provenance": {
+        "all": "Step08 component-card display table rendered as publication layout."
+      },
+      "caveat": ""
+    },
+    {
+      "figure": "Figure 4",
+      "status": "direct_step_bridge",
+      "upstream_step": "Step10",
+      "fully_regenerated_from_steps_00_14": true,
+      "notebook": {
+        "path": "figure_plotting/notebooks/figure4_hcm_outliers_hcm_subset_components.ipynb",
+        "role": "notebook",
+        "required": true,
+        "exists": true,
+        "size_bytes": 14997,
+        "sha256": "03b1ddceba60de8795eeb82ab8dac3a4bde0a1d18bdb3f3a613c26c1a64ef37c"
+      },
+      "bridge_scripts": [
+        {
+          "path": "figure_plotting/scripts/figure4_hcm_outliers_hcm_subset_components_from_step10.py",
+          "role": "bridge_script",
+          "required": true,
+          "exists": true,
+          "size_bytes": 20149,
+          "sha256": "8b9f1883ef7de36cd74f1ef98d6f0d29f01a9dbffbad55892ca8e8ac9ac9b379"
+        }
+      ],
+      "metadata_json": {
+        "path": "figure_plotting/data/figure4_hcm_outliers_hcm_subset_components_metadata.json",
+        "role": "metadata_json",
+        "required": true,
+        "exists": true,
+        "size_bytes": 2263,
+        "sha256": "64afb6cb5192a346ffe4b3a4fbfe57b3b4bf454cfd8f837495bc8f6114eb0dd6"
+      },
+      "metadata_summary": {
+        "figure": "Figure 4",
+        "sha256": "fa607a7c6bfcb466bcaebd8b2b56331826d59ed1b57e1cdcdd0d468803967601",
+        "notes": null
+      },
+      "plotting_inputs": [
+        {
+          "path": "figure_plotting/data/figure4_hcm_outliers_hcm_subset_components.tsv",
+          "role": "plotting_input",
+          "required": true,
+          "exists": true,
+          "size_bytes": 2905,
+          "sha256": "f1fa27467eb3ab34d1656b9a73e6d58b5e59cdbf7a929c3b60e423fc897471db"
+        }
+      ],
+      "upstream_source_inputs": [
+        {
+          "path": "results/step10_cardiomyocyte_outliers/global_ledoitwolf_mahalanobis_drop_zero_core/global_mahalanobis_ranked.tsv",
+          "role": "upstream_source_input",
+          "required": false,
+          "exists": true,
+          "size_bytes": 4811974,
+          "sha256": "b15db6d5519f620a0fe83d8f0094d803a4e30348db1b41ddb8deb6bd262ed663"
+        },
+        {
+          "path": "results/step10_cardiomyocyte_outliers/outlier_enet_saga_unweighted_cv_top1_vs_rest_drop_zero_core/enet_saga_selected_final_coefficients.tsv",
+          "role": "upstream_source_input",
+          "required": false,
+          "exists": true,
+          "size_bytes": 28985,
+          "sha256": "77d1e6e1663b34f2aaeea473a197a782a7d3f7654db4439533d640f6fe37a7d6"
+        },
+        {
+          "path": "results/step10_cardiomyocyte_outliers/outlier_enet_saga_unweighted_cv_top1_vs_rest_drop_zero_core/enet_saga_selected_model_summary.tsv",
+          "role": "upstream_source_input",
+          "required": false,
+          "exists": true,
+          "size_bytes": 3969,
+          "sha256": "a10e6099a64f558f2f5ea6bf32447a6075c27e3ca09c83ec92d6eb2406483f07"
+        }
+      ],
+      "optional_upstream_source_inputs": [],
+      "generated_outputs": [
+        {
+          "path": "figure/Figure_4.png",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 162461,
+          "sha256": "080852a2b1854f39235f0bd5b5bca155f6590f83eb257a12fd67779068b4c8c4"
+        },
+        {
+          "path": "figure/Figure_4.tif",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 193886,
+          "sha256": "5e5c47daa620af02a70a5cd93e912aa38cdc811482e86a51ba82e97e43ad3b54"
+        },
+        {
+          "path": "figure/Figure_4.pdf",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 23245,
+          "sha256": "af99b630ec7ca0233b8d21b374c9935c789f0322467b8670bb72a1684d85243b"
+        },
+        {
+          "path": "figure/Figure_4.jpg",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 270686,
+          "sha256": "1ee630b51b9fdc8eb50a8efb13111ef064c677552f7283df754a0f8656cb3a88"
+        },
+        {
+          "path": "figure/fig_hcm_outliers_hcm_subset_components.png",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 162461,
+          "sha256": "080852a2b1854f39235f0bd5b5bca155f6590f83eb257a12fd67779068b4c8c4"
+        },
+        {
+          "path": "figure/fig_hcm_outliers_hcm_subset_components.tif",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 193886,
+          "sha256": "5e5c47daa620af02a70a5cd93e912aa38cdc811482e86a51ba82e97e43ad3b54"
+        },
+        {
+          "path": "figure/fig_hcm_outliers_hcm_subset_components.pdf",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 23245,
+          "sha256": "af99b630ec7ca0233b8d21b374c9935c789f0322467b8670bb72a1684d85243b"
+        },
+        {
+          "path": "figure/fig_hcm_outliers_hcm_subset_components.jpg",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 270686,
+          "sha256": "1ee630b51b9fdc8eb50a8efb13111ef064c677552f7283df754a0f8656cb3a88"
+        }
+      ],
+      "panel_provenance": {
+        "A": "Step10 all-cell Mahalanobis ranking and disease labels.",
+        "B": "Step10 selected elastic-net coefficient table."
+      },
+      "caveat": ""
+    },
+    {
+      "figure": "Figure 5",
+      "status": "partial_step_bridge",
+      "upstream_step": "Step12 plus auxiliary spectral consensus plus prepared plotting support",
+      "fully_regenerated_from_steps_00_14": false,
+      "notebook": {
+        "path": "figure_plotting/notebooks/figure5_hlca_umap_consensus_spectral_annlevel2_heatmap.ipynb",
+        "role": "notebook",
+        "required": true,
+        "exists": true,
+        "size_bytes": 19208,
+        "sha256": "4b8913efb4de3c8729041aca3fb0d33962f404f6235685fa5225227709756743"
+      },
+      "bridge_scripts": [
+        {
+          "path": "figure_plotting/scripts/figure5_hlca_umap_inputs_from_step12.py",
+          "role": "bridge_script",
+          "required": true,
+          "exists": true,
+          "size_bytes": 26385,
+          "sha256": "8889caef769dfc4dd0c25df3a8856c7b9485eaec0b040e77dc2bb6c33a56f721"
+        }
+      ],
+      "metadata_json": {
+        "path": "figure_plotting/data/figure5_hlca_umap_metadata.json",
+        "role": "metadata_json",
+        "required": true,
+        "exists": true,
+        "size_bytes": 3976,
+        "sha256": "17050d91799827dc3bd1a668eb7da50cf1ae6af0652a2b9b50944371dc15081b"
+      },
+      "metadata_summary": {
+        "figure": "Figure 5",
+        "sha256": null,
+        "notes": "The notebook only redraws panels and legends. The Step12 bridge validates the existing Leiden labels and overlap-count heatmap without reading Step15. The same bridge can also validate panel B spectral labels from the auxiliary Biowulf spectral-consensus final-label TSV when that file is copied into the documented results path. UMAP coordinates and HLCA level-2 labels remain non-Step12 plotting support. Panel C and D use shortened display labels for publication-size layout; the input tables retain the full HLCA level-2 names."
+      },
+      "plotting_inputs": [
+        {
+          "path": "figure_plotting/data/figure5_hlca_umap_points.tsv.gz",
+          "role": "plotting_input",
+          "required": true,
+          "exists": true,
+          "size_bytes": 1380064,
+          "sha256": "a3f8fb87a30f4f624b2dd0bb7a428ac83a119e742b47e72b003f1337083bc272"
+        },
+        {
+          "path": "figure_plotting/data/figure5_hlca_umap_category_counts.tsv",
+          "role": "plotting_input",
+          "required": true,
+          "exists": true,
+          "size_bytes": 1091,
+          "sha256": "1c49321b73b0efa23e78b3db8cb33031901d5b07357f4ae7a7fcd1e062bf40c4"
+        },
+        {
+          "path": "figure_plotting/data/figure5_hlca_umap_panel_d_counts.tsv",
+          "role": "plotting_input",
+          "required": true,
+          "exists": true,
+          "size_bytes": 372,
+          "sha256": "a7ba545229e178a6a2bae4e1ca557c976f3ad2a280bde960dfc7a3decd951afc"
+        },
+        {
+          "path": "figure_plotting/data/figure5_hlca_ann_level_2_color_key.tsv",
+          "role": "plotting_input",
+          "required": true,
+          "exists": true,
+          "size_bytes": 474,
+          "sha256": "6a856f017556fc730751f85015aafd46739f3bf840ae7535086eb9f4978541c3"
+        }
+      ],
+      "upstream_source_inputs": [
+        {
+          "path": "results/step12_hlca_leiden_consensus/consensus/final_labels/final_consensus_labels_threshold_0p95.tsv",
+          "role": "upstream_source_input",
+          "required": false,
+          "exists": true,
+          "size_bytes": 6168377,
+          "sha256": "cda86627746069a8a0d1dc8d63ff5d2e295bc2ea12fbdc9de3da972dd76bd8f0"
+        }
+      ],
+      "optional_upstream_source_inputs": [
+        {
+          "path": "results/step12_hlca_spectral_consensus/consensus/final_labels/final_consensus_labels__spectral_nn30_k06_exact6__threshold_0p95.tsv",
+          "role": "optional_upstream_source_input",
+          "required": false,
+          "exists": false,
+          "size_bytes": 0,
+          "sha256": ""
+        }
+      ],
+      "generated_outputs": [
+        {
+          "path": "figure/Figure_5.png",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 556194,
+          "sha256": "57c8a4ec9d4862405dbe56564617831b4fb0ba12211f859100abd4e00725edbc"
+        },
+        {
+          "path": "figure/Figure_5.tif",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 620834,
+          "sha256": "b119bedc152eb7a91ad3d39dc8b3bcfe3b8f4b160eb93d0ec83ecbaf4e11af16"
+        },
+        {
+          "path": "figure/Figure_5.pdf",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 231153,
+          "sha256": "d3156891be7342201c938321b5ce82e1043d77b4131fbcad6288df6055519845"
+        },
+        {
+          "path": "figure/Figure_5.jpg",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 652819,
+          "sha256": "ecdc86a85bf443846cc8426259733325a10edda9a735f10333ffd5839e2aa261"
+        },
+        {
+          "path": "figure/fig_hlca_newp_z_umap_consensus_spectral_annlevel2_heatmap_four_panel_2x2_experiment.png",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 556194,
+          "sha256": "57c8a4ec9d4862405dbe56564617831b4fb0ba12211f859100abd4e00725edbc"
+        },
+        {
+          "path": "figure/fig_hlca_newp_z_umap_consensus_spectral_annlevel2_heatmap_four_panel_2x2_experiment.tif",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 620834,
+          "sha256": "b119bedc152eb7a91ad3d39dc8b3bcfe3b8f4b160eb93d0ec83ecbaf4e11af16"
+        },
+        {
+          "path": "figure/fig_hlca_newp_z_umap_consensus_spectral_annlevel2_heatmap_four_panel_2x2_experiment.pdf",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 231153,
+          "sha256": "bc2be9ddb78f3375211247a0d5f3ef2adc7fd02597d0b9aca71f11b52538bdd3"
+        },
+        {
+          "path": "figure/fig_hlca_newp_z_umap_consensus_spectral_annlevel2_heatmap_four_panel_2x2_experiment.jpg",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 652819,
+          "sha256": "ecdc86a85bf443846cc8426259733325a10edda9a735f10333ffd5839e2aa261"
+        }
+      ],
+      "panel_provenance": {
+        "A": "Step12 Leiden labels on prepared UMAP coordinates.",
+        "B": "Prepared spectral labels on prepared UMAP coordinates, optionally validated from the auxiliary Biowulf Task009 nn=30 threshold-0.95 spectral consensus final-label TSV.",
+        "C": "Prepared HLCA ann_level_2 labels on prepared UMAP coordinates.",
+        "D": "Step12 Leiden labels crossed with prepared HLCA ann_level_2 labels."
+      },
+      "caveat": "UMAP coordinates and HLCA level-2 labels are prepared plotting support. Panel B spectral labels can be validated from the auxiliary Biowulf spectral consensus file but are not regenerated by Step12 Leiden consensus."
+    },
+    {
+      "figure": "Figure 6",
+      "status": "direct_step_bridge",
+      "upstream_step": "Step13",
+      "fully_regenerated_from_steps_00_14": true,
+      "notebook": {
+        "path": "figure_plotting/notebooks/figure6_hlca_enet_component_weights_3x2.ipynb",
+        "role": "notebook",
+        "required": true,
+        "exists": true,
+        "size_bytes": 12805,
+        "sha256": "75fcf5f0af47286afa2fad16f129390dad68a35aa9d056839565196543c78558"
+      },
+      "bridge_scripts": [
+        {
+          "path": "pipeline/step13_hlca_multiclass_enet/scripts/export_figure6_hlca_enet_weights.py",
+          "role": "bridge_script",
+          "required": true,
+          "exists": true,
+          "size_bytes": 12450,
+          "sha256": "e98d3943dcb2e68b05baa5d5f4c8fb77c975ae61d8a3b4cd3809aa903cede26e"
+        },
+        {
+          "path": "figure_plotting/scripts/figure6_hlca_enet_weights_from_step13.py",
+          "role": "bridge_script",
+          "required": true,
+          "exists": true,
+          "size_bytes": 1167,
+          "sha256": "63d4aa9d7933e8ec013c2c3fc2c8a2f1c1be6061b09e201a42141985588be00a"
+        }
+      ],
+      "metadata_json": {
+        "path": "figure_plotting/data/figure6_hlca_enet_top_component_weights_metadata.json",
+        "role": "metadata_json",
+        "required": true,
+        "exists": true,
+        "size_bytes": 1826,
+        "sha256": "d823cb302bb2e3ed48026d025b551e3bc92dc1d307509388e26db343f4040102"
+      },
+      "metadata_summary": {
+        "figure": "Figure 6",
+        "sha256": null,
+        "notes": "The table stores the five displayed squared-coefficient-fraction bars per L1-L6 cluster; the notebook only plots these values. The Step13 bridge script writes this table from Step13 primary coefficients and does not read Step15 manuscript-support files. Short labels are display abbreviations only and do not affect model selection, coefficients, ranks, or percent weights."
+      },
+      "plotting_inputs": [
+        {
+          "path": "figure_plotting/data/figure6_hlca_enet_top_component_weights.tsv",
+          "role": "plotting_input",
+          "required": true,
+          "exists": true,
+          "size_bytes": 4965,
+          "sha256": "b4387d2e13b341dbd1e216f2fe8a7549e8f21d7f6639f3441d28ca06a1ec4f8e"
+        }
+      ],
+      "upstream_source_inputs": [
+        {
+          "path": "results/step13_hlca_multiclass_enet/multiclass_enet_within_0p5pp_sparse_component_coefficients_long.tsv",
+          "role": "upstream_source_input",
+          "required": false,
+          "exists": true,
+          "size_bytes": 121875,
+          "sha256": "036f90b71e7bb06987b0f699fff38330bc35b692db708dec60a7a42c2dfbdbfc"
+        }
+      ],
+      "optional_upstream_source_inputs": [],
+      "generated_outputs": [
+        {
+          "path": "figure/Figure_6.png",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 432427,
+          "sha256": "cc2bb8d1c267e8d978a48dd2a487fb5479d8936a1468ed3411201c62a8dad81f"
+        },
+        {
+          "path": "figure/Figure_6.tif",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 481128,
+          "sha256": "77b29fc6e9ac7500aadc6aa16fefe4deb392bef8e5ed70e90f74c573b540b493"
+        },
+        {
+          "path": "figure/Figure_6.pdf",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 23271,
+          "sha256": "9930167fbd8bbf5d3acfca8d686415f00463569614618c06001818edbad0d07d"
+        },
+        {
+          "path": "figure/Figure_6.jpg",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 722607,
+          "sha256": "38866b9d9f53bebad877738b1344ce45ee35cd36674b6defea6e960624913db7"
+        },
+        {
+          "path": "figure/fig_hlca_enet_multinomial_beta2_contribution_panelB_shortnames_notitle.png",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 432427,
+          "sha256": "cc2bb8d1c267e8d978a48dd2a487fb5479d8936a1468ed3411201c62a8dad81f"
+        },
+        {
+          "path": "figure/fig_hlca_enet_multinomial_beta2_contribution_panelB_shortnames_notitle.tif",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 481128,
+          "sha256": "77b29fc6e9ac7500aadc6aa16fefe4deb392bef8e5ed70e90f74c573b540b493"
+        },
+        {
+          "path": "figure/fig_hlca_enet_multinomial_beta2_contribution_panelB_shortnames_notitle.pdf",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 23271,
+          "sha256": "9930167fbd8bbf5d3acfca8d686415f00463569614618c06001818edbad0d07d"
+        },
+        {
+          "path": "figure/fig_hlca_enet_multinomial_beta2_contribution_panelB_shortnames_notitle.jpg",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 722607,
+          "sha256": "38866b9d9f53bebad877738b1344ce45ee35cd36674b6defea6e960624913db7"
+        }
+      ],
+      "panel_provenance": {
+        "all": "Step13 within_0p5pp_sparse multinomial elastic-net coefficients."
+      },
+      "caveat": "The older Figure 6 notebook uses the same input table but is not the active 3x2 layout."
+    },
+    {
+      "figure": "Figure 7",
+      "status": "direct_step_bridge",
+      "upstream_step": "Step14",
+      "fully_regenerated_from_steps_00_14": true,
+      "notebook": {
+        "path": "figure_plotting/notebooks/figure7_hlca_unknown_transfer_composition.ipynb",
+        "role": "notebook",
+        "required": true,
+        "exists": true,
+        "size_bytes": 13184,
+        "sha256": "67237b1b5f6a7748f6930681032af42d45c3c895ee149ab1f6e8faa116d8fb18"
+      },
+      "bridge_scripts": [
+        {
+          "path": "pipeline/step14_hlca_unknown_transfer/scripts/export_figure7_hlca_unknown_transfer_composition.py",
+          "role": "bridge_script",
+          "required": true,
+          "exists": true,
+          "size_bytes": 18852,
+          "sha256": "bb569a0f1fac6ca67fd97a2cbf4faf7c5c94c56e52fb8fd9f0d6a7703b5f0bb7"
+        }
+      ],
+      "metadata_json": {
+        "path": "figure_plotting/data/figure7_hlca_unknown_transfer_composition_metadata.json",
+        "role": "metadata_json",
+        "required": true,
+        "exists": true,
+        "size_bytes": 2108,
+        "sha256": "de1ba2713aa91ef7322ade56c7b22a96214d8065adbf68f582f149a62c79d7f1"
+      },
+      "metadata_summary": {
+        "figure": "Figure 7",
+        "sha256": null,
+        "notes": "The Step14 bridge derives the notebook tables from Step14 outputs and does not read Step15 manuscript-support files. The exact and plotted segment tables are currently identical because no small-segment collapsing is applied. Historical newP/z_blob names in paths and columns refer to MESIC Z-space and Step12 final Leiden clusters."
+      },
+      "plotting_inputs": [
+        {
+          "path": "figure_plotting/data/figure7_hlca_unknown_transfer_composition_segments.tsv",
+          "role": "plotting_input",
+          "required": true,
+          "exists": true,
+          "size_bytes": 1156,
+          "sha256": "8e835456409b718c19f46520c5b4109dccff58d023298f17b5f0b8b11f0e98ba"
+        },
+        {
+          "path": "figure_plotting/data/figure7_hlca_unknown_transfer_composition_exact_segments.tsv",
+          "role": "plotting_input",
+          "required": true,
+          "exists": true,
+          "size_bytes": 1156,
+          "sha256": "8e835456409b718c19f46520c5b4109dccff58d023298f17b5f0b8b11f0e98ba"
+        },
+        {
+          "path": "figure_plotting/data/figure7_hlca_unknown_transfer_l2_reference_composition.tsv",
+          "role": "plotting_input",
+          "required": true,
+          "exists": true,
+          "size_bytes": 225,
+          "sha256": "67cd72cc0c390dc9d4fa862cd956235d409c8e29cd13a4494a06d772b8ca01ac"
+        }
+      ],
+      "upstream_source_inputs": [
+        {
+          "path": "results/step14_hlca_unknown_transfer/comparison_newP_blob_vs_scanvi_annlevel2/annlevel2_unknown_x_scanvi_annlevel2_vs_newP_blob_transfer_joined.tsv.gz",
+          "role": "upstream_source_input",
+          "required": false,
+          "exists": false,
+          "size_bytes": 0,
+          "sha256": ""
+        },
+        {
+          "path": "results/step14_hlca_unknown_transfer/reference/reference_labels_newP_corefiltered_consensus95_and_annlevel2.tsv",
+          "role": "upstream_source_input",
+          "required": false,
+          "exists": false,
+          "size_bytes": 0,
+          "sha256": ""
+        }
+      ],
+      "optional_upstream_source_inputs": [],
+      "generated_outputs": [
+        {
+          "path": "figure/Figure_7.png",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 217737,
+          "sha256": "d70fc1b52d116825edb1484a1eba70b027cfef41f245ce2f03d8618878f5d151"
+        },
+        {
+          "path": "figure/Figure_7.tif",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 196636,
+          "sha256": "66f240598b1ca4aaae2a8df73ac0980a29f292bf71bd90fd2d52c87adcb68f35"
+        },
+        {
+          "path": "figure/Figure_7.pdf",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 21566,
+          "sha256": "1d6237e78eb34fd788e846d3a2acbb7a3a30cf73ba27e15d7caa30e582b044d6"
+        },
+        {
+          "path": "figure/Figure_7.jpg",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 270884,
+          "sha256": "ec3cc5330a1dd1f5ee02a1d4c9db51c2d7301871d4444e9d522ee07c0eef50f4"
+        },
+        {
+          "path": "figure/fig_hlca_annlevel2_unknown_newp_transfer_composition_notitle.png",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 217737,
+          "sha256": "d70fc1b52d116825edb1484a1eba70b027cfef41f245ce2f03d8618878f5d151"
+        },
+        {
+          "path": "figure/fig_hlca_annlevel2_unknown_newp_transfer_composition_notitle.tif",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 196636,
+          "sha256": "66f240598b1ca4aaae2a8df73ac0980a29f292bf71bd90fd2d52c87adcb68f35"
+        },
+        {
+          "path": "figure/fig_hlca_annlevel2_unknown_newp_transfer_composition_notitle.pdf",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 21566,
+          "sha256": "1d6237e78eb34fd788e846d3a2acbb7a3a30cf73ba27e15d7caa30e582b044d6"
+        },
+        {
+          "path": "figure/fig_hlca_annlevel2_unknown_newp_transfer_composition_notitle.jpg",
+          "role": "generated_output",
+          "required": false,
+          "exists": true,
+          "size_bytes": 270884,
+          "sha256": "ec3cc5330a1dd1f5ee02a1d4c9db51c2d7301871d4444e9d522ee07c0eef50f4"
+        }
+      ],
+      "panel_provenance": {
+        "A": "Step14 discordant-confidence transfer subsets.",
+        "caption_note": "Step14/Step12-derived L2 reference composition for C2/L2."
+      },
+      "caveat": "Figure 7 refresh requires Step14d-generated row-level ledgers that are ignored by Git; run Step14d before using REFRESH_PLOTTING_DATA=1 REQUIRE_UPSTREAM_SOURCE_INPUTS=1."
+    }
+  ]
+}

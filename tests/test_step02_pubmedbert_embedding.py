@@ -1,76 +1,66 @@
 from __future__ import annotations
 
 import csv
-import hashlib
-import json
 from pathlib import Path
+
+import pytest
 
 
 ROOT = Path(__file__).resolve().parents[1]
 STEP02_RESULTS = ROOT / "results" / "step02_pubmedbert_embedding"
-EXPECTED_OUTPUTS = STEP02_RESULTS / "expected_outputs.json"
+INPUT_TSV = (
+    ROOT
+    / "results"
+    / "step01_ncbi_summary_pubmedbert_input"
+    / "n21788_geneSPAR-2026-current-summary-only_no-alias-rescue_citations-kept_external-download-cleaned.tsv"
+)
+MERGED_NPZ = (
+    STEP02_RESULTS
+    / "genespar_2026_summary_only_external_download_cleaned_n21788_pubmedbert_dense.npz"
+)
+EXPECTED_MODEL_REVISION = "e1354b7a3a09615f6aba48dfad4b7a613eef7062"
+EXPECTED_N_GENES = 21788
+EXPECTED_EMBEDDING_DIM = 768
+EXPECTED_DTYPE = "float32"
+EXPECTED_N_CHUNKS = 20
+EXPECTED_MAX_LENGTH = 512
+EXPECTED_BATCH_SIZE = 32
 
 
-def sha256_file(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
+def test_step02_contract_is_documented_without_results_manifest() -> None:
+    readme = (ROOT / "pipeline" / "step02_pubmedbert_embedding" / "README.md").read_text()
+    assert f"model_revision = {EXPECTED_MODEL_REVISION}" in readme
+    assert f"n_rows = {EXPECTED_N_GENES}" in readme
+    assert f"embedding_dim = {EXPECTED_EMBEDDING_DIM}" in readme
+    assert f"n_chunks = {EXPECTED_N_CHUNKS}" in readme
+    assert f"max_length = {EXPECTED_MAX_LENGTH}" in readme
+    assert f"batch_size = {EXPECTED_BATCH_SIZE}" in readme
 
 
-def test_step02_manifest_exists_and_names_expected_outputs() -> None:
-    assert EXPECTED_OUTPUTS.exists()
-    expected = json.loads(EXPECTED_OUTPUTS.read_text())
-
-    assert expected["step"] == "step02_pubmedbert_embedding"
-    assert expected["input_tsv"]["rows"] == 21788
-    assert (
-        expected["model"]["revision"]
-        == "e1354b7a3a09615f6aba48dfad4b7a613eef7062"
-    )
-    assert expected["model"]["n_chunks"] == 20
-    assert expected["model"]["max_length"] == 512
-    assert expected["model"]["batch_size"] == 32
-    assert expected["merged_npz"]["n_genes"] == 21788
-    assert expected["merged_npz"]["embedding_dim"] == 768
-    assert expected["merged_npz"]["dtype"] == "float32"
-    assert len(expected["chunks"]) == 20
-    assert sum(chunk["n_rows"] for chunk in expected["chunks"]) == 21788
-
-
-def test_step02_local_npz_if_present_matches_manifest() -> None:
-    expected = json.loads(EXPECTED_OUTPUTS.read_text())
-    input_tsv = ROOT / expected["input_tsv"]["path"]
-    npz_path = ROOT / expected["merged_npz"]["path"]
-
-    if not npz_path.exists():
-        return
+def test_step02_local_npz_if_present_matches_contract() -> None:
+    if not MERGED_NPZ.exists():
+        pytest.skip("generated Step02 NPZ is absent; run Step02 before this output check")
+    if not INPUT_TSV.exists():
+        pytest.skip("generated Step01 TSV is absent; run Step01 before this output check")
 
     try:
         import numpy as np
     except ModuleNotFoundError:
-        return
+        pytest.skip("numpy is not installed")
 
-    assert input_tsv.exists()
-    assert sha256_file(input_tsv) == expected["input_tsv"]["sha256"]
-
-    with input_tsv.open(newline="") as handle:
+    with INPUT_TSV.open(newline="") as handle:
         reader = csv.DictReader(handle, delimiter="\t")
         input_genes = [row["gene_name"] for row in reader]
 
-    loaded = np.load(npz_path, allow_pickle=True)
+    loaded = np.load(MERGED_NPZ, allow_pickle=True)
     embeddings = loaded["embeddings"]
     genes = np.asarray(loaded["genes"]).astype(str).tolist()
     token_lengths = loaded["token_lengths"]
 
-    assert embeddings.shape == (
-        expected["merged_npz"]["n_genes"],
-        expected["merged_npz"]["embedding_dim"],
-    )
-    assert str(embeddings.dtype) == expected["merged_npz"]["dtype"]
+    assert embeddings.shape == (EXPECTED_N_GENES, EXPECTED_EMBEDDING_DIM)
+    assert str(embeddings.dtype) == EXPECTED_DTYPE
     assert genes == input_genes
     assert np.isfinite(embeddings).all()
-    assert int(token_lengths.min()) == expected["merged_npz"]["token_length_min"]
-    assert float(np.median(token_lengths)) == expected["merged_npz"]["token_length_median"]
-    assert int(token_lengths.max()) == expected["merged_npz"]["token_length_max"]
+    assert int(token_lengths.min()) == 6
+    assert float(np.median(token_lengths)) == 75
+    assert int(token_lengths.max()) == 512

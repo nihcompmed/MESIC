@@ -1,5 +1,32 @@
 #!/usr/bin/env python3
-"""Compute cardiomyocyte global Mahalanobis outliers from Step09 Z scores."""
+"""Compute Step10 cardiomyocyte global Mahalanobis outliers.
+
+Inputs
+------
+This script starts from generated upstream files, not from committed Step10
+results. The primary input is the Step09 cardiomyocyte projection NPZ
+(`z_cell_k50_ls1_seed021.npz`). Step10 reads its standardized `X_leiden` array
+and cell IDs. The public-source cardiomyocyte H5AD is used only for `obs`
+metadata and `obsm/X_umap`; this script does not read the H5AD expression
+matrix and does not perform expression normalization.
+
+Method
+------
+The Step09 projection contains 50 MESIC components. Components with zero
+core-gene overlap in the Step09 cardiomyocyte component-overlap audit are
+dropped before downstream outlier analysis. In the manuscript run this drops
+C25, leaving 49 standardized component scores. A Ledoit-Wolf covariance model is
+fit on all cardiomyocytes, squared Mahalanobis distances are computed, and the
+top 1% of cells by distance are labeled as global outliers. Disease and other
+metadata labels are used only after the outlier labels are fixed, for Fisher
+exact-test enrichment summaries; they are not used to define outliers.
+
+Outputs
+-------
+The script writes generated Step10 tables under the requested output directory:
+the all-cell Mahalanobis ranking, the top-1% cell table, label-enrichment
+tables, row-level component interpretation summaries, and a JSON run manifest.
+"""
 
 from __future__ import annotations
 

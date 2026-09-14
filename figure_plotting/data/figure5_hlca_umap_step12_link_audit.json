@@ -1,0 +1,103 @@
+{
+  "figure": "Figure 5",
+  "bridge_script": "figure_plotting/scripts/figure5_hlca_umap_inputs_from_step12.py",
+  "purpose": "Connect Step12 final Leiden consensus labels to the prepared Figure 5 plotting tables.",
+  "does_not_read_step15": true,
+  "input_paths": {
+    "step12_final_labels": "results/step12_hlca_leiden_consensus/consensus/final_labels/final_consensus_labels_threshold_0p95.tsv",
+    "points_support": "figure_plotting/data/figure5_hlca_umap_points.tsv.gz",
+    "category_counts_existing": "figure_plotting/data/figure5_hlca_umap_category_counts.tsv",
+    "panel_d_counts_existing": "figure_plotting/data/figure5_hlca_umap_panel_d_counts.tsv",
+    "ann_level_2_color_key": "figure_plotting/data/figure5_hlca_ann_level_2_color_key.tsv",
+    "spectral_nn30_final_labels_optional": "results/step12_hlca_spectral_consensus/consensus/final_labels/final_consensus_labels__spectral_nn30_k06_exact6__threshold_0p95.tsv"
+  },
+  "input_sha256": {
+    "step12_final_labels": "cda86627746069a8a0d1dc8d63ff5d2e295bc2ea12fbdc9de3da972dd76bd8f0",
+    "points_support": "a3f8fb87a30f4f624b2dd0bb7a428ac83a119e742b47e72b003f1337083bc272",
+    "category_counts_existing": "1c49321b73b0efa23e78b3db8cb33031901d5b07357f4ae7a7fcd1e062bf40c4",
+    "panel_d_counts_existing": "a7ba545229e178a6a2bae4e1ca557c976f3ad2a280bde960dfc7a3decd951afc",
+    "ann_level_2_color_key": "6a856f017556fc730751f85015aafd46739f3bf840ae7535086eb9f4978541c3",
+    "spectral_nn30_final_labels_optional": ""
+  },
+  "row_alignment_contract": "Step12 rows are aligned to Figure 5 points by row order because the current points table has no stable cell ID. Step12 cell_index must be exactly 0..n-1.",
+  "label_mapping": {
+    "C1": "L1",
+    "C2": "L2",
+    "C3": "L3",
+    "C4": "L4",
+    "C5": "L5",
+    "C6": "L6",
+    "uncertain": "uncertain"
+  },
+  "panel_sources": {
+    "A": "Step12 leiden_final_label mapped to Figure 5 L labels; UMAP coordinates come from points support.",
+    "B": "Prepared spectral_label from points support; optionally validated against the auxiliary Biowulf Task009 nn=30 spectral consensus final-label TSV.",
+    "C": "Non-Step12 HLCA ann_level_2 from points support and color key.",
+    "D": "Counts crossing Step12-derived Leiden labels with non-Step12 HLCA ann_level_2 labels."
+  },
+  "spectral_provenance": {
+    "status": "not_checked",
+    "reason": "Optional Biowulf Task009 spectral final-label file was not found.",
+    "expected_path": "results/step12_hlca_spectral_consensus/consensus/final_labels/final_consensus_labels__spectral_nn30_k06_exact6__threshold_0p95.tsv"
+  },
+  "n_cells": 121894,
+  "step12_setting_ids": [
+    "leiden_nn40_r0p275_exact6"
+  ],
+  "existing_points_leiden_mismatches": 0,
+  "step12_label_counts_after_mapping": {
+    "L1": 39728,
+    "L2": 26839,
+    "L3": 23677,
+    "L4": 17730,
+    "L5": 6794,
+    "L6": 3160,
+    "uncertain": 3966
+  },
+  "spectral_label_counts": {
+    "S1": 36081,
+    "S2": 30325,
+    "S3": 23402,
+    "S4": 17974,
+    "S5": 6784,
+    "S6": 7301,
+    "uncertain": 27
+  },
+  "panel_d_rows": [
+    "Myeloid",
+    "Alveolar epithelium",
+    "Lymphoid",
+    "Blood vessels",
+    "Airway epithelium",
+    "Fibroblast lineage",
+    "Lymphatic EC",
+    "Smooth muscle",
+    "Mesothelium"
+  ],
+  "panel_d_omitted_ann_level_2_counts": {
+    "Hematopoietic stem cells": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 2,
+      "L4": 11,
+      "L5": 0,
+      "L6": 0,
+      "uncertain": 0
+    },
+    "Submucosal Gland": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 3,
+      "L4": 0,
+      "L5": 0,
+      "L6": 0,
+      "uncertain": 0
+    }
+  },
+  "validated_existing_tables": {
+    "points_leiden_label": true,
+    "category_counts": true,
+    "panel_d_counts": true,
+    "ann_level_2_color_key_counts": true
+  }
+}

@@ -1,12 +1,24 @@
 #!/usr/bin/env python
+"""Validate generated Step06 component-core gene outputs.
+
+This is a file-contract and consistency check, not a recomputation of the
+selected basis. It validates the Step06 output directory after
+`export_selected_component_core_genes.py` has been run, checks that the
+component-core tables agree with one another, confirms that the modeled
+background matches the Step05 selected-basis gene order, and verifies the
+documented invariants for the existing paper result.
+
+The checker does not read `results/step06_component_core_genes/expected_outputs.json`.
+`results/` is generated local output and is not part of the reviewer upload
+contract.
+"""
 from __future__ import annotations
 
 import argparse
 import csv
-import hashlib
 import json
 import math
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import numpy as np
@@ -22,13 +34,31 @@ DEFAULT_STEP05_NPZ = (
 )
 FORBIDDEN_PATH_TOKENS = ["/data/", "/Users/", "redopipeline", "GeneSPARbiowulf"]
 
+EXPECTED_SELECTED_FIT = "k50_ls1_seed021_random_normalized"
+EXPECTED_N_GENES = 21788
+EXPECTED_N_COMPONENTS = 50
+EXPECTED_N_CORE_GENE_ROWS = 4412
+EXPECTED_N_PREVIEW_ROWS = 813
+EXPECTED_N_UNIQUE_CORE_GENES = 4165
+EXPECTED_N_MULTI_COMPONENT_CORE_GENES = 223
+EXPECTED_MAX_COMPONENTS_PER_GENE = 4
+EXPECTED_CORE_COUNT_MIN = 6
+EXPECTED_CORE_COUNT_MEDIAN = 18
+EXPECTED_CORE_COUNT_MAX = 1821
+EXPECTED_MEDIAN_RETAINED_ENERGY = 0.05057649003181808
+EXPECTED_LARGEST_CORE_COMPONENT = 25
+EXPECTED_LARGEST_CORE_GENE_COUNT = 1821
 
-def sha256_file(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
+REQUIRED_OUTPUTS = [
+    "selected_component_iterpr_gene_sets_simple.tsv",
+    "selected_component_iterpr_gene_sets_simple.gmt",
+    "selected_component_core_gene_summary.tsv",
+    "selected_component_core_genes_long.tsv",
+    "selected_component_core_genes_wide.tsv",
+    "selected_component_core_genes_top20_preview.tsv",
+    "selected_n21788_modeled_gene_background.txt",
+    "step06_component_core_genes_metadata.json",
+]
 
 
 def read_tsv(path: Path) -> list[dict[str, str]]:
@@ -48,31 +78,39 @@ def check_text_has_no_old_paths(path: Path) -> None:
         raise SystemExit(f"{path} contains old path tokens: {bad}")
 
 
-def check_tracked_outputs(expected: dict) -> None:
-    for relative_path, facts in expected["tracked_outputs"].items():
-        path = ROOT / relative_path
-        if not path.exists():
-            raise SystemExit(f"Missing tracked Step06 output: {relative_path}")
-        if path.stat().st_size != facts["bytes"]:
-            raise SystemExit(f"Size mismatch for {relative_path}")
-        if sha256_file(path) != facts["sha256"]:
-            raise SystemExit(f"SHA256 mismatch for {relative_path}")
+def require_columns(path: Path, rows: list[dict[str, str]], columns: list[str]) -> None:
+    observed = list(rows[0]) if rows else []
+    missing = [column for column in columns if column not in observed]
+    if missing:
+        raise SystemExit(f"{path} is missing columns: {missing}")
+
+
+def check_required_outputs(outdir: Path) -> None:
+    missing = [name for name in REQUIRED_OUTPUTS if not (outdir / name).exists()]
+    if missing:
+        raise SystemExit(f"Missing generated Step06 outputs: {missing}")
+    for name in REQUIRED_OUTPUTS:
+        path = outdir / name
         if path.suffix in {".json", ".tsv", ".txt", ".gmt", ".md"}:
             check_text_has_no_old_paths(path)
 
 
-def check_aliases_if_present(expected: dict) -> None:
-    for relative_path, facts in expected["generated_locally_not_tracked"].items():
-        path = ROOT / relative_path
-        if not path.exists():
-            continue
-        if path.stat().st_size != facts["bytes"]:
-            raise SystemExit(f"Size mismatch for generated alias {relative_path}")
-        if sha256_file(path) != facts["sha256"]:
-            raise SystemExit(f"SHA256 mismatch for generated alias {relative_path}")
+def check_aliases_if_present(outdir: Path) -> None:
+    simple_alias = outdir / f"{EXPECTED_SELECTED_FIT}_component_iterpr_gene_sets_simple.tsv"
+    gmt_alias = outdir / f"{EXPECTED_SELECTED_FIT}_component_iterpr_gene_sets_simple.gmt"
+    if simple_alias.exists() and simple_alias.read_bytes() != (
+        outdir / "selected_component_iterpr_gene_sets_simple.tsv"
+    ).read_bytes():
+        raise SystemExit("Fit-specific simple TSV alias differs from canonical simple TSV")
+    if gmt_alias.exists() and gmt_alias.read_bytes() != (
+        outdir / "selected_component_iterpr_gene_sets_simple.gmt"
+    ).read_bytes():
+        raise SystemExit("Fit-specific GMT alias differs from canonical GMT")
 
 
 def check_background_matches_step05(background_path: Path, step05_npz: Path) -> None:
+    if not step05_npz.exists():
+        raise SystemExit(f"Missing Step05 selected basis NPZ: {step05_npz}")
     background = background_path.read_text().splitlines()
     with np.load(step05_npz, allow_pickle=False) as npz:
         genes = np.asarray(npz["genes"]).astype(str).tolist()
@@ -80,56 +118,127 @@ def check_background_matches_step05(background_path: Path, step05_npz: Path) -> 
         raise SystemExit("Step06 modeled background does not match Step05 basis gene order")
 
 
-def check_component_tables(outdir: Path, expected: dict) -> None:
-    summary_rows = read_tsv(outdir / "selected_component_core_gene_summary.tsv")
-    simple_rows = read_tsv(outdir / "selected_component_iterpr_gene_sets_simple.tsv")
-    long_rows = read_tsv(outdir / "selected_component_core_genes_long.tsv")
-    preview_rows = read_tsv(outdir / "selected_component_core_genes_top20_preview.tsv")
-    gmt_rows = read_gmt(outdir / "selected_component_iterpr_gene_sets_simple.gmt")
-    metadata = json.loads((outdir / "step06_component_core_genes_metadata.json").read_text())
+def check_metadata(metadata: dict) -> None:
+    expected_exact = {
+        "fit_tag": EXPECTED_SELECTED_FIT,
+        "score_matrix_key": "P",
+        "n_genes": EXPECTED_N_GENES,
+        "n_components": EXPECTED_N_COMPONENTS,
+        "n_unique_core_genes": EXPECTED_N_UNIQUE_CORE_GENES,
+        "n_core_gene_rows": EXPECTED_N_CORE_GENE_ROWS,
+        "n_genes_in_multiple_component_cores": EXPECTED_N_MULTI_COMPONENT_CORE_GENES,
+        "max_components_per_gene": EXPECTED_MAX_COMPONENTS_PER_GENE,
+        "component_core_count_min": EXPECTED_CORE_COUNT_MIN,
+        "component_core_count_max": EXPECTED_CORE_COUNT_MAX,
+        "component_summary_validation": "matched",
+        "validated_fit_tag": EXPECTED_SELECTED_FIT,
+    }
+    for key, expected in expected_exact.items():
+        if metadata.get(key) != expected:
+            raise SystemExit(f"Step06 metadata {key!r} mismatch: {metadata.get(key)!r} != {expected!r}")
+    if int(metadata["component_core_count_median"]) != EXPECTED_CORE_COUNT_MEDIAN:
+        raise SystemExit("Step06 metadata median component core count changed")
+    if not math.isclose(
+        float(metadata["component_retained_energy_median"]),
+        EXPECTED_MEDIAN_RETAINED_ENERGY,
+        rel_tol=0.0,
+        abs_tol=1e-15,
+    ):
+        raise SystemExit("Step06 metadata median retained energy changed")
 
-    selected = expected["selected_fit"]
-    invariants = expected["core_invariants"]
-    if metadata["fit_tag"] != selected["fit_tag"]:
-        raise SystemExit("Step06 metadata fit tag mismatch")
-    if metadata["n_genes"] != invariants["n_genes"]:
-        raise SystemExit("Step06 metadata n_genes mismatch")
-    if metadata["n_components"] != invariants["n_components"]:
-        raise SystemExit("Step06 metadata n_components mismatch")
-    if metadata["component_summary_validation"] != "matched":
-        raise SystemExit("Step06 did not validate against the Step05 component summary")
 
-    if len(summary_rows) != invariants["n_components"]:
+def check_component_tables(outdir: Path) -> None:
+    simple_path = outdir / "selected_component_iterpr_gene_sets_simple.tsv"
+    summary_path = outdir / "selected_component_core_gene_summary.tsv"
+    long_path = outdir / "selected_component_core_genes_long.tsv"
+    wide_path = outdir / "selected_component_core_genes_wide.tsv"
+    preview_path = outdir / "selected_component_core_genes_top20_preview.tsv"
+    gmt_path = outdir / "selected_component_iterpr_gene_sets_simple.gmt"
+    metadata_path = outdir / "step06_component_core_genes_metadata.json"
+
+    simple_rows = read_tsv(simple_path)
+    summary_rows = read_tsv(summary_path)
+    long_rows = read_tsv(long_path)
+    wide_rows = read_tsv(wide_path)
+    preview_rows = read_tsv(preview_path)
+    gmt_rows = read_gmt(gmt_path)
+    metadata = json.loads(metadata_path.read_text())
+
+    require_columns(
+        simple_path,
+        simple_rows,
+        [
+            "component_0based",
+            "component_1based",
+            "iterpr_gene_count",
+            "iterpr_retained_energy",
+            "iterpr_steps",
+            "iterpr_converged",
+            "gene_symbols",
+        ],
+    )
+    require_columns(
+        long_path,
+        long_rows,
+        [
+            "fit_tag",
+            "component_code",
+            "iterpr_rank",
+            "gene_index_0based",
+            "gene_symbol",
+            "score",
+            "abs_score",
+            "score_sign",
+            "score_squared",
+            "score_energy_fraction_of_component",
+            "cumulative_energy_fraction_of_component",
+        ],
+    )
+
+    check_metadata(metadata)
+
+    if len(summary_rows) != EXPECTED_N_COMPONENTS:
         raise SystemExit("Step06 component summary row count mismatch")
-    if len(simple_rows) != invariants["n_components"]:
+    if len(simple_rows) != EXPECTED_N_COMPONENTS:
         raise SystemExit("Step06 simple TSV row count mismatch")
-    if len(gmt_rows) != invariants["n_components"]:
+    if len(gmt_rows) != EXPECTED_N_COMPONENTS:
         raise SystemExit("Step06 GMT row count mismatch")
-    if len(long_rows) != invariants["n_core_gene_rows"]:
+    if len(long_rows) != EXPECTED_N_CORE_GENE_ROWS:
         raise SystemExit("Step06 long core-gene row count mismatch")
-    if len(preview_rows) != invariants["n_preview_rows"]:
+    if len(wide_rows) != EXPECTED_CORE_COUNT_MAX:
+        raise SystemExit("Step06 wide core-gene row count mismatch")
+    if len(preview_rows) != EXPECTED_N_PREVIEW_ROWS:
         raise SystemExit("Step06 preview row count mismatch")
 
+    component_codes = [f"C{component:02d}" for component in range(1, EXPECTED_N_COMPONENTS + 1)]
+    if not wide_rows or list(wide_rows[0]) != component_codes:
+        raise SystemExit("Step06 wide core-gene columns do not match C01..C50")
+
     counts = [int(row["iterpr_gene_count"]) for row in simple_rows]
-    if sum(counts) != invariants["n_core_gene_rows"]:
+    if sum(counts) != EXPECTED_N_CORE_GENE_ROWS:
         raise SystemExit("Step06 simple counts do not sum to long-row count")
-    if min(counts) != invariants["component_core_count_min"]:
+    if min(counts) != EXPECTED_CORE_COUNT_MIN:
         raise SystemExit("Step06 minimum component core size changed")
-    if int(np.median(counts)) != invariants["component_core_count_median"]:
+    if int(np.median(counts)) != EXPECTED_CORE_COUNT_MEDIAN:
         raise SystemExit("Step06 median component core size changed")
-    if max(counts) != invariants["component_core_count_max"]:
+    if max(counts) != EXPECTED_CORE_COUNT_MAX:
         raise SystemExit("Step06 maximum component core size changed")
+    if not all(row["iterpr_converged"] == "1" for row in simple_rows):
+        raise SystemExit("At least one Step06 fixed-point PR iteration did not converge")
 
     gene_counter = Counter(row["gene_symbol"] for row in long_rows)
-    if len(gene_counter) != invariants["n_unique_core_genes"]:
+    if len(gene_counter) != EXPECTED_N_UNIQUE_CORE_GENES:
         raise SystemExit("Step06 unique core-gene count changed")
-    if sum(count > 1 for count in gene_counter.values()) != invariants["n_genes_in_multiple_component_cores"]:
+    if sum(count > 1 for count in gene_counter.values()) != EXPECTED_N_MULTI_COMPONENT_CORE_GENES:
         raise SystemExit("Step06 multi-component core-gene count changed")
-    if max(gene_counter.values()) != invariants["max_components_per_gene"]:
+    if max(gene_counter.values()) != EXPECTED_MAX_COMPONENTS_PER_GENE:
         raise SystemExit("Step06 maximum components per gene changed")
 
-    for simple_row, gmt_row in zip(simple_rows, gmt_rows):
-        component_code = f"C{int(simple_row['component_1based']):02d}"
+    for simple_row, summary_row, gmt_row in zip(simple_rows, summary_rows, gmt_rows):
+        component_1based = int(simple_row["component_1based"])
+        component_code = f"C{component_1based:02d}"
+        if summary_row["component_code"] != component_code:
+            raise SystemExit(f"Component summary label mismatch for {component_code}")
         if gmt_row[0] != component_code:
             raise SystemExit(f"GMT component label mismatch for {component_code}")
         simple_genes = simple_row["gene_symbols"].split(",") if simple_row["gene_symbols"] else []
@@ -138,12 +247,37 @@ def check_component_tables(outdir: Path, expected: dict) -> None:
         if gmt_row[2:] != simple_genes:
             raise SystemExit(f"GMT genes do not match simple TSV for {component_code}")
 
-    selected_component = summary_rows[selected["largest_core_component_1based"] - 1]
-    if int(selected_component["iterpr_gene_count"]) != selected["largest_core_gene_count"]:
+    long_genes_by_component: dict[str, list[tuple[int, str]]] = defaultdict(list)
+    for row in long_rows:
+        long_genes_by_component[row["component_code"]].append(
+            (int(row["iterpr_rank"]), row["gene_symbol"])
+        )
+    for component_code, expected_count in zip(component_codes, counts):
+        expected_genes = [
+            gene
+            for _, gene in sorted(long_genes_by_component[component_code], key=lambda item: item[0])
+        ]
+        observed_genes = [row[component_code] for row in wide_rows[:expected_count]]
+        if observed_genes != expected_genes:
+            raise SystemExit(f"Wide TSV rank order does not match long TSV for {component_code}")
+        if any(row[component_code] for row in wide_rows[expected_count:]):
+            raise SystemExit(f"Wide TSV has non-empty padding cells for {component_code}")
+
+    preview_by_component = Counter(row["component_code"] for row in preview_rows)
+    for component_code, core_count in zip(component_codes, counts):
+        if preview_by_component[component_code] != min(20, core_count):
+            raise SystemExit(f"Preview row count mismatch for {component_code}")
+    if any(int(row["iterpr_rank"]) > 20 for row in preview_rows):
+        raise SystemExit("Step06 preview table contains ranks greater than 20")
+
+    selected_component = summary_rows[EXPECTED_LARGEST_CORE_COMPONENT - 1]
+    if selected_component["component_code"] != f"C{EXPECTED_LARGEST_CORE_COMPONENT:02d}":
+        raise SystemExit("Step06 largest-core component label changed")
+    if int(selected_component["iterpr_gene_count"]) != EXPECTED_LARGEST_CORE_GENE_COUNT:
         raise SystemExit("Step06 largest core component count changed")
     if not math.isclose(
         float(metadata["component_retained_energy_median"]),
-        selected["median_energy_retained"],
+        EXPECTED_MEDIAN_RETAINED_ENERGY,
         rel_tol=0.0,
         abs_tol=1e-15,
     ):
@@ -157,12 +291,9 @@ def main() -> None:
     args = ap.parse_args()
 
     outdir = Path(args.outdir)
-    expected_path = outdir / "expected_outputs.json"
-    expected = json.loads(expected_path.read_text())
-
-    check_tracked_outputs(expected)
-    check_aliases_if_present(expected)
-    check_component_tables(outdir, expected)
+    check_required_outputs(outdir)
+    check_aliases_if_present(outdir)
+    check_component_tables(outdir)
     check_background_matches_step05(
         outdir / "selected_n21788_modeled_gene_background.txt",
         Path(args.step05_npz),

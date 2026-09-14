@@ -1,4 +1,25 @@
 #!/usr/bin/env python
+"""Collect Step04 RossPCA sweep metrics into generated summary tables.
+
+Inputs are:
+
+    results/step04_rosspca_sweep/manifest/rosspca_run_manifest.tsv
+    results/step04_rosspca_sweep/fits/<fit_tag>/lambda_sweep_metrics.json
+    results/step04_rosspca_sweep/fits/<fit_tag>/component_summary.tsv
+    results/step04_rosspca_sweep/pca_baseline/lambda_sweep_metrics.json
+
+The collector requires all 404 RossPCA fit metrics unless `--allow-partial` is
+given. It writes the sweep-level metrics table, grouped lambda/init summaries,
+component-level metrics, ordinary PCA baseline metrics, a combined
+model-selection table, and collection metadata under:
+
+    results/step04_rosspca_sweep/summary/
+
+The combined model-selection table contains all RossPCA candidate rows plus
+the ordinary PCA baseline. It does not itself mark the selected fit; selection
+is defined by the rule documented in the Step04 README, plotted by the Step04
+figure script, and exported by Step05.
+"""
 from __future__ import annotations
 
 import argparse

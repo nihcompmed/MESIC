@@ -1,5 +1,38 @@
 #!/usr/bin/env python3
-"""Fit the Step10 outlier-vs-rest elastic-net logistic-regression sweep."""
+"""Fit the Step10 outlier-vs-rest elastic-net logistic-regression sweep.
+
+Inputs
+------
+The response variable is `global_top_0p01` from the Step10 Mahalanobis ranked
+table. Predictors are the standardized Step09 cardiomyocyte MESIC scores in
+`X_leiden`, after dropping components with zero cardiomyocyte core-gene overlap
+according to the Step09 component-overlap audit. For the manuscript run, this
+drops C25 and leaves 49 predictors. Step08 component labels are used only to
+annotate coefficient tables for readers.
+
+Method
+------
+The model is scikit-learn logistic regression with `solver="saga"`,
+`penalty="elasticnet"`, no class weighting, `max_iter=200000`, `tol=0.0001`,
+and `random_state=21`. The sweep crosses 16 `C` values with 6 `l1_ratio`
+values, giving 96 hyperparameter settings and 480 fits in 5-fold stratified
+cross-validation. Disease, SubCluster, and other metadata labels are not used as
+model predictors.
+
+Selection rule
+--------------
+Only settings converged in all folds are eligible. Eligible settings must lie
+within the documented tolerances of the best AUROC, average precision, F1 at
+prevalence, and accuracy at prevalence. The final setting minimizes
+coefficient-energy effective number, then breaks ties by larger top-five energy
+fraction, AUROC, and F1.
+
+Outputs
+-------
+The script writes generated cross-validation metrics, coefficient ledgers,
+candidate settings, the selected model summary, selected coefficients, and a
+JSON run manifest under the requested output directory.
+"""
 
 from __future__ import annotations
 

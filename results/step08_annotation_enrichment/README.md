@@ -11,6 +11,7 @@ component_theme_summary.tsv
 component_gene_theme_ledger.tsv
 component_label_summary.tsv
 component_card_display_table.tsv
+component_card_theme_gene_summary_texts_long.tsv
 component_go_reactome_rnacentral_theme_coverage_summary.tsv
 component_annotation_coverage.tsv
 unresolved_component_diagnostics.tsv

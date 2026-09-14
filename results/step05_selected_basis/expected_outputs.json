@@ -7,7 +7,7 @@
       "rows_including_header": 406
     },
     "step01_embedding_input_tsv": {
-      "path": "results/step01_ncbi_summary_texts/n21788_geneSPAR-2026-current-summary-only_no-alias-rescue_citations-kept_external-download-cleaned.tsv",
+      "path": "results/step01_ncbi_summary_pubmedbert_input/n21788_geneSPAR-2026-current-summary-only_no-alias-rescue_citations-kept_external-download-cleaned.tsv",
       "n_genes": 21788,
       "note": "Generated locally by Step01 and ignored by Git."
     }

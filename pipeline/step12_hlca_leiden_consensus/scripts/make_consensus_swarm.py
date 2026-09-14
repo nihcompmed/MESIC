@@ -1,4 +1,19 @@
 #!/usr/bin/env python
+"""Write the Step12e swarm file for consensus jobs.
+
+Inputs:
+    ``CONSENSUS_SETTINGS_TSV`` and command/path variables from
+    ``step12_env.sh``.
+
+Outputs:
+    A generated ``step12e_nn40_leiden_consensus.swarm`` file and
+    ``consensus_swarm_manifest.tsv``.
+
+Role:
+    Batch-submission preparation script. It writes commands only; the swarm
+    jobs perform the consensus computation.
+"""
+
 from __future__ import annotations
 
 import os

@@ -1,4 +1,18 @@
 #!/usr/bin/env python
+"""Write Step12a swarm rows for the Leiden robustness sweep.
+
+Inputs:
+    The generated Leiden sweep grid TSV and path/resource variables from
+    ``step12_env.sh``.
+
+Outputs:
+    A generated ``step12a_hlca_leiden_sweep.swarm`` file and
+    ``swarm_manifest.tsv`` with row ranges.
+
+Role:
+    Batch-submission preparation script. It does not run Leiden directly.
+"""
+
 from __future__ import annotations
 
 import os

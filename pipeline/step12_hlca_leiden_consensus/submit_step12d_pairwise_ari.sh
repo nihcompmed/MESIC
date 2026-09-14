@@ -10,7 +10,7 @@ export FIGURE_DIR="${PAIRWISE_FIGURE_DIR}"
 
 mkdir -p "${PAIRWISE_DIR}" "${PAIRWISE_SUMMARY_DIR}" "${PAIRWISE_FIGURE_DIR}" "${LOG_DIR}"
 cd "${REPO_ROOT}"
-"${PYTHON_BIN}" pipeline/step12_hlca_leiden_consensus/scripts/check_inputs.py
+"${PYTHON_BIN}" pipeline/step12_hlca_leiden_consensus/scripts/check_inputs.py --stage pairwise
 "${PYTHON_BIN}" pipeline/step12_hlca_leiden_consensus/scripts/make_candidate_panel.py
 "${PYTHON_BIN}" pipeline/step12_hlca_leiden_consensus/scripts/prepare_exact_pairwise_inputs.py
 "${PYTHON_BIN}" pipeline/step12_hlca_leiden_consensus/scripts/make_exact_pairwise_swarm.py

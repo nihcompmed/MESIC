@@ -269,9 +269,9 @@
   "step": "step09_expression_projection",
   "tracked_inputs": {
     "external_artifacts/README.md": {
-      "bytes": 1572,
-      "rows_including_header": 55,
-      "sha256": "56746f26bfd8d525b261a48be6dd0cf934d746ce385ca8bb2d1e8ad0dd5436af"
+      "bytes": 4921,
+      "rows_including_header": 158,
+      "sha256": "a5d38903c148d630c581ee59a439285c3e9c888f13686db51c1f0095c9e0ba2e"
     },
     "external_artifacts/step09_expression_projection.json": {
       "bytes": 3746,

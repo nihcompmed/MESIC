@@ -1,21 +1,27 @@
 #!/usr/bin/env python
-"""cpp_z.py — Cosine-Preserving Pruning of the *projections* Z (scores).
+"""cpp_z.py - cosine-preserving pruning of the projections Z.
 
-Sibling of ROSS-PCA's CPP, but the pruned object is the score matrix
-Z = X_c·W rather than the loadings W. For interpretability we want each
-component's scores concentrated on a few samples, so we prune the columns of
-Z (equivalently, the rows of Zᵀ) cosine-preservingly — dropping the smallest
-scores while keeping each component's sample-activation direction within angle
-θ — then reconstruct with the trained orthonormal W as decoder:
+Naming note for the MESIC repository: `ross`, `RossPCA`, `rosspca`, and
+`ross_proj`/`ROSS-Proj` are aliases for the same Step04 sparse-projection PCA
+method; they are not separate algorithms. The manuscript describes this
+estimator generically as a sparse PCA-like method because the standalone
+ROSS-PCA method manuscript was under review at the time of submission.
+
+This helper prunes the coordinate matrix Z = X_c W rather than the loadings W.
+For interpretability we want each component's coordinates concentrated on a few
+samples, so we prune the columns of Z cosine-preservingly - dropping the
+smallest coordinates while keeping each component's sample-activation direction
+within angle theta -
+then reconstruct with the trained orthonormal W as decoder:
 
     Z   = X_c W                       (X_c = X − mean)
     Z_p = cosine_prune(Zᵀ, θ).T       (per-column / per-component)
     X̂_c = Z_p Wᵀ                      (decode pruned scores; W stays fixed)
     VE(θ) = 1 − ‖X_c − X̂_c‖² / ‖X_c‖²
 
-At θ=0 nothing is pruned, so the curve starts at the k-subspace VE and decays
-as scores are zeroed. The operating point is chosen by the same dθ/ds
-curvature elbow used by ROSS-PCA.
+At theta=0 nothing is pruned, so the curve starts at the k-subspace VE and
+decays as coordinates are zeroed. The operating point is chosen by the same
+dtheta/ds curvature elbow used by the Step04 sparse-projection fit.
 
 Output: JSON with the (Z-sparsity, reconstruction, VE) Pareto frontier.
 
@@ -46,7 +52,7 @@ def cpp_precompute(M):
     """Precompute sort order and cumulative energy for each row of M.
 
     M is (n_rows, n_cols). For CPP-on-Z we pass Zᵀ, so each row is one
-    component's scores across all samples.
+    component's coordinates across all samples.
     """
     n_rows, n_cols = M.shape
     sort_orders = np.zeros((n_rows, n_cols), dtype=np.intp)

@@ -1,5 +1,16 @@
 #!/usr/bin/env python3
-"""Plot a compact Step10 cardiomyocyte outlier summary figure."""
+"""Plot the compact Step10 cardiomyocyte outlier display figure.
+
+This is a display helper, not a statistical-analysis step. It reads generated
+Step10 outputs: the all-cell Mahalanobis ranking, the selected elastic-net
+coefficient table, and the selected model summary. It then writes a PNG/PDF
+figure plus a small audit table containing the plotted disease-composition and
+coefficient summaries.
+
+The script does not recompute MESIC projections, redefine outlier cells, refit
+the elastic-net model, or change any Step10 statistical result. Component labels
+are shortened only for display.
+"""
 
 from __future__ import annotations
 

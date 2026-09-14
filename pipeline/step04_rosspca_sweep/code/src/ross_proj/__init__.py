@@ -1,9 +1,16 @@
-"""ROSS-Proj — sparse-projection PCA.
+"""ROSS-Proj / RossPCA sparse-projection PCA implementation.
 
-A sibling of ROSS-PCA that adds a smooth penalty on the *projections*
-Z = X_c·W, so each component's scores are sparse (each factor active for only
-a few samples). Aim: interpretability — component j ↔ a small set of
-high-scoring samples. Exact sparsity comes from a pruning step on Z.
+Naming note for the MESIC repository: `ross`, `RossPCA`, `rosspca`, and the
+vendored implementation directory `ross_proj`/`ROSS-Proj` are aliases for the
+same Step04 sparse-projection PCA method; they are not separate algorithms. The
+manuscript describes this estimator generically as a sparse PCA-like method
+because the standalone ROSS-PCA method manuscript was under review at the time
+of submission.
+
+The implementation used here adds a smooth penalty on the *projections*
+Z = X_c·W, so each component's coordinates are concentrated on only a few
+rows. Aim: interpretability - component j corresponds to a small set of
+high-magnitude rows. Exact sparsity comes from a pruning step on Z.
 
 Modular pipeline (each stage returns a typed result; see :mod:`ross_proj.results`)
 

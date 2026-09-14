@@ -71,87 +71,87 @@
   "step": "step14_hlca_unknown_transfer",
   "tracked_inputs": {
     "external_artifacts/step09_expression_projection.json": {
-      "bytes": 3746,
-      "sha256": "d2a6adf28361d202b7d0e85363e0cc34db277343b2ff12932e23cfa27db4fa4e"
+      "bytes": 8421,
+      "sha256": "b566833dc7e9df77ab7f3a4ece8cbcd9ca6616419c6f51ca1aaaa9f16fbc6458"
     },
     "external_artifacts/step14_hlca_unknown_transfer.json": {
-      "bytes": 3347,
-      "sha256": "e0997caa5b3b7d689cd769c5a94397444cf75e6021a19376e6ddd444bd3dedbe"
+      "bytes": 5128,
+      "sha256": "6597faddabef446f2bee3cb8692e4d5735e5de604963f038dc19b8837e634309"
     },
     "pipeline/step14_hlca_unknown_transfer/README.md": {
-      "bytes": 1274,
-      "rows_including_header": 34,
-      "sha256": "c75c813f2e043a6fc3b077c29dc9bb6a8796dd92d3f867f274c331618f51ce74"
+      "bytes": 11277,
+      "sha256": "4addfbfbc87f824ff975c36b0bd657ec4ea2c694db6696ff2fa24e411887eae7",
+      "rows_including_header": 246
     },
     "pipeline/step14_hlca_unknown_transfer/plot_step14_transfer_figures.sh": {
       "bytes": 626,
-      "rows_including_header": 13,
-      "sha256": "c20ff45741f4f584c97a2d0b9cc64892bfdf80918a4b14a11070548edd23fd4a"
+      "sha256": "c20ff45741f4f584c97a2d0b9cc64892bfdf80918a4b14a11070548edd23fd4a",
+      "rows_including_header": 13
     },
     "pipeline/step14_hlca_unknown_transfer/run_step14a_prepare_query_cache.sh": {
       "bytes": 322,
-      "rows_including_header": 10,
-      "sha256": "a300a9ab53eb5ec1da365ff8f660a2174f657228a2ac419e63e5f9b3d8ccd62e"
+      "sha256": "a300a9ab53eb5ec1da365ff8f660a2174f657228a2ac419e63e5f9b3d8ccd62e",
+      "rows_including_header": 10
     },
     "pipeline/step14_hlca_unknown_transfer/run_step14b_cache_reference_scanvi.sh": {
       "bytes": 323,
-      "rows_including_header": 10,
-      "sha256": "a5a4c29d681c0e9083fdc5c8124d0cfad584d4fa199ef3651beaaae2669c6f20"
+      "sha256": "a5a4c29d681c0e9083fdc5c8124d0cfad584d4fa199ef3651beaaae2669c6f20",
+      "rows_including_header": 10
     },
     "pipeline/step14_hlca_unknown_transfer/run_step14c_scanvi_annlevel2_transfer.sh": {
       "bytes": 1399,
-      "rows_including_header": 22,
-      "sha256": "ef59ee8a3ecab7512165ef182284ef6c5163a108f335210c3069f187023e4dd6"
+      "sha256": "ef59ee8a3ecab7512165ef182284ef6c5163a108f335210c3069f187023e4dd6",
+      "rows_including_header": 22
     },
     "pipeline/step14_hlca_unknown_transfer/run_step14d_newp_transfer_and_compare.sh": {
       "bytes": 394,
-      "rows_including_header": 11,
-      "sha256": "d595821b633f60159c0d8507d4d5dd34ba36ab8c46099a7383508acc99107316"
+      "sha256": "d595821b633f60159c0d8507d4d5dd34ba36ab8c46099a7383508acc99107316",
+      "rows_including_header": 11
     },
     "pipeline/step14_hlca_unknown_transfer/scripts/cache_banovich_reference_scanvi.py": {
-      "bytes": 9479,
-      "rows_including_header": 229,
-      "sha256": "ac1ae78d28b88165dc5169afff998a49bac26bc86d252fc3992964c9a6d11fa5"
+      "bytes": 13203,
+      "sha256": "eec02b8aaae2aac27a641c260e711aed9ae071f693a5ddb87b97d283499629a5",
+      "rows_including_header": 315
     },
     "pipeline/step14_hlca_unknown_transfer/scripts/make_annlevel2_unknown_newp_transfer_combined_2x3.py": {
-      "bytes": 11565,
-      "rows_including_header": 357,
-      "sha256": "70fb14afdef8a2e7326df62c1284a8c7add92542d59a43f4ab977cd4e2508c83"
+      "bytes": 12069,
+      "sha256": "5e772fba02e0dfc54f3b8286f0b8ded696ee34a2bac1b98e842b050fdd89ea21",
+      "rows_including_header": 368
     },
     "pipeline/step14_hlca_unknown_transfer/scripts/make_annlevel2_unknown_newp_transfer_uncertainty_density.py": {
-      "bytes": 4915,
-      "rows_including_header": 155,
-      "sha256": "37e97afa87708b733381449d45a55cabe1131933426c1e2acba0306ac86e9f5b"
+      "bytes": 5567,
+      "sha256": "aeddf2cd8e027db91b4a755459776a9d6e5cb41e6887455ba3c6e5917648f667",
+      "rows_including_header": 168
     },
     "pipeline/step14_hlca_unknown_transfer/scripts/make_annlevel2_unknown_newp_transfer_z_umap_four_panel.py": {
-      "bytes": 14966,
-      "rows_including_header": 470,
-      "sha256": "7dcd52121b83c22d095f56e5348c6339e445615bd365ff4f7f42d9c46683cb59"
+      "bytes": 15691,
+      "sha256": "62133324aadc1e9afd6df6df84be6b14b421f782de143af1d20d7e77a5e2c970",
+      "rows_including_header": 484
     },
     "pipeline/step14_hlca_unknown_transfer/scripts/plot_annlevel2_unknown_newp_transfer_composition.py": {
-      "bytes": 13413,
-      "rows_including_header": 449,
-      "sha256": "5d8ca313b1fa4551d97d580d32024c90da9d1b6ab665b020701ece60b6aa9118"
+      "bytes": 16205,
+      "sha256": "66fe2651b9cafffb0288bccffcd7369c0241b85e227e7452ee477e640f6d47fb",
+      "rows_including_header": 519
     },
     "pipeline/step14_hlca_unknown_transfer/scripts/plot_updated_unknown_transfer_overlap.py": {
-      "bytes": 5122,
-      "rows_including_header": 163,
-      "sha256": "f9ba9937d6a417374bf7311fbfd715821156f59e364401ccabec14d01a56b8b1"
+      "bytes": 5679,
+      "sha256": "7723533bb871450d651a6f964caa4ad4e6f2fd1860a5e6f7c1040b96e320ceae",
+      "rows_including_header": 175
     },
     "pipeline/step14_hlca_unknown_transfer/scripts/prepare_annlevel2_query_caches.py": {
-      "bytes": 8011,
-      "rows_including_header": 219,
-      "sha256": "d626d0ca4bcc9a13d08140948381871819b168649f09815f1b1c6cf4d0f8daff"
+      "bytes": 11300,
+      "sha256": "d9bbe5c6fb2e51f07fc36fe381b2f476185ebf0b0c0bc40a96bce3c736f7172b",
+      "rows_including_header": 303
     },
     "pipeline/step14_hlca_unknown_transfer/scripts/run_annlevel2_knn_transfer.py": {
-      "bytes": 10907,
-      "rows_including_header": 232,
-      "sha256": "84d8adcf2651f5ee6dd0612fd4735252ab0637e097a46b8ebebd09f5f23fcc4a"
+      "bytes": 11958,
+      "sha256": "f310bb5ad135d3f01f0beafc56418207b3ab15c2b7a59940e6fa8129fd977a0d",
+      "rows_including_header": 253
     },
     "pipeline/step14_hlca_unknown_transfer/scripts/run_annlevel2_unknown_newp_local_transfer.py": {
-      "bytes": 30570,
-      "rows_including_header": 695,
-      "sha256": "9a9cf02f60cd701e8f468a86c575bf62e0df1d34de9a81436adc7c508ef150e1"
+      "bytes": 34586,
+      "sha256": "705c8c7bf6c8a0bc62dc7678ccf5ee487cf27eb18008b6740aef4bf7274f9ee0",
+      "rows_including_header": 785
     },
     "results/step09_expression_projection/hlca_banovich_kropski/hlca_banovich_kropski_seed021_corefiltered_component_core_overlap.tsv": {
       "bytes": 36052,
@@ -176,17 +176,17 @@
       "rows_including_header": 15,
       "sha256": "2f608123a5e9bd1cd6a9033955c42a9df0bba9715ef32001628a90461a2bbf5f"
     },
-    "results/step15_manuscript_figures/figure_support/nn40_r0p275_consensus95_by_ann_level_2_counts_full.tsv": {
-      "bytes": 406,
-      "rows_including_header": 7,
-      "sha256": "f6be4edd48b1aa12e3d02bf509c3486ddc30b5364dea2ddad656e0eb74e26243"
+    "pipeline/step14_hlca_unknown_transfer/scripts/export_figure7_hlca_unknown_transfer_composition.py": {
+      "bytes": 18852,
+      "sha256": "bb569a0f1fac6ca67fd97a2cbf4faf7c5c94c56e52fb8fd9f0d6a7703b5f0bb7",
+      "rows_including_header": 484
     }
   },
   "tracked_outputs": {
     "results/step14_hlca_unknown_transfer/README.md": {
-      "bytes": 440,
-      "rows_including_header": 9,
-      "sha256": "8080883cd245377d834713fbc4ee387505263a5343d3e24bd331e78a44d0a879"
+      "bytes": 953,
+      "sha256": "26fcc805ec49121d123499c3655bed6b9c5ac46acad9f5a247e16ab5e1c868ef",
+      "rows_including_header": 18
     },
     "results/step14_hlca_unknown_transfer/comparison_newP_blob_vs_scanvi_annlevel2/annlevel2_unknown_x_scanvi_annlevel2_vs_newP_blob_transfer_summary.json": {
       "bytes": 4460,
@@ -299,6 +299,25 @@
       "bytes": 423,
       "rows_including_header": 11,
       "sha256": "8327b75dfc802756be3032102de77cb682f3dc3bba5f4da76265c90aa0412b60"
+    },
+    "figure_plotting/data/figure7_hlca_unknown_transfer_composition_metadata.json": {
+      "bytes": 2108,
+      "sha256": "de1ba2713aa91ef7322ade56c7b22a96214d8065adbf68f582f149a62c79d7f1"
+    },
+    "figure_plotting/data/figure7_hlca_unknown_transfer_composition_segments.tsv": {
+      "bytes": 1156,
+      "sha256": "8e835456409b718c19f46520c5b4109dccff58d023298f17b5f0b8b11f0e98ba",
+      "rows_including_header": 16
+    },
+    "figure_plotting/data/figure7_hlca_unknown_transfer_composition_exact_segments.tsv": {
+      "bytes": 1156,
+      "sha256": "8e835456409b718c19f46520c5b4109dccff58d023298f17b5f0b8b11f0e98ba",
+      "rows_including_header": 16
+    },
+    "figure_plotting/data/figure7_hlca_unknown_transfer_l2_reference_composition.tsv": {
+      "bytes": 225,
+      "sha256": "67cd72cc0c390dc9d4fa862cd956235d409c8e29cd13a4494a06d772b8ca01ac",
+      "rows_including_header": 5
     }
   },
   "transfer_invariants": {

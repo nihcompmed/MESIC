@@ -1,0 +1,69 @@
+{
+  "bridge_script": "pipeline/step13_hlca_multiclass_enet/scripts/export_figure6_hlca_enet_weights.py",
+  "figure_plotting_wrapper": "figure_plotting/scripts/figure6_hlca_enet_weights_from_step13.py",
+  "step13_coefficients_tsv": "results/step13_hlca_multiclass_enet/multiclass_enet_within_0p5pp_sparse_component_coefficients_long.tsv",
+  "figure6_weights_tsv": "figure_plotting/data/figure6_hlca_enet_top_component_weights.tsv",
+  "does_not_read_step15": true,
+  "selection": "within_0p5pp_sparse",
+  "top_n_per_cluster": 5,
+  "weight_definition": "100 * raw_coefficient^2 / sum(raw_coefficient^2) within each cluster_L",
+  "n_rows": 30,
+  "previous_table_status": "matched_step13_derived_table",
+  "cluster_row_counts": {
+    "L1": 5,
+    "L2": 5,
+    "L3": 5,
+    "L4": 5,
+    "L5": 5,
+    "L6": 5
+  },
+  "top_components_by_cluster": {
+    "L1": [
+      "C03",
+      "C19",
+      "C43",
+      "C30",
+      "C36"
+    ],
+    "L2": [
+      "C03",
+      "C32",
+      "C26",
+      "C36",
+      "C01"
+    ],
+    "L3": [
+      "C15",
+      "C35",
+      "C21",
+      "C05",
+      "C41"
+    ],
+    "L4": [
+      "C12",
+      "C21",
+      "C46",
+      "C22",
+      "C29"
+    ],
+    "L5": [
+      "C20",
+      "C21",
+      "C41",
+      "C11",
+      "C50"
+    ],
+    "L6": [
+      "C03",
+      "C40",
+      "C09",
+      "C44",
+      "C13"
+    ]
+  },
+  "sha256": {
+    "step13_coefficients_tsv": "036f90b71e7bb06987b0f699fff38330bc35b692db708dec60a7a42c2dfbdbfc",
+    "figure6_weights_tsv": "b4387d2e13b341dbd1e216f2fe8a7549e8f21d7f6639f3441d28ca06a1ec4f8e"
+  },
+  "display_label_role": "Short labels are plotting abbreviations only; they do not affect model selection or weights."
+}

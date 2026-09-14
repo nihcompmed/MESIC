@@ -1,4 +1,22 @@
 #!/usr/bin/env python3
+"""Render a legacy Step13/Step15 HLCA elastic-net support panel.
+
+Inputs:
+    This display helper reads Step13 multinomial elastic-net coefficients plus
+    Step15 figure-support tables for HLCA level-2 count summaries and component
+    short labels. It does not fit the Step13 model or choose hyperparameters.
+
+Outputs:
+    PNG and PDF panels under ``results/step13_hlca_multiclass_enet/figures``.
+    These rendered figures are ignored local products.
+
+Role:
+    Plotting helper only. The reviewer-facing Step13 analysis contract is the
+    model script and compact model tables. The current Figure 6 notebook input
+    under ``figure_plotting/data`` is numerically validated from Step13 primary
+    coefficients by ``export_figure6_hlca_enet_weights.py``.
+"""
+
 from __future__ import annotations
 
 import os
@@ -202,7 +220,7 @@ def draw_panel_a(ax: plt.Axes, cax: plt.Axes, show_title: bool = True) -> None:
     ax.set_ylabel("Leiden consensus cluster", fontsize=31, labelpad=18)
     if show_title:
         ax.set_title(
-            "New-P core-filtered Leiden consensus vs HLCA level-2 labels",
+            "MESIC core-filtered Leiden consensus vs HLCA level-2 labels",
             fontsize=34,
             weight="bold",
             pad=18,

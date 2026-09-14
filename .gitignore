@@ -7,6 +7,7 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 node_modules/
+.venv_ncbirun/
 .matplotlib/
 .mpl_cache/
 .mplconfig/
@@ -19,10 +20,9 @@ logs/
 *.err
 slurm-*.out
 
-# Local external inputs. Keep only documentation here.
-data/external_reference_inputs/*
-!data/external_reference_inputs/README.md
-!data/external_reference_inputs/NCBI_summary_of_genes.json
+# Local/legacy data cache. Reviewer-facing external and frozen inputs are
+# distributed from supplemental_data/, not from top-level data/.
+data/**
 
 # Large external datasets and prepared expression matrices. Readers place these
 # locally before rerunning the relevant steps; GitHub tracks only manifests.
@@ -45,12 +45,18 @@ results/**/*.npy
 results/**/*.pkl
 results/**/*.pickle
 
-# Step01 materialized text tables are generated locally from the compressed
-# frozen comparison input in data/frozen_inputs/.
-results/step01_ncbi_summary_texts/*.tsv
-results/step01_ncbi_summary_texts/*.sha256
-results/step01_ncbi_summary_texts/step01_*.json
-results/step01_ncbi_summary_texts/split_groups_cleaned_for_embedding/
+# Step00 current source snapshots are retrieval-date products.
+results/step00_ncbi_summary_sources/current_redownload*/
+results/step00_ncbi_summary_sources/current_ftp*/
+
+# Step01 materialized PubMedBERT input tables are generated locally from
+# Supplemental Data/Step00 source tables or from current Step00 source snapshots.
+results/step01_ncbi_summary_pubmedbert_input/*.tsv
+results/step01_ncbi_summary_pubmedbert_input/*.sha256
+results/step01_ncbi_summary_pubmedbert_input/step01_*.json
+results/step01_ncbi_summary_pubmedbert_input/split_groups_cleaned_for_embedding/
+results/step01_ncbi_summary_pubmedbert_input/current_redownload*/
+results/step01_ncbi_summary_pubmedbert_input/current_ftp*/
 
 # Step02 PubMedBERT embeddings are generated locally/on Biowulf from the
 # Step01 TSV. Keep the local result mirror, but do not upload matrices/chunks.
@@ -72,31 +78,31 @@ results/step04_rosspca_sweep/pca_baseline/
 results/step04_rosspca_sweep/**/*.npz
 results/step04_rosspca_sweep/step04_environment_audit.json
 
-# Step05 exports the final selected seed021 basis. Track the stable canonical
-# NPZ because downstream steps depend on it; ignore the duplicate exact-tag copy
-# and local timing output.
-!results/step05_selected_basis/genespar_clean_pubmedbert_k50_selected_rosspca_basis.npz
-results/step05_selected_basis/*_pubmedbert_ross_p.npz
-results/step05_selected_basis/selected_time_v.txt
+# Step05 selected-basis outputs are generated locally from Step04.
+results/step05_selected_basis/*
 
-# Step06 writes fit-specific aliases for the selected simple component-core
-# TSV/GMT. They are byte-identical to the canonical selected files.
-results/step06_component_core_genes/k50_*_component_iterpr_gene_sets_simple.tsv
-results/step06_component_core_genes/k50_*_component_iterpr_gene_sets_simple.gmt
+# Step06 component-core tables are generated locally from Step05.
+results/step06_component_core_genes/*
 
-# Step07 tracks the compact full benchmark result bundle, but local smoke runs
-# and per-fold swarm outputs are scratch/regeneration artifacts.
+# Step07 derived GENCODE labels are generated under results/. The old pipeline
+# input_data mirror is local/legacy only.
+pipeline/step07_gene_class_prediction/input_data/*
+
+# Step07 benchmark outputs are generated locally from Step02, Step05, and the
+# versioned external GENCODE GTF.
 pipeline/step07_gene_class_prediction/*.swarm
+results/step07_gene_class_prediction/*
 results/step07_gene_class_prediction/fold_runs/
 results/step07_gene_class_prediction_smoke*/
 
-# Step08 tracks tabular annotation/enrichment outputs. Optional card figures
-# will be selected explicitly during figure migration.
-results/step08_annotation_enrichment/figures/
+# Step08 annotation/enrichment outputs are generated locally from Step06 and
+# frozen Supplemental Data gene-set snapshots.
+results/step08_annotation_enrichment/*
 
-# Step09 expression inputs and generated cell-level Z matrices are local-only.
-# Track the compact matched-gene, core-overlap, and summary audit files.
-results/step09_expression_projection/**/*.npz
+# Step09 expression inputs and generated projection outputs are local-only.
+# The public contract is in the step README, scripts, and external-artifact
+# manifest; existing tracked results can be cleaned up later by explicit choice.
+results/step09_expression_projection/*
 
 # Step10 tracks compact outlier summaries and model-selection tables. The
 # all-cell ranked ledger and figure renders are regenerated locally.
@@ -125,6 +131,11 @@ results/step12_hlca_leiden_consensus/consensus/cell_confidence/
 results/step12_hlca_leiden_consensus/consensus/within_method_pairwise_ari/
 results/step12_hlca_leiden_consensus/consensus/figures/
 results/step12_hlca_leiden_consensus/consensus/umap/
+results/step12_hlca_leiden_consensus/umap/
+
+# Auxiliary Figure 5 spectral consensus branch. These files are generated or
+# copied locally for provenance validation; they are not shipped as Git output.
+results/step12_hlca_spectral_consensus/
 
 # Step13 tracks compact model-selection and interpretation tables. Held-out
 # per-cell predictions and rendered figures are regenerated locally.
@@ -149,10 +160,17 @@ results/step14_hlca_unknown_transfer/level1_optional/
 # Step15 tracks plotting scripts and compact figure-support inputs. Rendered
 # manuscript figures are local products.
 results/step15_manuscript_figures/figures/
+results/step15_manuscript_figures/executed_notebooks/
+figure_plotting/data/figure4_hcm_outliers_hcm_subset_components_from_step10.tsv
+figure_plotting/notebooks/notused/
+figure/*
+!figure/
+!figure/README.md
 
 # Temporary local staging.
 tmp/
 scratch/
+notused/
 
 # Internal audit notes are not part of the reader-facing GitHub tree.
 GeneSPAR_pipeline_internal_readme.md

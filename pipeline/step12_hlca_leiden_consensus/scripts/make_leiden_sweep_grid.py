@@ -1,4 +1,20 @@
 #!/usr/bin/env python
+"""Generate the Step12a Leiden robustness-sweep grid.
+
+Inputs:
+    ``LEIDEN_N_NEIGHBORS``, ``LEIDEN_RESOLUTIONS``, ``LEIDEN_SEEDS``,
+    ``PRECOMPUTE_SAMPLE_N``, ``METRIC``, and ``LEIDEN_PRECOMPUTE_DIR`` from
+    ``step12_env.sh``.
+
+Outputs:
+    ``leiden_sweep_grid.tsv`` with one row per
+    ``n_neighbors/resolution/seed`` run and a compact grid summary TSV.
+
+Role:
+    Deterministic grid-generation script. It does not open graph caches or run
+    Leiden; preflight cache validation is handled by ``check_inputs.py``.
+"""
+
 from __future__ import annotations
 
 import os

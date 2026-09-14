@@ -1,6 +1,7 @@
 {
   "invariants": {
     "n_background_genes": 21788,
+    "n_component_card_theme_gene_summary_text_rows": 4536,
     "n_components": 50,
     "n_core_gene_rows": 4412,
     "n_enrichment_all_term_rows": 1981,
@@ -63,13 +64,17 @@
       "bytes": 28259,
       "rows_including_header": 10,
       "sha256": "aa0b4015ccbe587cb9b080a654c49e92d7c1ebf647a13ffd12bc6a6cfc8bca4d"
+    },
+    "supplemental_data/ncbi_summary_pubmedbert_input/data/02_cleaned_genept_vs_july2026_ncbi_summary_comparison_n33703.tsv.gz": {
+      "bytes": 2615912,
+      "sha256": "772d3143a2f7cc333c2bf9bcbd7a850055cbd3d665b9d70cd2cdacf2533f579f"
     }
   },
   "tracked_outputs": {
     "results/step08_annotation_enrichment/README.md": {
-      "bytes": 1374,
-      "rows_including_header": 53,
-      "sha256": "5bebbf63b0435e046450e799fe48a756f8924a8dd994c21886e7a69570b1556d"
+      "bytes": 1423,
+      "rows_including_header": 54,
+      "sha256": "6698a627cba53c25f91082248d970a1e89f7c327302c193a99b59cb341022de0"
     },
     "results/step08_annotation_enrichment/component_annotation_coverage.tsv": {
       "bytes": 2551,
@@ -80,6 +85,11 @@
       "bytes": 9713,
       "rows_including_header": 51,
       "sha256": "4adf19b17e9f5407aa283d586ca63f127553810ef5825e406506406f896f586a"
+    },
+    "results/step08_annotation_enrichment/component_card_theme_gene_summary_texts_long.tsv": {
+      "bytes": 3112059,
+      "rows_including_header": 4537,
+      "sha256": "d88d42968ac069ca838b97c9dde92a638cad0b7a3e9bae92614e11a7ad3476ad"
     },
     "results/step08_annotation_enrichment/component_gene_theme_ledger.tsv": {
       "bytes": 292698,
@@ -136,7 +146,7 @@
     }
   },
   "upload_policy": {
-    "reason": "The Step08 GMT snapshots are about 9.3 MB and the tabular result bundle is about 1.3 MB. Tracking them makes enrichment reproducible without live database drift. Optional card figures are generated later only if selected for manuscript figures.",
+    "reason": "The Step08 GMT snapshots are about 9.3 MB and the tracked tabular result bundle is about 4.4 MB. Tracking them makes enrichment reproducible without live database drift. Optional card figures are generated later only if selected for manuscript figures.",
     "track_external_gmt_snapshots": true,
     "track_optional_card_figures_now": false,
     "track_tabular_result_bundle": true
@@ -144,7 +154,7 @@
   "upstream_inputs": {
     "step01_embedding_input_tsv": {
       "note": "Generated locally by Step01 and ignored by Git; required only for the Step08b summary-text phrase audit.",
-      "path": "results/step01_ncbi_summary_texts/n21788_geneSPAR-2026-current-summary-only_no-alias-rescue_citations-kept_external-download-cleaned.tsv",
+      "path": "results/step01_ncbi_summary_pubmedbert_input/n21788_geneSPAR-2026-current-summary-only_no-alias-rescue_citations-kept_external-download-cleaned.tsv",
       "rows": 21788,
       "sha256": "65fc3b5b4a7158835d6a75c15f2f1b841668148393e90b06574cfc48034c854a"
     },

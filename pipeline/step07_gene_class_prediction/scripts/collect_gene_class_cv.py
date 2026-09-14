@@ -1,4 +1,17 @@
 #!/usr/bin/env python
+"""Collect optional per-fold Step07 benchmark outputs.
+
+When Step07 is run through the optional swarm helper, each repeat/fold writes a
+separate directory under `results/step07_gene_class_prediction/fold_runs/`.
+This collector concatenates those fold-local files into the same benchmark
+summary tables produced by the monolithic `run_gene_class_cv.py` wrapper:
+fold metrics, per-class metrics, predictions, fold assignments, M-versus-P
+paired summaries, repeated-run summaries, and collection metadata.
+
+The collector does not fit classifiers, does not rebuild GENCODE labels, and
+does not read raw external files. It only assembles generated Step07 fold
+outputs.
+"""
 import json
 import os
 from pathlib import Path

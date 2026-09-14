@@ -1,8 +1,10 @@
 # Step12: HLCA Leiden Sweep And Consensus
 
 Step12 runs the Banovich/Kropski HLCA Leiden robustness sweep on the Step11
-core-filtered reference graph caches and derives consensus labels. The graph
-caches contain 49 retained axes after component C25 was excluded in Step11.
+core-filtered reference graph caches and derives consensus labels. The
+underlying reference matrix contains 49 retained axes because Step09 dropped
+zero-core-overlap component C25 before writing the HLCA handoff NPZ; Step11
+validates that handoff and builds the graph caches used here.
 
 This step does not remake the selected basis and does not download the HLCA
 expression object.
@@ -39,6 +41,122 @@ graph metric = euclidean
 graph weight mode = exp_distance_median_scale
 ```
 
+Step12e can optionally read this prepared HLCA metadata artifact when writing
+row-level final label tables:
+
+```text
+external_artifacts/hlca_banovich_kropski/banovich_hlca_log_normalized_X_matched_genes_with_annlevels_csr.npz
+```
+
+That NPZ is the Step09-prepared Banovich/Kropski HLCA CSR artifact documented
+in `external_artifacts/step09_expression_projection.json`. In Step12 it is
+used only to copy cell IDs and annotation columns into exported label tables;
+it does not affect Leiden clustering, pairwise ARI, medoid choice, or consensus
+votes. The default `METADATA_NPZ` is empty so row-level label exports have a
+minimal, location-independent schema. Setting `METADATA_NPZ` or
+`Z49_METADATA_TSV` intentionally enriches those row-level tables and changes
+their file hashes.
+
+## Runtime, Threading, And Cache Reuse
+
+Step12 is CPU-oriented. It does not use JAX or GPU kernels directly, although
+device or package differences can enter through upstream Step09 and Step11
+artifacts.
+
+Clean-shell defaults from `step12_env.sh`:
+
+```text
+Step12a swarm threads = 2
+Step12d exact-ARI swarm threads = 1
+Step12e consensus swarm threads = 1
+LOKY_MAX_CPU_COUNT = 1
+OMP_NUM_THREADS = 1
+MKL_NUM_THREADS = 1
+OPENBLAS_NUM_THREADS = 1
+```
+
+If the historical Biowulf standard environment was sourced first, Step12
+preserved the preexisting `OMP_NUM_THREADS=4` because `step12_env.sh` uses
+`${OMP_NUM_THREADS:-1}`. In that launch mode the expected thread settings were:
+
+```text
+Step12a swarm threads = 2
+Step12d exact-ARI swarm threads = 1
+Step12e consensus swarm threads = 1
+LOKY_MAX_CPU_COUNT = 1
+OMP_NUM_THREADS = 4
+MKL_NUM_THREADS = 1
+OPENBLAS_NUM_THREADS = 1
+```
+
+Default `FORCE_RERUN=0` means generated Step12 files are reused when complete.
+For a clean regeneration from Step11 graph caches, either start with an empty
+Step12 result directory or set `FORCE_RERUN=1` for the heavy Step12a, Step12d,
+and Step12e generating jobs. New generated metadata records thread and package
+provenance; older complete generated outputs may lack that runtime block.
+
+The root README records the whole-pipeline run-location table and the local and
+Biowulf package-version snapshots. Step12 itself is driven by `numpy`,
+`pandas`, `scipy`, `scikit-learn`, `igraph`, and `leidenalg`; JAX is not used
+directly in Step12 but can affect the upstream Step09 matrix that Step11
+consumes.
+
+## Reviewer Rerun Choices
+
+For a full Step00-to-Step12 regeneration, Step11 must produce the full
+`nfull` graph caches before Step12a:
+
+```bash
+RUN_PRECOMPUTE=1 bash pipeline/step11_hlca_reference_projection/run_step11_hlca_reference_projection.sh
+```
+
+or, on Biowulf:
+
+```bash
+bash pipeline/step11_hlca_reference_projection/submit_step11_precompute_graphs.sh
+```
+
+Then run Step12 from those caches. Use `FORCE_RERUN=1` when the intent is a
+clean recomputation rather than reuse of local generated outputs:
+
+```bash
+FORCE_RERUN=1 bash pipeline/step12_hlca_leiden_consensus/submit_step12a_leiden_sweep.sh
+bash pipeline/step12_hlca_leiden_consensus/run_step12b_collect_sweep.sh
+bash pipeline/step12_hlca_leiden_consensus/run_step12c_seed_outcomes.sh
+FORCE_RERUN=1 bash pipeline/step12_hlca_leiden_consensus/submit_step12d_pairwise_ari.sh
+bash pipeline/step12_hlca_leiden_consensus/run_step12d_collect_pairwise_ari.sh
+FORCE_RERUN=1 bash pipeline/step12_hlca_leiden_consensus/submit_step12e_consensus.sh
+bash pipeline/step12_hlca_leiden_consensus/run_step12f_collect_consensus.sh
+```
+
+If the Step11 caches are restored from a previous trusted run rather than
+generated in the current run, point Step12 at them:
+
+```bash
+LEIDEN_PRECOMPUTE_DIR=/path/to/precompute \
+bash pipeline/step12_hlca_leiden_consensus/submit_step12a_leiden_sweep.sh
+```
+
+The restored directory must contain the full-cache files:
+
+```text
+leiden_igraph_edges_nn10_euclidean_nfull.npz
+leiden_igraph_edges_nn15_euclidean_nfull.npz
+leiden_igraph_edges_nn20_euclidean_nfull.npz
+leiden_igraph_edges_nn30_euclidean_nfull.npz
+leiden_igraph_edges_nn40_euclidean_nfull.npz
+```
+
+If the goal is only to validate the compact checked-in Step12 summaries, run:
+
+```bash
+bash pipeline/step12_hlca_leiden_consensus/run_step12_check.sh
+```
+
+That validation-only path does not require the ignored Step11 graph caches or
+ignored Step12 sweep directory. If ignored row-level Step12 outputs are present
+locally, add `--check-generated`.
+
 ## Step12a: Sweep Leiden Settings
 
 Generate the full grid:
@@ -71,6 +189,23 @@ results/step12_hlca_leiden_consensus/sweep/
 ```
 
 The sweep directory is a generated Biowulf-scale artifact and is ignored by Git.
+
+Per-run output schema:
+
+```text
+partition NPZ:
+  labels, row_index_in_full_z, row_index_in_full_z49, cell_ids,
+  run_id, resolution, seed, n_neighbors
+
+cluster-count TSV:
+  run_id, method, resolution, seed, n_neighbors, cluster, n_cells, fraction
+
+metadata JSON:
+  run_id, method, algorithm, resolution, seed, n_neighbors, n_cells,
+  n_clusters, cluster-size summaries, fit_seconds, graph_npz,
+  graph_metadata_json, partition_npz, cluster_counts_tsv,
+  threading, package_versions
+```
 
 ## Step12b: Collect Sweep Catalog
 
@@ -161,9 +296,10 @@ Collect the pairwise summaries and optional survival plot:
 bash pipeline/step12_hlca_leiden_consensus/run_step12d_collect_pairwise_ari.sh
 ```
 
-The tracked exact-ARI summary contains the currently available exact-ARI
-comparison rows. A full Step12d rerun regenerates the 27-candidate summary from
-the raw sweep outputs and exact-ARI chunks. In the tracked rows,
+The tracked exact-ARI summary is a compact historical subset with 10 comparison
+rows, while `candidate_settings.tsv` records all 27 recurrent candidates. A
+full Step12d rerun can regenerate a 27-candidate exact-ARI summary from the raw
+sweep outputs and exact-ARI chunks. In the tracked rows,
 `nn40_k6_r0p275_all` has the best fraction of seed pairs with ARI at least
 0.95:
 
@@ -192,6 +328,30 @@ Consensus method:
 ```
 
 The final medoid seed is 493.
+
+Consensus output schema:
+
+```text
+within-method ARI NPZ:
+  ari, mean_ari_per_run, medoid_idx, medoid_seed, n_runs, n_cells
+
+medoid scores TSV:
+  setting_id, run_id, seed, mean_ari_to_other_runs, is_medoid
+
+cluster-label mapping TSV:
+  setting_id, run_id, seed, query_dense_code, query_original_label,
+  matched_medoid_dense_code, matched_medoid_cluster
+
+cell confidence TSV:
+  cell_index, optional metadata columns when METADATA_NPZ or Z49_METADATA_TSV
+  is set, setting_id, consensus_cluster, consensus_dense_code, consensus_confidence,
+  medoid_cluster, medoid_dense_code, medoid_original_label, n_runs, vote_C*
+
+final label TSV:
+  cell_index, optional metadata columns when METADATA_NPZ or Z49_METADATA_TSV
+  is set, leiden_consensus_cluster, leiden_consensus_confidence,
+  leiden_final_label, medoid_cluster, medoid_seed, setting_id
+```
 
 Collect the final consensus tables:
 
@@ -224,11 +384,58 @@ uncertain = 3966
 The 0.90 threshold is also retained as a sensitivity output but is not the
 current final label set.
 
-## Step12g: Figures
+## Optional Figure Handoff
 
-This step can generate diagnostic seed-outcome, pairwise-ARI survival, UMAP,
-and annotation heatmap figures. The figure directories are ignored until the
-final manuscript figure versions are selected.
+The Step12 scripts can generate diagnostic seed-outcome, pairwise-ARI survival,
+UMAP, and annotation heatmap figures. These figure directories are ignored
+until the final manuscript figure versions are selected.
+
+The reviewer-facing Figure 5 handoff is under `figure_plotting/`, not Step15.
+There are two bridges.
+
+The lightweight validation bridge checks the current compact Figure 5 plotting
+tables against the Step12 Leiden final labels:
+
+```bash
+python figure_plotting/scripts/figure5_hlca_umap_inputs_from_step12.py
+```
+
+That bridge validates that the Step12 0.95 final Leiden labels reproduce
+Figure 5 panel A labels and the Leiden side of panel D after mapping `C1` to
+`L1`, through `C6` to `L6`, with `uncertain` unchanged. It does not derive the
+UMAP coordinates, spectral labels, or HLCA level-2 labels.
+
+For full Figure 5 plotting-table regeneration, first compute the shared UMAP
+from the Step09 `X_leiden` matrix:
+
+```bash
+bash pipeline/step12_hlca_leiden_consensus/run_step12h_hlca_umap.sh
+```
+
+Historical Figure 5 UMAP settings are:
+
+```text
+matrix = Step09 X_leiden
+n_neighbors = 40
+min_dist = 0.1
+metric = euclidean
+random_state = 2023
+UMAP_THREADS = 4 in the wrapper
+```
+
+Then run the stricter Figure 5 source bridge after the auxiliary spectral
+branch has produced its nn=30 threshold-0.95 final-label TSV:
+
+```bash
+python figure_plotting/scripts/figure5_hlca_umap_inputs_from_upstream.py
+```
+
+That source bridge reads Step12 Leiden labels, Step12h UMAP coordinates, the
+Step12 auxiliary spectral consensus labels, and the Step09-prepared HLCA
+annotation NPZ. It writes the three notebook input tables under
+`figure_plotting/data/`. UMAP coordinates are seeded but not treated as
+byte-identical across `umap-learn`, numba, BLAS/threading, CPU, or platform
+versions.
 
 Tracked compact figure inputs from this step include:
 
@@ -238,27 +445,36 @@ results/step12_hlca_leiden_consensus/pairwise_ari/summary/
 results/step12_hlca_leiden_consensus/consensus/summary/
 ```
 
-## Manuscript Cross-Check
+## Step12g: Annotation-Level Agreement
 
-The current manuscript sources of record are:
+The final high-confidence Leiden labels are compared with all five HLCA
+annotation levels after the Step12 consensus labels are fixed:
 
-```text
-overleaf_genespar_manuscript/MainText260831.tex
-overleaf_genespar_manuscript/supp260831.tex
+```bash
+bash pipeline/step12_hlca_leiden_consensus/run_step12g_annlevel_agreement.sh
 ```
 
-These files use the same final Step12 branch as the repository:
+By default, Step12g reads:
 
 ```text
-nn40/resolution=0.275
-983/1000 exact-k6 runs
-medoid seed = 493
-0.95 assigned cells = 117928
-0.95 uncertain cells = 3966
+results/step12_hlca_leiden_consensus/consensus/final_labels/final_consensus_labels_threshold_0p95.tsv
+external_artifacts/hlca_banovich_kropski/banovich_hlca_log_normalized_X_matched_genes_with_annlevels_csr.npz
 ```
 
-Older manuscript drafts that mention `nn30`, `995/1000`, `118104` assigned
-cells, or `3790` uncertain cells are not the current manuscript sources.
+It joins the Step12 labels to the Step09-prepared HLCA annotation metadata by
+`cell_index`, the preserved row order of the Banovich/Kropski reference object.
+Step12g uses the annotation arrays only for descriptive agreement metrics; HLCA
+annotations are not used to define the Leiden clusters or choose the consensus
+setting.
+
+This recomputes the ARI, AMI, and V-measure table under:
+
+```text
+results/step12_hlca_leiden_consensus/annlevel_agreement/
+```
+
+The detailed Step12g contract is in
+`pipeline/step12_hlca_leiden_consensus/README_step12g_hlca_annlevel_agreement.md`.
 
 ## Validation
 

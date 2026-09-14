@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import ast
 import hashlib
 import json
 import subprocess
@@ -38,6 +39,42 @@ def test_step12_expected_files_match_manifest() -> None:
             assert sha256_file(path) == facts["sha256"]
             if "rows_including_header" in facts:
                 assert line_count(path) == facts["rows_including_header"]
+
+
+def test_step12_scripts_have_module_docstrings() -> None:
+    script_dir = ROOT / "pipeline/step12_hlca_leiden_consensus/scripts"
+    missing = []
+    for path in sorted(script_dir.glob("*.py")):
+        if ast.get_docstring(ast.parse(path.read_text())) is None:
+            missing.append(path.name)
+    assert missing == []
+
+
+def test_step12_handoff_and_threading_contract() -> None:
+    expected = json.loads(EXPECTED_OUTPUTS.read_text())
+    step11_audit = json.loads(
+        (ROOT / "results/step11_hlca_reference_projection/hlca_reference_matrix_audit.json").read_text()
+    )
+    handoff = expected["step11_handoff_invariants"]
+    assert step11_audit["reference_invariants"]["n_cells"] == handoff["n_cells"]
+    assert step11_audit["reference_invariants"]["retained_n_components"] == handoff["retained_n_components"]
+    assert step11_audit["reference_invariants"]["dropped_component_1based"] == handoff["dropped_component_1based"]
+    assert step11_audit["graph_precompute_parameters"]["input_matrix_key"] == handoff["graph_matrix_key"]
+    assert step11_audit["graph_precompute_parameters"]["metric"] == handoff["graph_metric"]
+    assert step11_audit["graph_precompute_parameters"]["weight_mode"] == handoff["graph_weight_mode"]
+    assert step11_audit["graph_precompute_parameters"]["n_neighbors_values"] == handoff["n_neighbors_values"]
+
+    threading = expected["runtime_threading"]
+    assert threading["clean_wrapper_defaults"]["SWARM_THREADS"] == 2
+    assert threading["clean_wrapper_defaults"]["EXACT_SWARM_THREADS"] == 1
+    assert threading["clean_wrapper_defaults"]["CONSENSUS_SWARM_THREADS"] == 1
+    assert threading["clean_wrapper_defaults"]["OMP_NUM_THREADS"] == 1
+    assert threading["historical_biowulf_standard_if_sourced_before_wrapper"]["OMP_NUM_THREADS"] == 4
+
+
+def test_step12_metadata_enrichment_is_opt_in() -> None:
+    env_text = (ROOT / "pipeline/step12_hlca_leiden_consensus/step12_env.sh").read_text()
+    assert 'export METADATA_NPZ="${METADATA_NPZ:-}"' in env_text
 
 
 def test_step12_final_setting_invariants() -> None:
@@ -98,6 +135,25 @@ def test_step12_checker_passes_for_tracked_bundle() -> None:
         [
             sys.executable,
             "pipeline/step12_hlca_leiden_consensus/scripts/check_step12_hlca_leiden_consensus.py",
+        ],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr + result.stdout
+
+
+def test_step12_checker_validates_generated_outputs_when_present() -> None:
+    expected = json.loads(EXPECTED_OUTPUTS.read_text())
+    paths = [ROOT / relative_path for relative_path in expected["generated_outputs_not_tracked"]]
+    if not all(path.exists() and path.stat().st_size > 0 for path in paths):
+        pytest.skip("Step12 ignored generated outputs are not materialized locally")
+    result = subprocess.run(
+        [
+            sys.executable,
+            "pipeline/step12_hlca_leiden_consensus/scripts/check_step12_hlca_leiden_consensus.py",
+            "--check-generated",
         ],
         cwd=ROOT,
         text=True,

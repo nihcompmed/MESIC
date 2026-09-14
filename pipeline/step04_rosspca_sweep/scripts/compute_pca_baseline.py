@@ -1,4 +1,21 @@
 #!/usr/bin/env python
+"""Compute the ordinary dense PCA baseline for Step04.
+
+Input is the uncentered Step02 PubMedBERT matrix NPZ. This script reads the
+`embeddings` key by default, centers the matrix across genes, and runs
+`sklearn.utils.extmath.randomized_svd` with `k=50`, `seed=2023`, and
+`n_iter=5` for the historical configuration.
+
+Output is written under:
+
+    results/step04_rosspca_sweep/pca_baseline/
+
+The generated NPZ `pubmedbert_pca_baseline.npz` stores `genes`, `P`, `Z`,
+`W`, `mean`, `singular_values`, `explained_variance`, and
+`explained_variance_ratio`. Here `P` and `Z` are the centered-matrix PCA
+scores. The accompanying `metadata.json` is later summarized by
+`summarize_fit_metrics.py`.
+"""
 from __future__ import annotations
 
 import argparse

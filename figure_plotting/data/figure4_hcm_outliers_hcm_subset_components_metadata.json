@@ -1,0 +1,42 @@
+{
+  "figure": "Figure 4",
+  "description": "Prepared plotting data for HCM-enriched cardiomyocyte outlier composition and top-five elastic-net component contributions.",
+  "plotting_data": "figure_plotting/data/figure4_hcm_outliers_hcm_subset_components.tsv",
+  "output_png": "figure/Figure_4.png",
+  "output_tiff": "figure/Figure_4.tif",
+  "output_pdf": "figure/Figure_4.pdf",
+  "output_jpeg": "figure/Figure_4.jpg",
+  "manuscript_png_alias": "figure/fig_hcm_outliers_hcm_subset_components.png",
+  "manuscript_tiff_alias": "figure/fig_hcm_outliers_hcm_subset_components.tif",
+  "manuscript_pdf_alias": "figure/fig_hcm_outliers_hcm_subset_components.pdf",
+  "manuscript_jpeg_alias": "figure/fig_hcm_outliers_hcm_subset_components.jpg",
+  "source_files_within_local_repository_mirror": [
+    "results/step10_cardiomyocyte_outliers/global_ledoitwolf_mahalanobis_drop_zero_core/global_mahalanobis_ranked.tsv",
+    "results/step10_cardiomyocyte_outliers/outlier_enet_saga_unweighted_cv_top1_vs_rest_drop_zero_core/enet_saga_selected_final_coefficients.tsv",
+    "results/step10_cardiomyocyte_outliers/outlier_enet_saga_unweighted_cv_top1_vs_rest_drop_zero_core/enet_saga_selected_model_summary.tsv"
+  ],
+  "notebook_dependency_note": "The plotting notebook reads only this prepared TSV; it does not read the ranked-cell or model coefficient source files.",
+  "panels": {
+    "A": "Disease composition of all cardiomyocytes and global top-one-percent outliers.",
+    "B": "Top five squared-coefficient fractions from the outlier-versus-rest elastic-net model."
+  },
+  "disease_order": [
+    "HCM",
+    "DCM",
+    "NF"
+  ],
+  "component_order_top_to_bottom": [
+    "C11",
+    "C30",
+    "C12",
+    "C08",
+    "C36"
+  ],
+  "layout_notes": [
+    "Panel A does not print the HCM fold-enrichment statistic inside the plot; that statistic is reported in the manuscript text or caption.",
+    "All Panel B percentage labels are drawn outside the bars with dark text.",
+    "The C11 component label remains near the original inside-bar x position because the label is long.",
+    "The other four component labels are shifted right to leave clear space after the outside percentage labels."
+  ],
+  "sha256": "fa607a7c6bfcb466bcaebd8b2b56331826d59ed1b57e1cdcdd0d468803967601"
+}

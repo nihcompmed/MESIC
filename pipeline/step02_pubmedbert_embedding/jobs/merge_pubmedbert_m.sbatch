@@ -22,5 +22,8 @@ source pipeline/step02_pubmedbert_embedding/step02_env.sh
   --input-tsv "${INPUT_TSV}" \
   --npz "${PUBMEDBERT_NPZ}" \
   --gene-column "${GENE_COLUMN}" \
-  --summary-json "${M_OUTBASE}/summary/pubmedbert_clean_n21788_summary_only_embedding_summary.json" \
-  --summary-tsv "${M_OUTBASE}/summary/pubmedbert_clean_n21788_summary_only_embedding_summary.tsv"
+  --expected-n-genes "${EXPECTED_N_GENES}" \
+  --expected-dim "${EXPECTED_EMBEDDING_DIM}" \
+  --expected-npz-sha256 "${EXPECTED_NPZ_SHA256}" \
+  --summary-json "${M_OUTBASE}/summary/${PUBMEDBERT_SUMMARY_BASENAME}.json" \
+  --summary-tsv "${M_OUTBASE}/summary/${PUBMEDBERT_SUMMARY_BASENAME}.tsv"

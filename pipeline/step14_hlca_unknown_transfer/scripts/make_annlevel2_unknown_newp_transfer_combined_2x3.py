@@ -1,4 +1,15 @@
 #!/usr/bin/env python3
+"""Render a combined Step14 uncertainty and Z-UMAP diagnostic figure.
+
+This Step14 plotting helper assembles one uncertainty-density panel plus
+Z-UMAP panels built from generated Step14 transfer outputs and the Step12 MESIC
+Z-UMAP cache. It writes the combined 2x3 diagnostic figure and compact summary
+tables under ``results/step14_hlca_unknown_transfer/figures``.
+
+The script is a figure renderer only. It does not build Step14 caches, rerun
+KNN transfer, or read Step15 manuscript-support files.
+"""
+
 from __future__ import annotations
 
 import importlib.util

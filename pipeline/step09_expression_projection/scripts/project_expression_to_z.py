@@ -1,10 +1,25 @@
 #!/usr/bin/env python3
-"""Project expression matrices into the selected MESIC basis.
+"""Project a cell-by-gene expression matrix into the selected MESIC basis.
 
-This script owns only Step09: exact-symbol gene matching, Z = X @ P, optional
-component dropping based on zero component-core overlap, and per-dataset
-standardization. Downstream clustering/outlier analyses are intentionally left
-to later steps.
+Inputs:
+    1. an expression matrix in H5AD, sparse-CSR NPZ, or dense NPZ format;
+    2. the Step05 selected basis NPZ with arrays ``P`` and ``genes``;
+    3. optionally the Step06 component-core TSV used to identify components
+       whose core genes have zero overlap with the matched expression genes.
+
+Processing:
+    The script performs exact gene-symbol matching between expression columns
+    and basis rows, computes ``Z_cell = X_matched @ P_matched``, optionally
+    drops zero-core-overlap components before projection, and column-standardizes
+    ``Z_cell`` within the input dataset.
+
+Outputs:
+    The generated NPZ contains unstandardized ``Z_cell`` and standardized
+    ``X_leiden`` arrays plus cell IDs, matched genes, retained/dropped component
+    metadata, and standardization means/standard deviations. The companion TSV
+    and JSON files record the gene-matching table, component-core overlap table,
+    and run summary. Downstream Leiden clustering, cardiomyocyte outlier calls,
+    label transfer, and figure generation are intentionally left to later steps.
 """
 
 from __future__ import annotations

@@ -84,18 +84,13 @@
     "results/step12_hlca_leiden_consensus/consensus/figures/nn40_r0p275_consensus_threshold0p95_on_corefiltered_z49_umap_nn40_seed2023.png",
     "results/step12_hlca_leiden_consensus/consensus/umap/newP_corefiltered_z49_umap_nn40_min0p1_seed2023_consensus95.tsv"
   ],
-  "manuscript_cross_check": {
-    "canonical_main_source": "overleaf_genespar_manuscript/MainText260831.tex",
-    "canonical_sources_match_step12_branch": true,
-    "canonical_supplement_source": "overleaf_genespar_manuscript/supp260831.tex",
-    "obsolete_root_level_drafts_not_used": true
-  },
   "pairwise_ari_invariants": {
     "candidate_pairwise_comparisons": 499500,
     "selected_candidate_frac_ari_ge_0p90": 0.9978878878878878,
     "selected_candidate_frac_ari_ge_0p95": 0.9530910910910911,
     "selected_candidate_median_pairwise_ari": 0.9773707053989789,
-    "selected_candidate_setting_id": "nn40_k6_r0p275_all"
+    "selected_candidate_setting_id": "nn40_k6_r0p275_all",
+    "tracked_exact_summary_rows": 10
   },
   "seed_outcome_invariants": {
     "n_neighbors_values": [
@@ -134,9 +129,14 @@
   "step": "step12_hlca_leiden_consensus",
   "tracked_inputs": {
     "pipeline/step12_hlca_leiden_consensus/README.md": {
-      "bytes": 7406,
-      "sha256": "3e9bb41b5189cf0b769193b36a5ac074cef6be010832e03bb5b387886949caaf",
-      "rows_including_header": 276
+      "bytes": 15444,
+      "sha256": "85fcb6fe87e6ba3d424fa6a522cafb4ee7ef990ff86b1d89145f1ff568a5443d",
+      "rows_including_header": 492
+    },
+    "pipeline/step12_hlca_leiden_consensus/README_step12g_hlca_annlevel_agreement.md": {
+      "bytes": 4938,
+      "sha256": "f138eed09baf80886a2c6ca85289980a2e244b23ea536e52b51517c6b0ab64bc",
+      "rows_including_header": 126
     },
     "pipeline/step12_hlca_leiden_consensus/config.sh": {
       "bytes": 117,
@@ -173,130 +173,155 @@
       "sha256": "26ca8d8585c81f49595a1e03a1ce06bb81512ea91ba6780c0a59884bee343ebd",
       "rows_including_header": 12
     },
+    "pipeline/step12_hlca_leiden_consensus/run_step12g_annlevel_agreement.sh": {
+      "bytes": 214,
+      "sha256": "dba8b82165fc054564cda726c255450c8a3639c4d8fdb157402a194a38dbcd84",
+      "rows_including_header": 7
+    },
+    "pipeline/step12_hlca_leiden_consensus/run_step12g_check.sh": {
+      "bytes": 220,
+      "sha256": "7b9ac1913070eb1825b60bc977f1cb23d82c4dafee1e9875890f0c47c6d6ed16",
+      "rows_including_header": 7
+    },
     "pipeline/step12_hlca_leiden_consensus/scripts/analyze_seed_outcomes_by_nn.py": {
-      "bytes": 12338,
-      "sha256": "539b8791693aef552ec5669fe82e455b7192611f7b936464b4523cdb93911200",
-      "rows_including_header": 340
+      "bytes": 12807,
+      "sha256": "bb305690617ba333f3a76637c486f5714f13cd7916c1cbe7c9c10babe9f53661",
+      "rows_including_header": 354
     },
     "pipeline/step12_hlca_leiden_consensus/scripts/check_inputs.py": {
-      "bytes": 1307,
-      "sha256": "ec34f1f942e765d04f3e980c2ce07c107eceb8e83a3e80ce44ca47dcc8598340",
-      "rows_including_header": 50
+      "bytes": 8504,
+      "sha256": "af250e7e18b757679da89d1800d084a68af95079e70ecd8e82f413adf87993fc",
+      "rows_including_header": 242
     },
     "pipeline/step12_hlca_leiden_consensus/scripts/check_step12_hlca_leiden_consensus.py": {
-      "bytes": 10053,
-      "sha256": "b985d13e40d9bc832af71ff0cc109dfeeecef466dfa7a7ae2e0e604bd57edabc",
-      "rows_including_header": 227
+      "bytes": 18778,
+      "sha256": "075595351f0d50f482476650f1ebdc814339955cf3c9321e952b9df35f6a269a",
+      "rows_including_header": 475
+    },
+    "pipeline/step12_hlca_leiden_consensus/scripts/check_step12g_hlca_annlevel_agreement.py": {
+      "bytes": 9061,
+      "sha256": "d1462320fc0dfca415278cb6fb6bcb6359372b04ea49d79993c823cd62484e14",
+      "rows_including_header": 224
     },
     "pipeline/step12_hlca_leiden_consensus/scripts/collect_exact_pairwise_ari.py": {
-      "bytes": 4247,
-      "sha256": "310945208293dd74ea8147baca1c7c3d190d89c3781590f4ebf64889c4399f9c",
-      "rows_including_header": 93
+      "bytes": 4770,
+      "sha256": "387dfb1b094bf72798df797a66116402745e81dcf53ba8394c99a4747809c310",
+      "rows_including_header": 108
     },
     "pipeline/step12_hlca_leiden_consensus/scripts/collect_leiden_consensus.py": {
-      "bytes": 2146,
-      "sha256": "da8d5758762fda24569801f516e184bf4d6bbe0793b29e7ed17ee232cde988b9",
-      "rows_including_header": 61
-    },
-    "pipeline/step12_hlca_leiden_consensus/scripts/collect_leiden_sweep.py": {
-      "bytes": 2560,
-      "sha256": "72a2802d6906d8cc21716b89c8d855ac0dd3fe507effddebc5eca766a057d660",
-      "rows_including_header": 64
-    },
-    "pipeline/step12_hlca_leiden_consensus/scripts/make_candidate_panel.py": {
-      "bytes": 3102,
-      "sha256": "ce0e2767db90ec37dc9ea0f10b727de3d815699a60511cb4bcb8e577331a2731",
-      "rows_including_header": 89
-    },
-    "pipeline/step12_hlca_leiden_consensus/scripts/make_consensus_inputs.py": {
-      "bytes": 2385,
-      "sha256": "dfe53c0f148cfbdad35284ed0e5eb2248e0cf47b334aa24186f179f2e732707f",
-      "rows_including_header": 67
-    },
-    "pipeline/step12_hlca_leiden_consensus/scripts/make_consensus_swarm.py": {
-      "bytes": 1303,
-      "sha256": "7c39eb1a9118f69943710b7a35ff5fa75f464eb60535c4f3a4928e21b8211dfe",
-      "rows_including_header": 38
-    },
-    "pipeline/step12_hlca_leiden_consensus/scripts/make_exact_pairwise_swarm.py": {
-      "bytes": 2850,
-      "sha256": "23a962269eb364aec554601f53857bf50b155bff2d2f6102f6323fa5f8ab8ccb",
+      "bytes": 2664,
+      "sha256": "98be4be772abbf0bf955679f53e293bcc90c583cd0bcc43c819dcc41d9b13feb",
       "rows_including_header": 77
     },
+    "pipeline/step12_hlca_leiden_consensus/scripts/collect_leiden_sweep.py": {
+      "bytes": 3076,
+      "sha256": "2c8bc8d2a70b6e761c7220fe6e649827ce8756977bd338d3edb9e81a3c5e05dd",
+      "rows_including_header": 80
+    },
+    "pipeline/step12_hlca_leiden_consensus/scripts/compute_hlca_annlevel_agreement.py": {
+      "bytes": 14955,
+      "sha256": "d79be17496c2b152c8ec5e4763328355dd84f89dc90966253c3edf19fb72c994",
+      "rows_including_header": 380
+    },
+    "pipeline/step12_hlca_leiden_consensus/scripts/make_candidate_panel.py": {
+      "bytes": 3584,
+      "sha256": "2737154fe6dd3f88c48f6732746d70d18718c6b18ea7ac9064dc64168879d4ff",
+      "rows_including_header": 104
+    },
+    "pipeline/step12_hlca_leiden_consensus/scripts/make_consensus_inputs.py": {
+      "bytes": 2917,
+      "sha256": "767c0fb356bbfb4702b30fb6f7473375d9f9f4f4e988ece2f9c2f44787a7dd67",
+      "rows_including_header": 83
+    },
+    "pipeline/step12_hlca_leiden_consensus/scripts/make_consensus_swarm.py": {
+      "bytes": 1695,
+      "sha256": "17466c2adfab9c7fe3bff3aa129a0c29444a7b1c73be1ad55b50d3a9a0ea9ecf",
+      "rows_including_header": 53
+    },
+    "pipeline/step12_hlca_leiden_consensus/scripts/make_exact_pairwise_swarm.py": {
+      "bytes": 3327,
+      "sha256": "9f70cea80e52875177f11b78a83ffcd0cab33e139888184599615f4a75941c71",
+      "rows_including_header": 93
+    },
     "pipeline/step12_hlca_leiden_consensus/scripts/make_leiden_swarms.py": {
-      "bytes": 2468,
-      "sha256": "715bb23605e45a61802cde02af63c06bb14f264ed7799306c88dd1cc4b9f960b",
-      "rows_including_header": 64
+      "bytes": 2835,
+      "sha256": "5ba77d0eaa5957dbaf1d011d1d4722c94bb410ca0ee69f91287688ba7d01a4ce",
+      "rows_including_header": 78
     },
     "pipeline/step12_hlca_leiden_consensus/scripts/make_leiden_sweep_grid.py": {
-      "bytes": 2686,
-      "sha256": "94d5ee0bbfa5c96ddff8450d25a6185be161a9de4c95448919fe490546e6db03",
-      "rows_including_header": 84
+      "bytes": 3212,
+      "sha256": "c344f9cf78371475220bba67a5d46b27b6a263166af7817da632c01f091a40b2",
+      "rows_including_header": 100
     },
     "pipeline/step12_hlca_leiden_consensus/scripts/partition_metrics.py": {
-      "bytes": 2867,
-      "sha256": "3e107d89b50ad3ebf6a89de23b7e67287ad6569114e0775b9c2d02be1bd9f5aa",
-      "rows_including_header": 73
+      "bytes": 3306,
+      "sha256": "e1639a240d842ac8d6825c2e973b2e15a721947dbba25e96b358a617d16495a9",
+      "rows_including_header": 87
     },
     "pipeline/step12_hlca_leiden_consensus/scripts/plot_pairwise_ari_survival_by_nn.py": {
-      "bytes": 5739,
-      "sha256": "3960b71c5dd67ee88a180fa79cba68b6005af8a91dcc52ec5e382e2266cca022",
-      "rows_including_header": 134
+      "bytes": 6238,
+      "sha256": "7da1c9aa676d619484b19a10a09c70518326da0a0ad90e44600445cd72299807",
+      "rows_including_header": 149
     },
     "pipeline/step12_hlca_leiden_consensus/scripts/prepare_exact_pairwise_inputs.py": {
-      "bytes": 4189,
-      "sha256": "6e3b4bfa8f1d7db0fe60113fa239cbeffe4eb30c99f3f6bc38ee6ec7d9f444ae",
-      "rows_including_header": 111
+      "bytes": 6626,
+      "sha256": "ab8c54038cf3aaf1825c0e26a3f98a4849d3a27244113b4225320d36da6e6b32",
+      "rows_including_header": 155
     },
     "pipeline/step12_hlca_leiden_consensus/scripts/run_consensus_setting.py": {
-      "bytes": 15590,
-      "sha256": "f3320ea4314b329d6ce437ff977dccb6441e3b8ed9b836eff22bd8f963405667",
-      "rows_including_header": 385
+      "bytes": 18310,
+      "sha256": "8e046f97a98df52272714d155cbbc01e12ca64caa2058927e74ca84f48cced8b",
+      "rows_including_header": 445
     },
     "pipeline/step12_hlca_leiden_consensus/scripts/run_exact_pairwise_chunk.py": {
-      "bytes": 4296,
-      "sha256": "2ab75641ca5beb3b72cd7f9c612f772da25fa1a6ae0a3299bec54d1e9801bbc3",
-      "rows_including_header": 112
+      "bytes": 6313,
+      "sha256": "a28c0f3d166b0b40c01b713331b0b62b31c0d9d08e39e55c8e91453e7a4449f9",
+      "rows_including_header": 162
     },
     "pipeline/step12_hlca_leiden_consensus/scripts/run_grid_chunk.py": {
-      "bytes": 7140,
-      "sha256": "deddffeffcd8e5cad5a195f11c3ddeeaf7748ddc720b3d035a1056a2a6e1ffaa",
-      "rows_including_header": 188
+      "bytes": 11741,
+      "sha256": "e44c3dc4d86f953f9d3c83fe18850b633473c5d2e87f55e28f1067e6e72f720e",
+      "rows_including_header": 296
     },
     "pipeline/step12_hlca_leiden_consensus/step12_env.sh": {
-      "bytes": 7312,
-      "sha256": "ef487f524c0692b5e9fb97df172e9b8533ed6869f0d984a915aca49d7adeca67",
+      "bytes": 7191,
+      "sha256": "17f82c4e668d94e522938044cb46fadcd5850608963d687fdace36b4e65ea535",
       "rows_including_header": 155
     },
     "pipeline/step12_hlca_leiden_consensus/submit_step12a_leiden_sweep.sh": {
-      "bytes": 821,
-      "sha256": "6ae7565df9fc26b82e3d49e0eb2ed9f7a09a829a932ef1e208754575442151ae",
-      "rows_including_header": 17
+      "bytes": 913,
+      "sha256": "17ccdb1056020e6e6a90ed06b1ad677fd9f2e20949b5d3d1cc6a78dc02de4a4d",
+      "rows_including_header": 18
     },
     "pipeline/step12_hlca_leiden_consensus/submit_step12d_pairwise_ari.sh": {
-      "bytes": 1044,
-      "sha256": "471ad09d96b04d6b4537ca4f5441df5c36ec1094ff63d200e5e6bff52fb24e6a",
+      "bytes": 1061,
+      "sha256": "367634f89d6e964a3e1d53948fcdf3b1181212a28b2bac8b84741cad7e4d76ef",
       "rows_including_header": 20
     },
     "pipeline/step12_hlca_leiden_consensus/submit_step12e_consensus.sh": {
-      "bytes": 1064,
-      "sha256": "927d7233b28ce33d248b2b85ae087c69b70921dae7d011072b1483441e6ec229",
+      "bytes": 1082,
+      "sha256": "5d1c8ef48757a3918af578be797022cd4418eb4e5597ff9668705f8e49554669",
       "rows_including_header": 20
     },
     "results/step11_hlca_reference_projection/expected_outputs.json": {
-      "bytes": 6639,
-      "sha256": "ffc37403a0041428930300cb53dcb73052bb6ff1d3ea3c48d8f9f38568c1f0d2"
+      "bytes": 6850,
+      "sha256": "5eca3e230598010111c0fe8ad2a6942762b8ea741ef4d4c664df8ccbe08abe08"
     },
     "results/step11_hlca_reference_projection/hlca_reference_matrix_audit.json": {
-      "bytes": 3887,
-      "sha256": "61f752c72be128c61befce8dc1e85514ace8222cfa39cac0216b4a3890b1a194"
+      "bytes": 4578,
+      "sha256": "2f5037e473c42a489a436065b45b7735ee8355a486244e174458223b02d3f67b"
+    },
+    "pipeline/step12_hlca_leiden_consensus/scripts/runtime_provenance.py": {
+      "bytes": 1448,
+      "sha256": "da2ed6fd954a53761ab4e64368f78dbb0ba0111ec6ede72665b6c3fd9dbc71f3",
+      "rows_including_header": 51
     }
   },
   "tracked_outputs": {
     "results/step12_hlca_leiden_consensus/README.md": {
-      "bytes": 1022,
-      "sha256": "14280be1126012b283ddab81a9c7e0d3181205eb1022b54d657c9a7b87032c10",
-      "rows_including_header": 38
+      "bytes": 1650,
+      "sha256": "2d82c7576309525560449b93010fa72fd3ca837d6e40b692ce5615fd7de72035",
+      "rows_including_header": 48
     },
     "results/step12_hlca_leiden_consensus/consensus/consensus_settings.tsv": {
       "bytes": 270,
@@ -382,5 +407,43 @@
     "track_raw_sweep_partitions": false,
     "track_row_level_final_labels": false,
     "track_seed_outcome_summaries": true
+  },
+  "step11_handoff_invariants": {
+    "n_cells": 121894,
+    "retained_n_components": 49,
+    "dropped_component_1based": [
+      25
+    ],
+    "graph_matrix_key": "X_leiden",
+    "graph_metric": "euclidean",
+    "graph_weight_mode": "exp_distance_median_scale",
+    "n_neighbors_values": [
+      10,
+      15,
+      20,
+      30,
+      40
+    ]
+  },
+  "runtime_threading": {
+    "clean_wrapper_defaults": {
+      "SWARM_THREADS": 2,
+      "EXACT_SWARM_THREADS": 1,
+      "CONSENSUS_SWARM_THREADS": 1,
+      "LOKY_MAX_CPU_COUNT": 1,
+      "OMP_NUM_THREADS": 1,
+      "MKL_NUM_THREADS": 1,
+      "OPENBLAS_NUM_THREADS": 1
+    },
+    "historical_biowulf_standard_if_sourced_before_wrapper": {
+      "SWARM_THREADS": 2,
+      "EXACT_SWARM_THREADS": 1,
+      "CONSENSUS_SWARM_THREADS": 1,
+      "LOKY_MAX_CPU_COUNT": 1,
+      "OMP_NUM_THREADS": 4,
+      "MKL_NUM_THREADS": 1,
+      "OPENBLAS_NUM_THREADS": 1
+    },
+    "cache_reuse_default": "FORCE_RERUN=0 reuses complete generated Step12 artifacts; use FORCE_RERUN=1 or empty output directories for clean regeneration."
   }
 }

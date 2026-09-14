@@ -1,4 +1,19 @@
 #!/usr/bin/env python
+"""Materialize the recurrent Leiden settings selected for exact ARI checks.
+
+Inputs:
+    The Step12b sweep catalog and ``LEIDEN_SETTING_SPECS`` from
+    ``step12_env.sh``.
+
+Outputs:
+    ``candidate_settings.tsv`` plus the ignored ``candidate_runs.tsv`` listing
+    all partition NPZ files selected for the configured candidate settings.
+
+Role:
+    Generating preparation script for Step12d. It filters existing sweep
+    outputs and does not run Leiden or compute ARI values.
+"""
+
 from __future__ import annotations
 
 import os
@@ -52,10 +67,10 @@ def main() -> None:
             raise SystemExit(f"No runs found for {spec}")
 
         runs = runs.sort_values("seed").reset_index(drop=True)
-        missing_paths = [p for p in runs["partition_npz"].astype(str).head(5) if not Path(p).exists()]
+        missing_paths = [p for p in runs["partition_npz"].astype(str) if not Path(p).exists()]
         if missing_paths:
             raise SystemExit(
-                "At least one partition_npz path is missing on this filesystem. "
+                "At least one selected partition_npz path is missing on this filesystem. "
                 f"Example: {missing_paths[0]}"
             )
 

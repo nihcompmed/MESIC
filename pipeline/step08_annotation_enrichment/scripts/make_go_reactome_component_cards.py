@@ -1,4 +1,15 @@
 #!/usr/bin/env python3
+"""Render optional Step08 component annotation cards from generated TSV tables.
+
+Inputs are Step08 tabular outputs in `results/step08_annotation_enrichment/` by
+default: `component_label_summary.tsv`, `component_theme_summary.tsv`, and
+`unresolved_component_diagnostics.tsv`. The script writes publication-style card
+figures under `results/step08_annotation_enrichment/figures/`.
+
+This is a display helper only. It does not change enrichment statistics,
+component labels, or gene-theme assignments.
+"""
+
 from __future__ import annotations
 
 import csv

@@ -1,5 +1,22 @@
 #!/usr/bin/env python3
-"""Merge Step02 PubMedBERT chunk NPZ files into the final M matrix."""
+"""Merge Step02 PubMedBERT chunk NPZ files into the final matrix `M`.
+
+Input chunks are produced by `embed_pubmedbert_chunk.py` from the Step01
+21,788-row NCBI summary TSV. This script requires all chunk NPZ files to be
+present, concatenates their uncentered PubMedBERT embeddings, sorts rows by the
+stored `source_indices`, and checks that the merged gene order exactly matches
+the Step01 input TSV.
+
+The final output is:
+
+    results/step02_pubmedbert_embedding/
+    genespar_2026_summary_only_external_download_cleaned_n21788_pubmedbert_dense.npz
+
+The final NPZ stores `genes`, `embeddings`, `raw_embeddings`,
+`source_indices`, and `token_lengths`. For the historical analysis,
+`embeddings` is the uncentered 21,788 x 768 PubMedBERT matrix `M`; centering is
+performed downstream, not in Step02.
+"""
 
 from __future__ import annotations
 
@@ -17,7 +34,7 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_INPUT_TSV = (
     REPO_ROOT
     / "results"
-    / "step01_ncbi_summary_texts"
+    / "step01_ncbi_summary_pubmedbert_input"
     / "n21788_geneSPAR-2026-current-summary-only_no-alias-rescue_citations-kept_external-download-cleaned.tsv"
 )
 DEFAULT_OUTBASE = REPO_ROOT / "results" / "step02_pubmedbert_embedding"

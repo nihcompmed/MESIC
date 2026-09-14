@@ -1,25 +1,62 @@
 {
   "step": "step09_expression_projection",
-  "policy": "Large expression inputs are not tracked by Git. Place each artifact at expected_repo_location before running Step09 wrappers, or override the wrapper environment variable listed below.",
+  "policy": "Large expression inputs are not tracked by Git or included in Supplemental Data. Place each exact prepared artifact at expected_repo_location before running Step09 wrappers, or override the wrapper environment variable listed below.",
   "large_inputs": {
     "cardiomyocyte_h5ad": {
       "expected_repo_location": "external_artifacts/cardiomyocyte/sample_heart_data.h5ad",
       "override_env_var": "CARDIOMYOCYTE_H5AD",
       "local_provenance_label": "datasets/cardiomyopathy/sample_heart_data.h5ad",
+      "required_for_exact_existing_results": true,
+      "release_upload_status": "not uploaded to GitHub or Supplemental Data; too large for the 30 MB Supplemental Data limit",
       "public_source": {
         "source_website_url": "https://singlecell.broadinstitute.org/single_cell/study/SCP1303/single-nuclei-profiling-of-human-dilated-and-hypertrophic-cardiomyopathy#study-download",
         "publication_url": "https://doi.org/10.1038/s41586-022-04817-8",
         "source_project": "Broad Single Cell Portal project SCP1303, Chaffin et al. processed single-nucleus cardiomyopathy data",
-        "source_files_used_locally": [
-          "DCM_HCM_Expression_Matrix_V1.mtx",
-          "DCM_HCM_Expression_Matrix_barcodes_V1.tsv",
-          "DCM_HCM_MetaData_V1.txt",
-          "DCM_HCM_UMAP_V1.txt"
+        "source_files_required_for_preparation": [
+          {
+            "filename": "DCM_HCM_Expression_Matrix_V1.mtx",
+            "description": "SCP1303 log-normalized CellBender expression MatrixMarket file; this is the expression matrix used for Step09, not the raw-count matrix.",
+            "bytes": 18193430792,
+            "sha256": "e92edf96f7fe48467ea57c616935ad0ebd1cb7ad5c114534e535afeb128e88ed"
+          },
+          {
+            "filename": "DCM_HCM_Expression_Matrix_barcodes_norm_V1.tsv",
+            "description": "Cell/barcode order paired with DCM_HCM_Expression_Matrix_V1.mtx.",
+            "bytes": 12961482,
+            "sha256": "34f825f61724758586f354ec41f5b323eccf3d57743bed04514b36756f58c710"
+          },
+          {
+            "filename": "DCM_HCM_Expression_Matrix_genes_norm_V1.tsv",
+            "description": "Gene-feature order paired with DCM_HCM_Expression_Matrix_V1.mtx.",
+            "bytes": 893575,
+            "sha256": ""
+          },
+          {
+            "filename": "DCM_HCM_MetaData_V1.txt",
+            "description": "SCP1303 cell metadata used to populate obs fields.",
+            "bytes": 186648760,
+            "sha256": "023ad8617e049df82c4067b4e306f2aff824f5aae9a35fd50e4385a62259891c"
+          },
+          {
+            "filename": "DCM_HCM_UMAP_V1.txt",
+            "description": "SCP1303 UMAP coordinate file used to populate obsm/X_umap.",
+            "bytes": 44778551,
+            "sha256": "bd588612060856d4c5af3e50d351e841912c530dff6a56feda8e3a32b14f8cc1"
+          }
         ],
-        "exact_expected_artifact_status": "sample_heart_data.h5ad is a local H5AD object derived from the SCP1303 processed data, not a file we should assume is downloadable with this exact name from the portal."
+        "files_explicitly_not_used": [
+          "DCM_HCM_Expression_Matrix_raw_counts_V1.mtx",
+          "human_dcm_hcm_scportal_03.17.2022.h5ad"
+        ],
+        "preparation_script": "pipeline/step09_expression_projection/scripts/prepare_cardiomyocyte_h5ad_from_scp1303.py",
+        "supplemental_cell_id_file": "supplemental_data/step09_cardiomyocyte_sample/data/genept_cardiomyocyte_sample_heart_cell_ids_n15846.tsv",
+        "supplemental_cell_id_file_sha256": "7816ab4541f414bc543fcb48a4f41da9edc970021901f0af0440a58c906d1483",
+        "exact_expected_artifact_status": "sample_heart_data.h5ad is a prepared local H5AD object derived from SCP1303 processed data, not an original portal filename.",
+        "current_repository_status": "The release repository now contains a preparation script that rebuilds a Step09-ready cardiomyocyte H5AD from SCP1303 source files plus the frozen 15,846-cell Supplemental Data list. It does not claim byte-identical reconstruction of incidental Scanpy objects in the old local H5AD."
       },
       "input_format": "h5ad",
       "bytes": 663779091,
+      "size_mib": 633.03,
       "sha256": "8e2917cf41100918ce61ca68577b565abc9f49b8971186b9621e894ecc85fdb4",
       "matrix_shape": [
         15846,
@@ -33,16 +70,42 @@
       "expected_repo_location": "external_artifacts/hlca_banovich_kropski/banovich_hlca_log_normalized_X_matched_genes_with_annlevels_csr.npz",
       "override_env_var": "HLCA_BANOVICH_CSR_NPZ",
       "local_provenance_label": "prepared Banovich/Kropski HLCA log-normalized CSR matrix from upstream local preprocessing",
+      "required_for_exact_existing_results": true,
+      "release_upload_status": "not uploaded to GitHub or Supplemental Data; too large for the 30 MB Supplemental Data limit",
       "public_source": {
         "cellxgene_collection_url": "https://cellxgene.cziscience.com/collections/6f6d381a-7701-4781-935c-db10d30de293",
         "hca_atlas_url": "https://data.humancellatlas.org/hca-bio-networks/lung/atlases/lung-v1-0",
         "publication_url": "https://doi.org/10.1038/s41591-023-02327-2",
         "source_project": "The integrated Human Lung Cell Atlas v1.0 core object from Sikkema et al.",
-        "source_file_to_download": "HLCA core .h5ad from CELLxGENE/HCA; direct signed download URLs may be temporary and should be obtained from the current download button.",
-        "exact_expected_artifact_status": "The expected CSR NPZ is a local prepared Banovich/Kropski subset extracted from the HLCA core object, not a public original file."
+        "source_file_to_download": "HLCA core .h5ad from CELLxGENE/HCA.",
+        "cellxgene_collection_id": "6f6d381a-7701-4781-935c-db10d30de293",
+        "cellxgene_collection_version_id": "3e480820-4fd0-4722-84e3-4602f8c28a70",
+        "cellxgene_dataset_id": "066943a2-fdac-4b29-b348-40cede398e4e",
+        "cellxgene_dataset_version_id": "688185ad-11c2-4172-a53a-f4f1f4076860",
+        "cellxgene_direct_h5ad_url": "https://datasets.cellxgene.cziscience.com/688185ad-11c2-4172-a53a-f4f1f4076860.h5ad",
+        "source_files_required_for_preparation": [
+          {
+            "filename": "hlca_lung_v1_0_core_584944cells.h5ad",
+            "expected_repo_location": "external_artifacts/hlca_core/hlca_lung_v1_0_core_584944cells.h5ad",
+            "description": "Versioned integrated Human Lung Cell Atlas v1.0 core H5AD from CELLxGENE/HCA; the preparation script uses h5ad X, not raw/X counts.",
+            "bytes": 5873612847,
+            "sha256": "1cbdde1e513a31bdb6a3f70296e2d0612760d2af4032e239c94596ea87b44007"
+          }
+        ],
+        "upstream_generated_inputs_required_for_preparation": [
+          "results/step05_selected_basis/genespar_clean_pubmedbert_k50_selected_rosspca_basis.npz"
+        ],
+        "preparation_script": "pipeline/step09_expression_projection/scripts/prepare_hlca_banovich_kropski_csr_from_hlca_core.py",
+        "exact_expected_artifact_status": "The expected CSR NPZ is a prepared Banovich/Kropski subset extracted from the HLCA core object, not a public original file.",
+        "preparation_rule": "Select HLCA core cells with dataset == Banovich_Kropski_2020, use the log-normalized h5ad X matrix, match genes by exact symbols from var/feature_name against the Step05 basis genes, keep the 17522 shared genes in expression-matrix order, and embed the listed HLCA annotation-level arrays.",
+        "files_explicitly_not_used": [
+          "raw/X counts"
+        ],
+        "current_repository_status": "The release repository now contains a preparation script that rebuilds this Step09-ready CSR NPZ from the versioned HLCA core H5AD and the Step05 selected MESIC basis."
       },
       "input_format": "csr-npz",
       "bytes": 1377033360,
+      "size_mib": 1313.24,
       "sha256": "888ad8489671048827e595cdf194d67695ac20c4582c2a2dd2bd31c31ae2d91a",
       "matrix_shape": [
         121894,
@@ -54,5 +117,5 @@
       "notes": "Prepared Banovich/Kropski subset of HLCA used to make the 121894 x 49 core-filtered Step09 Z matrix. C25 is dropped here because it has zero matched core-gene overlap."
     }
   },
-  "source_status_for_submission": "Public source websites are documented. The exact Step09 artifacts still need either deposition or checked preprocessing scripts before claiming full Step09 rerun reproducibility from a public clone."
+  "source_status_for_submission": "Public source websites are documented. The cardiomyocyte Step09-ready H5AD can be regenerated from SCP1303 public files plus the frozen Supplemental Data cell-id list. The prepared Banovich/Kropski HLCA CSR NPZ can be regenerated from the versioned HLCA core H5AD plus the Step05 selected MESIC basis. These heavy preparation jobs were not rerun during this audit; the exact historical prepared-artifact SHA256 checksums remain recorded for users who supply the old prepared files directly."
 }

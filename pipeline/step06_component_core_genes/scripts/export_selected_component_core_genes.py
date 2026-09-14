@@ -1,4 +1,18 @@
 #!/usr/bin/env python
+"""Export fixed-point participation-ratio core genes for the MESIC basis.
+
+This Step06 script reads the selected Step05 basis NPZ, verifies that its gene
+order matches the Step01 PubMedBERT input TSV, computes a fixed-point
+participation-ratio core for each selected component, and writes component-core
+gene tables under `results/step06_component_core_genes/`.
+
+The script is a deterministic table exporter. It does not refit RossPCA, does
+not read top-level `data/`, and does not run any Slurm or swarm job. Its only
+inputs are generated upstream pipeline outputs: the Step05 selected basis, the
+Step01 summary-text TSV used to define gene order, and the Step05 component
+summary used for validation. It also reads the Step05 selected-basis metadata
+JSON to record the selected fit tag in Step06 outputs.
+"""
 from __future__ import annotations
 
 import argparse
@@ -13,7 +27,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[3]
 STEP01_INPUT_TSV = (
-    "results/step01_ncbi_summary_texts/"
+    "results/step01_ncbi_summary_pubmedbert_input/"
     "n21788_geneSPAR-2026-current-summary-only_no-alias-rescue_citations-kept_"
     "external-download-cleaned.tsv"
 )
@@ -84,15 +98,18 @@ def repo_path(path: Path) -> str:
         return str(path)
 
 
-def write_tsv(path: Path, rows: list[dict]):
+def write_tsv(path: Path, rows: list[dict], fieldnames: list[str] | None = None):
     rows = list(rows)
     if not rows:
         raise ValueError(f"No rows to write for {path}")
-    columns: list[str] = []
-    for row in rows:
-        for key in row:
-            if key not in columns:
-                columns.append(key)
+    if fieldnames is None:
+        columns: list[str] = []
+        for row in rows:
+            for key in row:
+                if key not in columns:
+                    columns.append(key)
+    else:
+        columns = list(fieldnames)
     with path.open("w", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=columns, delimiter="\t", extrasaction="ignore")
         writer.writeheader()
@@ -255,6 +272,7 @@ def main():
     summary_rows: list[dict] = []
     long_rows: list[dict] = []
     preview_rows: list[dict] = []
+    component_core_gene_lists: list[list[str]] = []
     membership = np.zeros((n_genes, n_components), dtype=bool)
 
     for component in range(n_components):
@@ -267,6 +285,7 @@ def main():
         selected_scores = scores[selected]
         selected_sq = sq[selected]
         selected_genes = genes[selected]
+        component_core_gene_lists.append(selected_genes.tolist())
         cumulative = np.cumsum(selected_sq)
         pos_energy = float(selected_sq[selected_scores > 0].sum())
         neg_energy = float(selected_sq[selected_scores < 0].sum())
@@ -331,10 +350,23 @@ def main():
             if rank <= args.top_preview:
                 preview_rows.append(row)
 
+    wide_columns = [f"C{component + 1:02d}" for component in range(n_components)]
+    max_core_count = max(len(gene_list) for gene_list in component_core_gene_lists)
+    wide_rows = [
+        {
+            component_code: component_core_gene_lists[component][rank]
+            if rank < len(component_core_gene_lists[component])
+            else ""
+            for component, component_code in enumerate(wide_columns)
+        }
+        for rank in range(max_core_count)
+    ]
+
     simple_path = outdir / "selected_component_iterpr_gene_sets_simple.tsv"
     gmt_path = outdir / "selected_component_iterpr_gene_sets_simple.gmt"
     summary_path = outdir / "selected_component_core_gene_summary.tsv"
     long_path = outdir / "selected_component_core_genes_long.tsv"
+    wide_path = outdir / "selected_component_core_genes_wide.tsv"
     preview_path = outdir / f"selected_component_core_genes_top{args.top_preview}_preview.tsv"
     background_path = outdir / "selected_n21788_modeled_gene_background.txt"
     metadata_path = outdir / "step06_component_core_genes_metadata.json"
@@ -342,6 +374,7 @@ def main():
     write_tsv(simple_path, simple_rows)
     write_tsv(summary_path, summary_rows)
     write_tsv(long_path, long_rows)
+    write_tsv(wide_path, wide_rows, fieldnames=wide_columns)
     write_tsv(preview_path, preview_rows)
     background_path.write_text("\n".join(genes.tolist()) + "\n")
     with gmt_path.open("w") as handle:
@@ -403,6 +436,7 @@ def main():
             "fit_specific_simple_gmt": repo_path(fit_specific_gmt),
             "summary_tsv": repo_path(summary_path),
             "long_tsv": repo_path(long_path),
+            "wide_tsv": repo_path(wide_path),
             "preview_tsv": repo_path(preview_path),
             "background_txt": repo_path(background_path),
         },

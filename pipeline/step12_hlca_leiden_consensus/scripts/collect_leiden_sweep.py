@@ -1,4 +1,20 @@
 #!/usr/bin/env python
+"""Collect Step12a Leiden partition metadata into a sweep catalog.
+
+Inputs:
+    The generated Step12a grid TSV, per-run metadata JSON files, and per-run
+    cluster-count TSV files under the ignored sweep directory.
+
+Outputs:
+    ``leiden_partition_catalog.tsv``, ``completion_audit.tsv``,
+    ``leiden_resolution_cluster_count_summary.tsv``, and optionally the
+    concatenated cluster-count table.
+
+Role:
+    Collection script. It audits completed sweep rows and does not rerun
+    missing Leiden partitions.
+"""
+
 from __future__ import annotations
 
 import json

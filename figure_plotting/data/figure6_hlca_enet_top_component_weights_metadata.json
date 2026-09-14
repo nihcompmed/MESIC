@@ -1,0 +1,25 @@
+{
+  "figure": "Figure 6",
+  "notebook": "figure_plotting/notebooks/figure6_hlca_enet_component_weights_3x2.ipynb",
+    "output_png": "figure/Figure_6.png",
+    "output_tiff": "figure/Figure_6.tif",
+    "output_pdf": "figure/Figure_6.pdf",
+    "output_jpeg": "figure/Figure_6.jpg",
+    "manuscript_png_alias": "figure/fig_hlca_enet_multinomial_beta2_contribution_panelB_shortnames_notitle.png",
+    "manuscript_tiff_alias": "figure/fig_hlca_enet_multinomial_beta2_contribution_panelB_shortnames_notitle.tif",
+    "manuscript_pdf_alias": "figure/fig_hlca_enet_multinomial_beta2_contribution_panelB_shortnames_notitle.pdf",
+    "manuscript_jpeg_alias": "figure/fig_hlca_enet_multinomial_beta2_contribution_panelB_shortnames_notitle.jpg",
+  "older_same_input_notebook": "figure_plotting/notebooks/figure6_hlca_enet_component_weights.ipynb",
+  "source_inputs": [
+    "results/step13_hlca_multiclass_enet/multiclass_enet_within_0p5pp_sparse_component_coefficients_long.tsv"
+  ],
+  "step13_bridge_script": "pipeline/step13_hlca_multiclass_enet/scripts/export_figure6_hlca_enet_weights.py",
+  "figure_plotting_bridge_wrapper": "figure_plotting/scripts/figure6_hlca_enet_weights_from_step13.py",
+  "plotting_inputs": [
+    "figure_plotting/data/figure6_hlca_enet_top_component_weights.tsv"
+  ],
+  "selection": "within_0p5pp_sparse",
+  "weight_definition": "100 * raw_coefficient^2 / sum(raw_coefficient^2) within each cluster_L",
+  "n_rows": 30,
+  "notes": "The table stores the five displayed squared-coefficient-fraction bars per L1-L6 cluster; the notebook only plots these values. The Step13 bridge script writes this table from Step13 primary coefficients and does not read Step15 manuscript-support files. Short labels are display abbreviations only and do not affect model selection, coefficients, ranks, or percent weights."
+}

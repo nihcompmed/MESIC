@@ -1,4 +1,26 @@
 #!/usr/bin/env python
+"""Run Step08 external annotation enrichment for MESIC component cores.
+
+Inputs:
+  * Step06 component-core table:
+    `results/step06_component_core_genes/selected_component_iterpr_gene_sets_simple.tsv`
+  * Step06 modeled-gene background:
+    `results/step06_component_core_genes/selected_n21788_modeled_gene_background.txt`
+  * Frozen GO, Reactome, and RNAcentral GMT snapshots in
+    `supplemental_data/step08_annotation_gene_sets/data/`
+
+Outputs are written to `results/step08_annotation_enrichment/` by default:
+  * all tested/enriched gene-set terms
+  * collapsed component theme summaries
+  * per-gene theme ledger
+  * component label, coverage, card-display, and unresolved-diagnostic tables
+  * run metadata including exact input checksums
+
+The default GMT snapshots are checksum-locked because Step08 is intended to
+reproduce the reported MESIC results, not to silently follow future database
+updates from GO, Reactome, or RNAcentral.
+"""
+
 from __future__ import annotations
 
 import csv
@@ -12,8 +34,21 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 STEP_DIR = Path(__file__).resolve().parents[1]
-EXTERNAL = STEP_DIR / "external_gene_sets"
+EXTERNAL = Path(
+    os.environ.get(
+        "STEP08_GENE_SET_DIR",
+        ROOT / "supplemental_data/step08_annotation_gene_sets/data",
+    )
+)
 ASSIGN_SCRIPT = STEP_DIR / "scripts" / "assign_component_themes_from_gene_sets.py"
+
+EXPECTED_GMT_SHA256 = {
+    "GO_BP": "a7d42e7a48340ddbd5c7373e7ae3828039f181dbdbfa7f9d06731d95dfd8f82e",
+    "GO_CC": "808aad756405607f2e61238d65932738e52bfc967ecc49fb9c9c61575543eabf",
+    "GO_MF": "95403ef026c8118326c5fcd2465475d96b641d3836cac1b627b887f51750f1b1",
+    "Reactome": "89983d5c1f0af11c52edfeee7323eb425580ac6281d387a528562ab1787ce56b",
+    "RNAcentral": "aa0b4015ccbe587cb9b080a654c49e92d7c1ebf647a13ffd12bc6a6cfc8bca4d",
+}
 
 
 def default_path(env_name: str, relative: str) -> Path:
@@ -90,6 +125,15 @@ def validate_inputs(gmts: list[tuple[str, Path]]) -> None:
     missing = [path for path in missing if not path.exists()]
     if missing:
         raise FileNotFoundError("Missing Step08 inputs:\n" + "\n".join(str(path) for path in missing))
+    for source, path in gmts:
+        expected = EXPECTED_GMT_SHA256[source]
+        observed = file_sha256(path)
+        if observed != expected:
+            raise ValueError(
+                f"{public_path(path)} does not match the frozen Step08 {source} "
+                f"GMT checksum: {observed} != {expected}. Exact reproduction uses "
+                "the Supplemental Data Step08 GMT snapshots."
+            )
 
 
 def run_assignment(gmts: list[tuple[str, Path]]) -> None:
@@ -211,6 +255,7 @@ def write_wrapper_metadata(gmts: list[tuple[str, Path]], summary_path: Path, car
         "purpose": "GO/Reactome/RNAcentral enrichment for selected Step 06 fixed-point PR component cores.",
         "core": public_path(CORE),
         "background": public_path(BACKGROUND),
+        "gene_set_dir": public_path(EXTERNAL),
         "outdir": public_path(OUTDIR),
         "assign_script": public_path(ASSIGN_SCRIPT),
         "default_max_term_size": DEFAULT_MAX_TERM_SIZE,

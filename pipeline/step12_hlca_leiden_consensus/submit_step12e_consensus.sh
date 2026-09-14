@@ -11,7 +11,7 @@ export SWARM_FILE="${CONSENSUS_SWARM_FILE}"
 
 mkdir -p "${CONSENSUS_DIR}" "${CONSENSUS_SUMMARY_DIR}" "${CELL_CONFIDENCE_DIR}" "${FINAL_LABEL_DIR}" "${CONSENSUS_FIGURE_DIR}" "${ARI_VECTOR_DIR}" "${LOG_DIR}"
 cd "${REPO_ROOT}"
-"${PYTHON_BIN}" pipeline/step12_hlca_leiden_consensus/scripts/check_inputs.py
+"${PYTHON_BIN}" pipeline/step12_hlca_leiden_consensus/scripts/check_inputs.py --stage consensus
 "${PYTHON_BIN}" pipeline/step12_hlca_leiden_consensus/scripts/make_consensus_inputs.py
 "${PYTHON_BIN}" pipeline/step12_hlca_leiden_consensus/scripts/make_consensus_swarm.py
 

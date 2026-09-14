@@ -2,7 +2,7 @@
   "step": "06_component_core_genes",
   "purpose": "Fixed-point PR core genes for each selected P component.",
   "basis_npz": "results/step05_selected_basis/genespar_clean_pubmedbert_k50_selected_rosspca_basis.npz",
-  "input_tsv": "results/step01_ncbi_summary_texts/n21788_geneSPAR-2026-current-summary-only_no-alias-rescue_citations-kept_external-download-cleaned.tsv",
+  "input_tsv": "results/step01_ncbi_summary_pubmedbert_input/n21788_geneSPAR-2026-current-summary-only_no-alias-rescue_citations-kept_external-download-cleaned.tsv",
   "gene_column": "gene_name",
   "fit_tag": "k50_ls1_seed021_random_normalized",
   "score_matrix_key": "P",
@@ -29,6 +29,7 @@
     "fit_specific_simple_gmt": "results/step06_component_core_genes/k50_ls1_seed021_random_normalized_component_iterpr_gene_sets_simple.gmt",
     "summary_tsv": "results/step06_component_core_genes/selected_component_core_gene_summary.tsv",
     "long_tsv": "results/step06_component_core_genes/selected_component_core_genes_long.tsv",
+    "wide_tsv": "results/step06_component_core_genes/selected_component_core_genes_wide.tsv",
     "preview_tsv": "results/step06_component_core_genes/selected_component_core_genes_top20_preview.tsv",
     "background_txt": "results/step06_component_core_genes/selected_n21788_modeled_gene_background.txt"
   },

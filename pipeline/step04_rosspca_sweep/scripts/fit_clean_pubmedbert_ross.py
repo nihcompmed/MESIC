@@ -1,4 +1,35 @@
 #!/usr/bin/env python
+"""Fit one Step04 RossPCA sparse-projection model for a manifest row.
+
+Naming note: `ross`, `RossPCA`, `rosspca`, and the vendored Python module name
+`ross_proj`/`ROSS-Proj` are repository aliases for the same Step04
+sparse-projection PCA method; they are not separate algorithms in this
+pipeline. The manuscript describes this estimator generically as a sparse
+PCA-like method because the standalone ROSS-PCA method manuscript was under
+review at the time of submission.
+
+Input is the uncentered Step02 PubMedBERT matrix NPZ:
+
+    results/step02_pubmedbert_embedding/
+    genespar_2026_summary_only_external_download_cleaned_n21788_pubmedbert_dense.npz
+
+The script reads the `embeddings` key by default, calls the vendored
+`ross_proj.fit_projection` implementation, and passes the uncentered matrix to
+that estimator. The estimator centers internally and returns the feature mean,
+loadings `W`, and coordinate matrix `Z`.
+
+For the historical sweep, this script is run once for each of the 404 rows in
+`results/step04_rosspca_sweep/manifest/rosspca_run_manifest.tsv`. Shared
+defaults are `k=50`, `lambda_ortho=0.1`, `total_steps=5000`, and
+`subsample_fraction=0.05`; `lambda_score`, `init`, and `seed` come from the
+manifest row.
+
+Per-fit output is written to `results/step04_rosspca_sweep/fits/<fit_tag>/`.
+The generated NPZ `pubmedbert_ross_p.npz` stores `genes`, `P`, `Z`, `W`, and
+`mean`. For the historical dimensions, `P` and `Z` are 21,788 x 50, `W` is
+50 x 768, and `mean` is length 768. `P` is the same coordinate matrix as `Z` in
+this export.
+"""
 from __future__ import annotations
 
 import argparse
@@ -37,7 +68,7 @@ def report_path(value: str | Path) -> str:
 
 
 def parse_args():
-    ap = argparse.ArgumentParser(description="Fit RossPCA on cleaned n21788 PubMedBERT embeddings.")
+    ap = argparse.ArgumentParser(description="Fit Step04 RossPCA on cleaned n21788 PubMedBERT embeddings.")
     ap.add_argument("--npz", default=os.environ.get("PUBMEDBERT_NPZ", str(DEFAULT_INPUT_NPZ)))
     ap.add_argument("--embedding-key", default=os.environ.get("ROSS_EMBEDDING_KEY", "embeddings"))
     ap.add_argument("--k", type=int, default=int(os.environ.get("ROSS_K", "50")))

@@ -1,6 +1,7 @@
 {
   "scripts": {
-    "plot:step04": "node pipeline/step04_rosspca_sweep/scripts/plot_k50_lambda_sweep.js"
+    "plot:step04": "python pipeline/step04_rosspca_sweep/scripts/plot_k50_lambda_sweep_energy_size.py",
+    "plot:step04:legacy-js": "node pipeline/step04_rosspca_sweep/scripts/plot_k50_lambda_sweep.js"
   },
   "dependencies": {
     "@napi-rs/canvas": "0.1.100"

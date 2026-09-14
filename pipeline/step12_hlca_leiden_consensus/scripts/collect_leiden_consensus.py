@@ -1,4 +1,20 @@
 #!/usr/bin/env python
+"""Collect Step12e consensus-setting outputs into tracked compact summaries.
+
+Inputs:
+    ``CONSENSUS_SETTINGS_TSV``, per-setting consensus summary JSON files, and
+    generated final-label TSV files under ``FINAL_LABEL_DIR``.
+
+Outputs:
+    ``consensus_setting_summary.tsv`` and
+    ``final_label_counts_by_threshold.tsv`` under the consensus summary
+    directory.
+
+Role:
+    Collection script. It summarizes existing consensus outputs and does not
+    rerun pairwise ARI, medoid selection, or label assignment.
+"""
+
 from __future__ import annotations
 
 import json

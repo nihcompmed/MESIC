@@ -1,4 +1,23 @@
 #!/usr/bin/env python
+"""Validate the generated Step04 sweep summaries.
+
+This is a file-contract check, not a rerun of RossPCA. It verifies that the
+Step04 result folder contains the manifest, RossPCA metrics table, ordinary
+PCA baseline metrics, grouped summary, combined model-selection points, and
+collector metadata.
+
+Historical defaults checked here are:
+
+    k = 50
+    n_rosspca_fits = 404
+    n_pca_baseline = 1
+    selected_fit_tag = k50_ls1_seed021_random_normalized
+
+The check confirms that every manifest row has a metrics row, that no RossPCA
+fits are reported missing by the collector, that all RossPCA and PCA-baseline
+rows use `k=50`, and that the expected selected-fit row is present with the
+expected lambda/init/seed/core-size values.
+"""
 from __future__ import annotations
 
 import csv

@@ -1,0 +1,26 @@
+panel	label	n_cells	color	display_order
+A_leiden_consensus	L1	39728	#009E73	1
+A_leiden_consensus	L2	26839	#E69F00	2
+A_leiden_consensus	L3	23677	#3B73D9	3
+A_leiden_consensus	L4	17730	#D81B60	4
+A_leiden_consensus	L5	6794	#6A5ACD	5
+A_leiden_consensus	L6	3160	#7CB342	6
+A_leiden_consensus	uncertain	3966	#9E9E9E	7
+B_spectral_consensus	S1	36081	#009E73	1
+B_spectral_consensus	S2	30325	#E69F00	2
+B_spectral_consensus	S3	23402	#3B73D9	3
+B_spectral_consensus	S4	17974	#D81B60	4
+B_spectral_consensus	S5	6784	#6A5ACD	5
+B_spectral_consensus	S6	7301	#7CB342	6
+B_spectral_consensus	uncertain	27	#9E9E9E	7
+C_hlca_level_2	Myeloid	45483	#4E79A7	1
+C_hlca_level_2	Alveolar epithelium	25657	#F28E2B	2
+C_hlca_level_2	Lymphoid	17896	#59A14F	3
+C_hlca_level_2	Blood vessels	15099	#E15759	4
+C_hlca_level_2	Airway epithelium	11449	#B07AA1	5
+C_hlca_level_2	Fibroblast lineage	3151	#76B7B2	6
+C_hlca_level_2	Lymphatic EC	2396	#EDC948	7
+C_hlca_level_2	Smooth muscle	583	#FF9DA7	8
+C_hlca_level_2	Mesothelium	164	#9C755F	9
+C_hlca_level_2	Hematopoietic stem cells	13	#BAB0AC	10
+C_hlca_level_2	Submucosal Gland	3	#8CD17D	11

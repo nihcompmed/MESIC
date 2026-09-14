@@ -1,0 +1,71 @@
+{
+  "step": "step00_ncbi_summary_sources",
+  "deterministic_scope": "Frozen Supplemental Data path only; current NCBI FTP/HTML source audit outputs are retrieval-date products and are not listed as deterministic generated outputs.",
+  "supplemental_inputs": {
+    "supplemental_data/ncbi_summary_pubmedbert_input/data/00_genept_released_ncbi_summary_snapshot_n33703.json.gz": {
+      "sha256": "e45b08aa64e8039635267c93e9f5a8be48da64b19547f92d575256cce3d037d8"
+    },
+    "supplemental_data/ncbi_summary_pubmedbert_input/data/01_july2026_genept_vs_ncbi_gene_summary_snapshot_n33703.tsv.gz": {
+      "sha256": "04403644023f10b671f70a62136fbdb308eb4552af7fc80cb23b4a893fbb9078"
+    },
+    "supplemental_data/ncbi_summary_pubmedbert_input/data/02_cleaned_genept_vs_july2026_ncbi_summary_comparison_n33703.tsv.gz": {
+      "sha256": "772d3143a2f7cc333c2bf9bcbd7a850055cbd3d665b9d70cd2cdacf2533f579f",
+      "uncompressed_sha256": "3e8b4a38da1b9a99c1004faf1fd21a48f7933afb25dde3a98985065bf59d908f"
+    },
+    "supplemental_data/ncbi_summary_pubmedbert_input/data/03_pubmedbert_ncbi_summary_input_n21788.tsv.gz": {
+      "sha256": "3c3a6ebc1aca2c8afdcc430e63d08e3f2d778018a2c8b0fe143f940b944c5d1d",
+      "uncompressed_sha256": "65fc3b5b4a7158835d6a75c15f2f1b841668148393e90b06574cfc48034c854a"
+    }
+  },
+  "generated_outputs": {
+    "results/step00_ncbi_summary_sources/gene_universe_n33703_symbols.txt": {
+      "sha256": "2ef632c48693ea4f81379c14cb937fff5c951857cf34bfa428cbf0998058794a"
+    },
+    "results/step00_ncbi_summary_sources/gene_universe_n33703_symbols.tsv": {
+      "sha256": "0ec917622a088b869ad9edb847b30fdc2d7001d42ab045311cad83bacb4f34fb"
+    },
+    "results/step00_ncbi_summary_sources/step00_gene_universe_metadata.json": {
+      "sha256": "9ffca440936c689e71aa39d55d1a5f62a7e767793f097a27af5a577e06d319a9"
+    },
+    "results/step00_ncbi_summary_sources/step00_gene_universe_checksums.sha256": {
+      "sha256": "8ad5aa9ef3d121bf7a6abfa12ace43e2ee6f016fd658baf9d6ff62eb8e3a69fd"
+    },
+    "results/step00_ncbi_summary_sources/gene_summary_comparison_genePT_vs_geneSPAR_2026_cleaned_for_embedding.tsv.gz": {
+      "sha256": "772d3143a2f7cc333c2bf9bcbd7a850055cbd3d665b9d70cd2cdacf2533f579f",
+      "uncompressed_sha256": "3e8b4a38da1b9a99c1004faf1fd21a48f7933afb25dde3a98985065bf59d908f"
+    },
+    "results/step00_ncbi_summary_sources/step00_ncbi_summary_comparison_metadata.json": {
+      "sha256": "62deea957e672533b3ede96b91c48b4575409c0e0ad805585aca03d9c80f1aed"
+    },
+    "results/step00_ncbi_summary_sources/step00_ncbi_summary_comparison_summary.tsv": {
+      "sha256": "aa59ad23b86bd889418ce486defc05188c90ea6deb8facb1f056400f34c9bc2d"
+    },
+    "results/step00_ncbi_summary_sources/step00_ncbi_summary_comparison_checksums.sha256": {
+      "sha256": "af8429c460345aecef063f9096bfada62dce9963433cd950db75667d08470528"
+    }
+  },
+  "counts": {
+    "n_genept_universe": 33703,
+    "n_genePT_collected_has_summary": 20593,
+    "n_geneSPAR_collected_2026_has_summary": 21788,
+    "n_both_have_summary": 20391,
+    "n_genePT_only_has_summary": 202,
+    "n_geneSPAR_2026_only_has_summary": 1397,
+    "n_neither_has_summary": 11713,
+    "n_cleaned_summary_equal": 26742,
+    "n_cleaned_summary_different": 6961
+  },
+  "september_4_2026_current_ftp_source_audit": {
+    "n_current_nonempty_summary_rows": 21819,
+    "n_frozen_final_pubmedbert_input_rows": 21788,
+    "n_overlap_genes": 21729,
+    "n_current_only_not_in_frozen_final": 90,
+    "n_frozen_final_missing_from_current": 59,
+    "n_overlap_identical_text": 21171,
+    "n_overlap_different_text": 558,
+    "fraction_frozen_final_genes_recovered_by_current": 0.9972920873875528,
+    "fraction_current_genes_found_in_frozen_final": 0.9958751546816994,
+    "jaccard_current_vs_frozen_final_gene_sets": 0.993189505439254,
+    "fraction_overlap_genes_with_identical_text": 0.9743200331354411
+  }
+}

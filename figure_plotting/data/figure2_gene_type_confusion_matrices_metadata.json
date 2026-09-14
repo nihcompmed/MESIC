@@ -1,0 +1,58 @@
+{
+  "figure": "Figure 2",
+  "description": "Prepared row-normalized XGBoost GENCODE gene-type confusion matrices for plotting only.",
+  "generated_by": "pipeline/step07_gene_class_prediction/scripts/export_figure2_gene_type_confusion_matrices.py",
+  "plotting_data": "figure_plotting/data/figure2_gene_type_confusion_matrices_row_percent.tsv",
+  "output_png": "figure/Figure_2.png",
+  "output_tiff": "figure/Figure_2.tif",
+  "output_pdf": "figure/Figure_2.pdf",
+  "output_jpeg": "figure/Figure_2.jpg",
+  "manuscript_png_alias": "figure/figure2_gene_type_xgb_confusion_matrices.png",
+  "manuscript_tiff_alias": "figure/figure2_gene_type_xgb_confusion_matrices.tif",
+  "manuscript_pdf_alias": "figure/figure2_gene_type_xgb_confusion_matrices.pdf",
+  "manuscript_jpeg_alias": "figure/figure2_gene_type_xgb_confusion_matrices.jpg",
+  "source_files_within_repository": [
+    "results/step07_gene_class_prediction/predictions.tsv.gz",
+    "results/step07_gene_class_prediction/metadata.json",
+    "results/step07_gene_class_prediction/label_counts.tsv"
+  ],
+  "classifier": "XGB",
+  "features": [
+    {
+      "panel": "A",
+      "feature": "M",
+      "representation": "PubMedBERT semantic embeddings"
+    },
+    {
+      "panel": "B",
+      "feature": "P",
+      "representation": "MESIC gene embedding"
+    }
+  ],
+  "n_classes": 13,
+  "class_order": [
+    "protein_coding",
+    "miRNA",
+    "snoRNA",
+    "lncRNA",
+    "unprocessed_pseudogene",
+    "transcribed_unprocessed_pseudogene",
+    "IG_V_gene",
+    "TR_J_gene",
+    "TR_V_gene",
+    "snRNA",
+    "processed_pseudogene",
+    "rRNA",
+    "unitary_pseudogene"
+  ],
+  "row_percent_column": "row_percent",
+  "row_prediction_total_definition": "Total held-out predictions for each feature and true_label, including predicted classes with zero counts.",
+  "annotation_rule": "Cell labels show rounded row percentages for values >=0.5; values below 0.5 are omitted to avoid near-zero clutter.",
+  "step07_design": {
+    "n_repeats": 5,
+    "n_splits": 5,
+    "seed": 20260717
+  },
+  "does_not_read_step15": true,
+  "sha256": "cae99cc4762141bdb76f76eddc81c74b11b526fd36aa3060d1b0b2f6c3ea0002"
+}

@@ -1,6 +1,22 @@
 #!/usr/bin/env python
+"""Pack selected Step12 partitions for exact pairwise-ARI jobs.
+
+Inputs:
+    ``candidate_runs.tsv`` from ``make_candidate_panel.py`` and partition NPZ
+    files produced by the Step12a Leiden sweep.
+
+Outputs:
+    Ignored label matrices, run tables, label-stat TSV files, and an
+    ``exact_pairwise_label_manifest.tsv`` under the pairwise-ARI directory.
+
+Role:
+    Generating preparation script for Step12d. It converts partition labels to
+    dense uint8 rows so chunk jobs can compute exact all-pairs ARI efficiently.
+"""
+
 from __future__ import annotations
 
+import json
 import os
 from pathlib import Path
 
@@ -8,6 +24,7 @@ import numpy as np
 import pandas as pd
 
 from partition_metrics import dense_codes, load_labels
+from runtime_provenance import package_versions, threading_report
 
 
 def parse_setting_ids() -> list[str]:
@@ -17,6 +34,33 @@ def parse_setting_ids() -> list[str]:
 def comb2(x: np.ndarray) -> np.ndarray:
     x64 = x.astype(np.int64, copy=False)
     return x64 * (x64 - 1) // 2
+
+
+def validate_prepared_label_bundle(
+    matrix_path: Path,
+    runs_path: Path,
+    stats_path: Path,
+    expected_runs: pd.DataFrame,
+) -> int | None:
+    required = [matrix_path, runs_path, stats_path]
+    if not all(path.exists() and path.stat().st_size > 0 for path in required):
+        return None
+    labels = np.load(matrix_path, mmap_mode="r")
+    stats = pd.read_csv(stats_path, sep="\t")
+    runs_written = pd.read_csv(runs_path, sep="\t")
+    if labels.ndim != 2:
+        raise SystemExit(f"Prepared label matrix {matrix_path} must be 2D, got {labels.shape}")
+    if labels.shape[0] != len(expected_runs):
+        raise SystemExit(f"{matrix_path} rows={labels.shape[0]} but expected {len(expected_runs)} runs")
+    if len(stats) != len(expected_runs) or len(runs_written) != len(expected_runs):
+        raise SystemExit(f"Prepared label bundle row count mismatch for {matrix_path}")
+    if stats["run_id"].astype(str).tolist() != expected_runs["run_id"].astype(str).tolist():
+        raise SystemExit(f"Prepared label stats run order mismatch for {matrix_path}")
+    if runs_written["run_id"].astype(str).tolist() != expected_runs["run_id"].astype(str).tolist():
+        raise SystemExit(f"Prepared label runs table order mismatch for {matrix_path}")
+    if int(stats["n_cells"].min()) != int(stats["n_cells"].max()) or int(stats["n_cells"].iloc[0]) != labels.shape[1]:
+        raise SystemExit(f"Prepared label stats n_cells mismatch for {matrix_path}")
+    return int(labels.shape[1])
 
 
 def main() -> None:
@@ -37,23 +81,21 @@ def main() -> None:
         matrix_path = labels_dir / f"labels_dense_uint8__{setting_id}.npy"
         runs_path = labels_dir / f"runs__{setting_id}.tsv"
         stats_path = labels_dir / f"label_stats__{setting_id}.tsv"
-        if (
-            os.environ.get("FORCE_RERUN", "0") != "1"
-            and matrix_path.exists()
-            and runs_path.exists()
-            and stats_path.exists()
-            and matrix_path.stat().st_size > 0
-        ):
+        n_cells_existing = None
+        if os.environ.get("FORCE_RERUN", "0") != "1":
+            n_cells_existing = validate_prepared_label_bundle(matrix_path, runs_path, stats_path, runs)
+        if n_cells_existing is not None:
             print(f"[skip] prepared labels for {setting_id}", flush=True)
-            stats = pd.read_csv(stats_path, sep="\t")
             rows.append(
                 {
                     "setting_id": setting_id,
                     "n_runs": int(len(runs)),
-                    "n_cells": int(stats["n_cells"].iloc[0]),
+                    "n_cells": n_cells_existing,
                     "labels_npy": str(matrix_path),
                     "runs_tsv": str(runs_path),
                     "label_stats_tsv": str(stats_path),
+                    "threading_json": json.dumps(threading_report("step12d_prepare_exact_pairwise_inputs")),
+                    "package_versions_json": json.dumps(package_versions(["numpy", "pandas"])),
                 }
             )
             continue
@@ -97,6 +139,8 @@ def main() -> None:
                 "labels_npy": str(matrix_path),
                 "runs_tsv": str(runs_path),
                 "label_stats_tsv": str(stats_path),
+                "threading_json": json.dumps(threading_report("step12d_prepare_exact_pairwise_inputs")),
+                "package_versions_json": json.dumps(package_versions(["numpy", "pandas"])),
             }
         )
         print(f"[done] prepared labels for {setting_id}: {matrix_path}", flush=True)

@@ -1,4 +1,18 @@
 #!/usr/bin/env python3
+"""Render Step14 transferred Unknown cells on the Step12 MESIC Z UMAP.
+
+This Step14 plotting helper reads the Step09 Banovich/Kropski MESIC Z NPZ, the
+Step12 consensus UMAP cache, the Step14 query MESIC Z cache, and the Step14
+joined transfer comparison ledger. It projects selected query cells onto the
+reference Z-UMAP by distance-weighted reference-neighbor averaging, then writes
+a four-panel diagnostic plot and compact plotting ledgers under
+``results/step14_hlca_unknown_transfer/figures``.
+
+The script only renders/exports plot support from generated upstream outputs.
+It does not rerun Step12 consensus clustering, does not change Step14 transfer
+assignments, and does not read Step15 manuscript-support files.
+"""
+
 from __future__ import annotations
 
 import os

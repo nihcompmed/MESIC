@@ -1,0 +1,72 @@
+figure	slot_index	grid_row	grid_col	col_span	row_span	slot_type	component_1based	component	component_display	component_title	core_gene_count	n_supported_themes	more_retained_themes	theme_order	theme_source	source_tag	source_tag_color	source_label	theme_label_original	theme_label_display	theme_gene_count	unresolved_components	legend_group	legend_label
+Figure 3	1	1	1	1	1	component	2.0	C02	02	retinal binding	6.0	1.0	0.0	1.0	GO_MF	F	#7A55A2	GO molecular function	all-trans retinal binding	retinal binding	4.0			
+Figure 3	2	1	2	1	1	component	3.0	C03	03	innate defense	13.0	3.0	1.0	1.0	GO_BP	P	#2F78B7	GO biological process	regulation of innate immune response	innate immune control	8.0			
+Figure 3	2	1	2	1	1	component	3.0	C03	03	innate defense	13.0	3.0	1.0	2.0	GO_BP	P	#2F78B7	GO biological process	defense response to Gram-negative bacterium	Gram-negative defense	4.0			
+Figure 3	3	1	3	1	1	component	4.0	C04	04	serine protease	19.0	5.0	3.0	1.0	GO_MF	F	#7A55A2	GO molecular function	serine-type endopeptidase activity	serine protease	9.0			
+Figure 3	3	1	3	1	1	component	4.0	C04	04	serine protease	19.0	5.0	3.0	2.0	GO_MF	F	#7A55A2	GO molecular function	serine-type endopeptidase inhibitor activity	protease inhibitor	4.0			
+Figure 3	4	1	4	1	1	component	5.0	C05	05	GTPase activator	14.0	1.0	0.0	1.0	GO_MF	F	#7A55A2	GO molecular function	GTPase activator activity	GTPase activation	2.0			
+Figure 3	5	1	5	1	1	component	6.0	C06	06	solute/ion transport	26.0	4.0	2.0	1.0	GO_BP	P	#2F78B7	GO biological process	carboxylic acid transport	carboxylate transport	19.0			
+Figure 3	5	1	5	1	1	component	6.0	C06	06	solute/ion transport	26.0	4.0	2.0	2.0	GO_MF	F	#7A55A2	GO molecular function	metal ion transmembrane transporter activity	metal-ion transporter	13.0			
+Figure 3	6	2	1	1	1	component	7.0	C07	07	snRNA genes	49.0	2.0	0.0	1.0	RNAcentral	N	#9A5A35	RNAcentral RNA class	snRNA genes	snRNA genes	40.0			
+Figure 3	6	2	1	1	1	component	7.0	C07	07	snRNA genes	49.0	2.0	0.0	2.0	GO_MF	F	#7A55A2	GO molecular function	3'-5' exonuclease activity	3-5 exonuclease	2.0			
+Figure 3	7	2	2	1	1	component	8.0	C08	08	fatty acid metabolism	8.0	1.0	0.0	1.0	GO_BP	P	#2F78B7	GO biological process	fatty acid metabolic process	fatty acid metabolism	8.0			
+Figure 3	8	2	3	1	1	component	9.0	C09	09	hexosyltransferase	10.0	1.0	0.0	1.0	GO_MF	F	#7A55A2	GO molecular function	hexosyltransferase activity	hexosyltransferase	10.0			
+Figure 3	9	2	4	1	1	component	11.0	C11	11	calcium entry/cation channel	12.0	7.0	5.0	1.0	GO_BP	P	#2F78B7	GO biological process	store-operated calcium entry	store-operated Ca entry	6.0			
+Figure 3	9	2	4	1	1	component	11.0	C11	11	calcium entry/cation channel	12.0	7.0	5.0	2.0	GO_MF	F	#7A55A2	GO molecular function	monoatomic cation channel activity	cation channel activity	6.0			
+Figure 3	10	2	5	1	1	component	13.0	C13	13	lens/antigen	77.0	2.0	0.0	1.0	GO_MF	F	#7A55A2	GO molecular function	structural constituent of eye lens	eye lens structure	4.0			
+Figure 3	10	2	5	1	1	component	13.0	C13	13	lens/antigen	77.0	2.0	0.0	2.0	GO_MF	F	#7A55A2	GO molecular function	peptide antigen binding	peptide antigen binding	2.0			
+Figure 3	11	3	1	1	1	component	14.0	C14	14	centriolar satellite	81.0	1.0	0.0	1.0	GO_CC	C	#2D927B	GO cellular component	centriolar satellite	centriolar satellite	3.0			
+Figure 3	12	3	2	1	1	component	15.0	C15	15	postsynaptic receptor	18.0	2.0	0.0	1.0	GO_CC	C	#2D927B	GO cellular component	postsynaptic specialization	postsynaptic site	11.0			
+Figure 3	12	3	2	1	1	component	15.0	C15	15	postsynaptic receptor	18.0	2.0	0.0	2.0	GO_BP	P	#2F78B7	GO biological process	regulation of postsynaptic membrane neurotransmitter receptor levels	receptor control	2.0			
+Figure 3	13	3	3	1	1	component	18.0	C18	18	steroid metabolism	11.0	1.0	0.0	1.0	GO_BP	P	#2F78B7	GO biological process	steroid metabolic process	steroid metabolism	2.0			
+Figure 3	14	3	4	1	1	component	19.0	C19	19	DNA repair	13.0	4.0	2.0	1.0	GO_BP	P	#2F78B7	GO biological process	DNA recombination	DNA recombination	9.0			
+Figure 3	14	3	4	1	1	component	19.0	C19	19	DNA repair	13.0	4.0	2.0	2.0	GO_BP	P	#2F78B7	GO biological process	regulation of double-strand break repair via nonhomologous end joining	NHEJ repair control	8.0			
+Figure 3	15	3	5	1	1	component	20.0	C20	20	sperm flagellum	17.0	1.0	0.0	1.0	GO_CC	C	#2D927B	GO cellular component	sperm flagellum	sperm flagellum	17.0			
+Figure 3	16	4	1	1	1	component	21.0	C21	21	Ig/TCR	125.0	3.0	1.0	1.0	GO_CC	C	#2D927B	GO cellular component	immunoglobulin complex	immunoglobulin complex	21.0			
+Figure 3	16	4	1	1	1	component	21.0	C21	21	Ig/TCR	125.0	3.0	1.0	2.0	GO_MF	F	#7A55A2	GO molecular function	peptide antigen binding	peptide antigen binding	7.0			
+Figure 3	17	4	2	1	1	component	22.0	C22	22	kinase/phosphate	15.0	4.0	2.0	1.0	GO_MF	F	#7A55A2	GO molecular function	protein serine/threonine kinase activity	Ser/Thr kinase activity	6.0			
+Figure 3	17	4	2	1	1	component	22.0	C22	22	kinase/phosphate	15.0	4.0	2.0	2.0	GO_BP	P	#2F78B7	GO biological process	phosphate-containing compound metabolic process	phosphate metabolism	6.0			
+Figure 3	18	4	3	1	1	component	23.0	C23	23	feeding behavior	43.0	1.0	0.0	1.0	GO_BP	P	#2F78B7	GO biological process	regulation of feeding behavior	feeding behavior control	2.0			
+Figure 3	19	4	4	1	1	component	24.0	C24	24	ubiquitin ligase	14.0	1.0	0.0	1.0	GO_MF	F	#7A55A2	GO molecular function	ubiquitin protein ligase activity	ubiquitin ligase activity	2.0			
+Figure 3	20	4	5	1	1	component	25.0	C25	25	pre-miRNA	1821.0	1.0	0.0	1.0	RNAcentral	N	#9A5A35	RNAcentral RNA class	pre-miRNA genes	pre-miRNA genes	1821.0			
+Figure 3	21	5	1	1	1	component	26.0	C26	26	snoRNA	377.0	1.0	0.0	1.0	RNAcentral	N	#9A5A35	RNAcentral RNA class	snoRNA genes	snoRNA genes	356.0			
+Figure 3	22	5	2	1	1	component	27.0	C27	27	chemical sensing	664.0	1.0	0.0	1.0	GO_BP	P	#2F78B7	GO biological process	detection of chemical stimulus	chemical-stimulus detection	349.0			
+Figure 3	23	5	3	1	1	component	28.0	C28	28	inositol phosphatase	13.0	1.0	0.0	1.0	GO_MF	F	#7A55A2	GO molecular function	inositol phosphate phosphatase activity	inositol phosphatase	9.0			
+Figure 3	24	5	4	1	1	component	29.0	C29	29	mRNA stress	21.0	10.0	8.0	1.0	GO_BP	P	#2F78B7	GO biological process	nuclear-transcribed mRNA catabolic process	mRNA catabolism	3.0			
+Figure 3	24	5	4	1	1	component	29.0	C29	29	mRNA stress	21.0	10.0	8.0	2.0	GO_BP	P	#2F78B7	GO biological process	response to heat	heat response	2.0			
+Figure 3	25	5	5	1	1	component	30.0	C30	30	respiratory chain	24.0	1.0	0.0	1.0	Reactome	R	#C05F2F	Reactome pathway	Respiratory electron transport	respiratory electron transport	22.0			
+Figure 3	26	6	1	1	1	component	31.0	C31	31	chromatin control	40.0	10.0	8.0	1.0	Reactome	R	#C05F2F	Reactome pathway	Chromatin organization	chromatin organization	7.0			
+Figure 3	26	6	1	1	1	component	31.0	C31	31	chromatin control	40.0	10.0	8.0	2.0	Reactome	R	#C05F2F	Reactome pathway	Epigenetic regulation of gene expression	epigenetic gene regulation	5.0			
+Figure 3	27	6	2	1	1	component	34.0	C34	34	transport/translation	9.0	3.0	1.0	1.0	GO_BP	P	#2F78B7	GO biological process	intracellular protein transport	protein transport	5.0			
+Figure 3	27	6	2	1	1	component	34.0	C34	34	transport/translation	9.0	3.0	1.0	2.0	GO_MF	F	#7A55A2	GO molecular function	translation factor activity, RNA binding	RNA-binding trans-lation factor	2.0			
+Figure 3	28	6	3	1	1	component	35.0	C35	35	centriole dynamics	13.0	6.0	4.0	1.0	GO_BP	P	#2F78B7	GO biological process	microtubule polymerization or depolymerization	microtubule dynamics	6.0			
+Figure 3	28	6	3	1	1	component	35.0	C35	35	centriole dynamics	13.0	6.0	4.0	2.0	GO_CC	C	#2D927B	GO cellular component	centriolar satellite	centriolar satellite	4.0			
+Figure 3	29	6	4	1	1	component	36.0	C36	36	methyltransferase	9.0	1.0	0.0	1.0	GO_MF	F	#7A55A2	GO molecular function	methyltransferase activity	methyltransferase activity	8.0			
+Figure 3	30	6	5	1	1	component	37.0	C37	37	PI/pTyr binding	59.0	2.0	0.0	1.0	GO_MF	F	#7A55A2	GO molecular function	phosphatidylinositol binding	phosphatidylinositol binding	3.0			
+Figure 3	30	6	5	1	1	component	37.0	C37	37	PI/pTyr binding	59.0	2.0	0.0	2.0	GO_MF	F	#7A55A2	GO molecular function	phosphotyrosine residue binding	phosphotyrosine binding	2.0			
+Figure 3	31	7	1	1	1	component	38.0	C38	38	choline transporter	212.0	1.0	0.0	1.0	GO_MF	F	#7A55A2	GO molecular function	choline transmembrane transporter activity	choline transporter	3.0			
+Figure 3	32	7	2	1	1	component	40.0	C40	40	mitoribosome QC	55.0	2.0	0.0	1.0	Reactome	R	#C05F2F	Reactome pathway	Mitochondrial ribosome-associated quality control	mitoribosome quality control	51.0			
+Figure 3	32	7	2	1	1	component	40.0	C40	40	mitoribosome QC	55.0	2.0	0.0	2.0	GO_BP	P	#2F78B7	GO biological process	androgen biosynthetic process	androgen biosynthesis	2.0			
+Figure 3	33	7	3	1	1	component	41.0	C41	41	GTPase regulator	20.0	1.0	0.0	1.0	GO_MF	F	#7A55A2	GO molecular function	GTPase regulator activity	GTPase regulation	19.0			
+Figure 3	34	7	4	1	1	component	42.0	C42	42	chromatin/trafficking	23.0	5.0	3.0	1.0	GO_MF	F	#7A55A2	GO molecular function	structural constituent of chromatin	chromatin structure	10.0			
+Figure 3	34	7	4	1	1	component	42.0	C42	42	chromatin/trafficking	23.0	5.0	3.0	2.0	GO_BP	P	#2F78B7	GO biological process	endoplasmic reticulum to Golgi vesicle-mediated transport	ER-to-Golgi transport	6.0			
+Figure 3	35	7	5	1	1	component	43.0	C43	43	keratin/GTPase	139.0	2.0	0.0	1.0	GO_CC	C	#2D927B	GO cellular component	keratin filament	keratin filament	8.0			
+Figure 3	35	7	5	1	1	component	43.0	C43	43	keratin/GTPase	139.0	2.0	0.0	2.0	GO_MF	F	#7A55A2	GO molecular function	GTPase activator activity	GTPase activation	9.0			
+Figure 3	36	8	1	1	1	component	44.0	C44	44	RNA catabolism	25.0	1.0	0.0	1.0	GO_BP	P	#2F78B7	GO biological process	RNA catabolic process	RNA catabolism	2.0			
+Figure 3	37	8	2	1	1	component	45.0	C45	45	mitosis/nucleolus	51.0	3.0	1.0	1.0	GO_BP	P	#2F78B7	GO biological process	mitotic cell cycle process	mitotic cell cycle	26.0			
+Figure 3	37	8	2	1	1	component	45.0	C45	45	mitosis/nucleolus	51.0	3.0	1.0	2.0	GO_CC	C	#2D927B	GO cellular component	fibrillar center	fibrillar center	3.0			
+Figure 3	38	8	3	1	1	component	46.0	C46	46	RNAP II TFs	44.0	4.0	2.0	1.0	GO_MF	F	#7A55A2	GO molecular function	DNA-binding transcription repressor activity, RNA polymerase II-specific	RNAP II repressor	20.0			
+Figure 3	38	8	3	1	1	component	46.0	C46	46	RNAP II TFs	44.0	4.0	2.0	2.0	GO_MF	F	#7A55A2	GO molecular function	DNA-binding transcription activator activity, RNA polymerase II-specific	RNAP II activator	11.0			
+Figure 3	39	8	4	1	1	component	47.0	C47	47	segmentation TFs	7.0	3.0	1.0	1.0	GO_BP	P	#2F78B7	GO biological process	segmentation	segmentation	3.0			
+Figure 3	39	8	4	1	1	component	47.0	C47	47	segmentation TFs	7.0	3.0	1.0	2.0	GO_MF	F	#7A55A2	GO molecular function	DNA-binding transcription repressor activity, RNA polymerase II-specific	RNAP II repressor	2.0			
+Figure 3	40	8	5	1	1	component	48.0	C48	48	O-glycan/tRNA	16.0	11.0	9.0	1.0	GO_BP	P	#2F78B7	GO biological process	protein O-linked glycosylation via xylose	O-linked glycosylation	4.0			
+Figure 3	40	8	5	1	1	component	48.0	C48	48	O-glycan/tRNA	16.0	11.0	9.0	2.0	GO_MF	F	#7A55A2	GO molecular function	catalytic activity, acting on a tRNA	tRNA catalytic activity	3.0			
+Figure 3	41	9	1	1	1	component	49.0	C49	49	CRL complex	18.0	1.0	0.0	1.0	GO_CC	C	#2D927B	GO cellular component	cullin-RING ubiquitin ligase complex	CRL ubiquitin-ligase complex	18.0			
+Figure 3	42	9	2	1	1	component	50.0	C50	50	epidermis/cilium	12.0	2.0	0.0	1.0	GO_MF	F	#7A55A2	GO molecular function	structural constituent of skin epidermis	skin epidermis structure	4.0			
+Figure 3	42	9	2	1	1	component	50.0	C50	50	epidermis/cilium	12.0	2.0	0.0	2.0	Reactome	R	#C05F2F	Reactome pathway	Anchoring of the basal body to the plasma membrane	basal-body anchoring	2.0			
+Figure 3	43	9	3	1	1	unresolved_summary				Unresolved components												01, 10, 12, 16, 17, 32, 33, 39		No supported GO, Reactome, or RNAcentral theme
+Figure 3	44	9	4	2	1	legend				Legend				1.0	GO_BP	P	#2F78B7	GO biological process					GO	GO biological process
+Figure 3	44	9	4	2	1	legend				Legend				2.0	GO_MF	F	#7A55A2	GO molecular function					GO	GO molecular function
+Figure 3	44	9	4	2	1	legend				Legend				3.0	GO_CC	C	#2D927B	GO cellular component					GO	GO cellular component
+Figure 3	44	9	4	2	1	legend				Legend				4.0	Reactome	R	#C05F2F	Reactome pathway					Other	Reactome pathway
+Figure 3	44	9	4	2	1	legend				Legend				5.0	RNAcentral	N	#9A5A35	RNAcentral RNA class					Other	RNAcentral RNA class

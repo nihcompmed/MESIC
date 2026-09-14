@@ -1,4 +1,23 @@
 #!/usr/bin/env python
+"""Audit Step08 component labels against recurring NCBI summary-text phrases.
+
+Inputs:
+  * the Step01 21,788-gene cleaned NCBI summary table
+  * the Step06 long component-core gene table
+  * Step08 component card-display and theme-summary tables
+
+Outputs are written to `results/step08_annotation_enrichment/` by default:
+  * `component_summary_text_phrase_enrichment.tsv`
+  * `component_summary_text_phrase_audit.tsv`
+  * `resolved_component_summary_text_phrase_classification.tsv`
+
+This script is a sanity audit, not a second annotation method. It checks whether
+the labels assigned from external gene-set enrichment are echoed by recurring
+words/phrases in the source NCBI summaries, and it records a conservative manual
+classification for resolved components whose strongest text signal is biological
+content, boilerplate/name-template text, or a mixed case.
+"""
+
 from __future__ import annotations
 
 import math
@@ -15,7 +34,7 @@ INPUT_TSV = Path(
     os.environ.get(
         "INPUT_TSV",
         ROOT
-        / "results/step01_ncbi_summary_texts/n21788_geneSPAR-2026-current-summary-only_no-alias-rescue_citations-kept_external-download-cleaned.tsv",
+        / "results/step01_ncbi_summary_pubmedbert_input/n21788_geneSPAR-2026-current-summary-only_no-alias-rescue_citations-kept_external-download-cleaned.tsv",
     )
 )
 CORE_LONG_TSV = ROOT / "results/step06_component_core_genes/selected_component_core_genes_long.tsv"

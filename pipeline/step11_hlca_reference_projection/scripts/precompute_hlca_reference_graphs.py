@@ -1,5 +1,32 @@
 #!/usr/bin/env python3
-"""Precompute KNN and Leiden graph caches for the Step11 HLCA reference matrix."""
+"""Precompute KNN and Leiden graph caches for the Step11 HLCA reference matrix.
+
+Input:
+    The Step09-generated Banovich/Kropski HLCA reference NPZ, normally
+    ``results/step09_expression_projection/hlca_banovich_kropski/
+    banovich_newP_corefiltered_for_leiden_precompute.npz``. The default matrix
+    key is ``X_leiden``. By default the script requires Step09 metadata showing
+    that the zero-core-overlap component C25 was dropped before graph
+    construction.
+
+Outputs:
+    The script generates local/HPC graph caches under
+    ``results/step11_hlca_reference_projection/precompute/``:
+
+    * ``knn_neighbors_maxnn{K}_{metric}_{tag}.npz`` with neighbor indices and
+      distances;
+    * ``leiden_affinity_nn{k}_{metric}_{tag}.npz`` as a SciPy CSR sparse
+      affinity matrix;
+    * ``leiden_igraph_edges_nn{k}_{metric}_{tag}.npz`` with upper-triangle edge
+      pairs, edge weights, cell IDs, row indices, and graph metadata;
+    * ``summary/leiden_precompute_summary_{tag}.tsv`` and
+      ``summary/run_summary_{tag}.json``.
+
+Role:
+    This script generates reproducible graph-precompute artifacts. It validates
+    the Step09 reference input and also schema-checks reused cache files before
+    accepting them.
+"""
 
 from __future__ import annotations
 
@@ -49,6 +76,14 @@ def relative_or_string(path: Path) -> str:
         return str(path.resolve().relative_to(ROOT))
     except ValueError:
         return str(path)
+
+
+def scalar_int_from_npz(zf: np.lib.npyio.NpzFile, key: str) -> int:
+    return int(np.asarray(zf[key]).reshape(-1)[0])
+
+
+def scalar_str_from_npz(zf: np.lib.npyio.NpzFile, key: str) -> str:
+    return str(np.asarray(zf[key]).reshape(-1)[0])
 
 
 def load_reference_matrix(args: argparse.Namespace) -> tuple[np.ndarray, np.ndarray, np.ndarray, int, dict]:
@@ -103,6 +138,69 @@ def load_reference_matrix(args: argparse.Namespace) -> tuple[np.ndarray, np.ndar
     return x, cell_ids_full[row_index], row_index, n_full, meta
 
 
+def validate_neighbor_cache(
+    path: Path,
+    max_nn: int,
+    metric: str,
+    cell_ids: np.ndarray,
+    row_index: np.ndarray,
+    n_full: int,
+    n_features: int,
+) -> tuple[np.ndarray, np.ndarray]:
+    require_file(path, "neighbor cache")
+    with np.load(path, allow_pickle=True) as zf:
+        required = {
+            "indices",
+            "distances",
+            "cell_ids",
+            "row_index_in_full_z",
+            "n_full_cells",
+            "n_cells",
+            "n_features",
+            "max_n_neighbors",
+            "metric",
+        }
+        missing = sorted(required.difference(zf.files))
+        if missing:
+            raise SystemExit(f"Neighbor cache {path} missing required arrays: {missing}")
+        indices = np.asarray(zf["indices"], dtype=np.int32)
+        distances = np.asarray(zf["distances"], dtype=np.float32)
+        if indices.shape != (len(cell_ids), max_nn):
+            raise SystemExit(f"Neighbor cache indices shape {indices.shape} != {(len(cell_ids), max_nn)}")
+        if distances.shape != indices.shape:
+            raise SystemExit(f"Neighbor cache distances shape {distances.shape} != indices shape {indices.shape}")
+        if np.any(indices < 0) or np.any(indices >= len(cell_ids)):
+            raise SystemExit(f"Neighbor cache {path} contains out-of-range indices")
+        if not np.isfinite(distances).all() or np.any(distances < 0):
+            raise SystemExit(f"Neighbor cache {path} contains invalid distances")
+        if not np.array_equal(np.asarray(zf["cell_ids"]).astype(str), cell_ids.astype(str)):
+            raise SystemExit(f"Neighbor cache {path} cell_ids do not match the current input/sample")
+        if not np.array_equal(np.asarray(zf["row_index_in_full_z"], dtype=np.int64), row_index):
+            raise SystemExit(f"Neighbor cache {path} row_index_in_full_z does not match the current input/sample")
+        require_cache_equal(scalar_int_from_npz(zf, "n_full_cells"), n_full, f"{path} n_full_cells")
+        require_cache_equal(scalar_int_from_npz(zf, "n_cells"), len(cell_ids), f"{path} n_cells")
+        require_cache_equal(scalar_int_from_npz(zf, "n_features"), n_features, f"{path} n_features")
+        require_cache_equal(scalar_int_from_npz(zf, "max_n_neighbors"), max_nn, f"{path} max_n_neighbors")
+        require_cache_equal(scalar_str_from_npz(zf, "metric"), metric, f"{path} metric")
+    return indices, distances
+
+
+def require_cache_equal(observed: object, expected: object, label: str) -> None:
+    if observed != expected:
+        raise SystemExit(f"{label}: observed {observed!r}, expected {expected!r}")
+
+
+def threading_report(args: argparse.Namespace) -> dict:
+    return {
+        "n_jobs": int(args.n_jobs),
+        "STEP11_THREADS": os.environ.get("STEP11_THREADS", ""),
+        "LOKY_MAX_CPU_COUNT": os.environ.get("LOKY_MAX_CPU_COUNT", ""),
+        "OMP_NUM_THREADS": os.environ.get("OMP_NUM_THREADS", ""),
+        "MKL_NUM_THREADS": os.environ.get("MKL_NUM_THREADS", ""),
+        "OPENBLAS_NUM_THREADS": os.environ.get("OPENBLAS_NUM_THREADS", ""),
+    }
+
+
 def compute_neighbors(x: np.ndarray, max_nn: int, metric: str, n_jobs: int) -> tuple[np.ndarray, np.ndarray]:
     n = x.shape[0]
     if n <= max_nn:
@@ -123,6 +221,82 @@ def compute_neighbors(x: np.ndarray, max_nn: int, metric: str, n_jobs: int) -> t
         distances[i] = row_dist.astype(np.float32)
     print(f"[neighbors] n={n:,} max_nn={max_nn} seconds={time.perf_counter() - started:.2f}", flush=True)
     return indices, distances
+
+
+def load_metadata_json(zf: np.lib.npyio.NpzFile, key: str) -> dict:
+    raw = scalar_str_from_npz(zf, key)
+    try:
+        return json.loads(raw)
+    except json.JSONDecodeError as exc:
+        raise SystemExit(f"Could not parse {key} as JSON") from exc
+
+
+def validate_graph_cache(
+    affinity_path: Path,
+    graph_path: Path,
+    nn: int,
+    metric: str,
+    weight_mode: str,
+    tag: str,
+    cell_ids: np.ndarray,
+    row_index: np.ndarray,
+    n_features: int,
+    input_meta: dict,
+) -> dict:
+    require_file(affinity_path, "Leiden affinity cache")
+    require_file(graph_path, "Leiden igraph edge cache")
+    graph = sparse.load_npz(affinity_path)
+    n = len(cell_ids)
+    if graph.shape != (n, n):
+        raise SystemExit(f"Affinity cache {affinity_path} shape {graph.shape} != {(n, n)}")
+    if graph.dtype != np.float32:
+        raise SystemExit(f"Affinity cache {affinity_path} dtype {graph.dtype} != float32")
+    if graph.nnz == 0:
+        raise SystemExit(f"Affinity cache {affinity_path} is empty")
+
+    with np.load(graph_path, allow_pickle=True) as zf:
+        required = {"edges", "weights", "cell_ids", "row_index_in_full_z", "n_vertices", "metadata_json"}
+        missing = sorted(required.difference(zf.files))
+        if missing:
+            raise SystemExit(f"Edge cache {graph_path} missing required arrays: {missing}")
+        edges = np.asarray(zf["edges"])
+        weights = np.asarray(zf["weights"], dtype=np.float32)
+        if edges.ndim != 2 or edges.shape[1] != 2:
+            raise SystemExit(f"Edge cache {graph_path} edges must have shape n_edges x 2, got {edges.shape}")
+        if weights.shape != (edges.shape[0],):
+            raise SystemExit(f"Edge cache {graph_path} weights length does not match edges")
+        if edges.size and (np.any(edges < 0) or np.any(edges >= n)):
+            raise SystemExit(f"Edge cache {graph_path} contains out-of-range vertices")
+        if not np.isfinite(weights).all() or np.any(weights <= 0):
+            raise SystemExit(f"Edge cache {graph_path} contains invalid weights")
+        if not np.array_equal(np.asarray(zf["cell_ids"]).astype(str), cell_ids.astype(str)):
+            raise SystemExit(f"Edge cache {graph_path} cell_ids do not match the current input/sample")
+        if not np.array_equal(np.asarray(zf["row_index_in_full_z"], dtype=np.int64), row_index):
+            raise SystemExit(f"Edge cache {graph_path} row_index_in_full_z does not match the current input/sample")
+        require_cache_equal(scalar_int_from_npz(zf, "n_vertices"), n, f"{graph_path} n_vertices")
+        metadata = load_metadata_json(zf, "metadata_json")
+
+    require_cache_equal(metadata.get("n_neighbors"), nn, f"{graph_path} metadata n_neighbors")
+    require_cache_equal(metadata.get("n_vertices"), n, f"{graph_path} metadata n_vertices")
+    require_cache_equal(metadata.get("metric"), metric, f"{graph_path} metadata metric")
+    require_cache_equal(metadata.get("weight_mode"), weight_mode, f"{graph_path} metadata weight_mode")
+    require_cache_equal(metadata.get("sample_tag"), tag, f"{graph_path} metadata sample_tag")
+    require_cache_equal(metadata.get("n_features"), n_features, f"{graph_path} metadata n_features")
+    for key, expected in input_meta.items():
+        require_cache_equal(metadata.get(key), expected, f"{graph_path} metadata {key}")
+    expected_edges = int(graph.nnz // 2)
+    require_cache_equal(edges.shape[0], expected_edges, f"{graph_path} edge count")
+    require_cache_equal(metadata.get("n_edges_undirected"), expected_edges, f"{graph_path} metadata edge count")
+    return {
+        "n_neighbors": nn,
+        "n_vertices": n,
+        "n_edges_undirected": expected_edges,
+        "median_neighbor_distance": metadata.get("median_neighbor_distance", ""),
+        "seconds": metadata.get("seconds", ""),
+        "affinity_npz": relative_or_string(affinity_path),
+        "igraph_edges_npz": relative_or_string(graph_path),
+        "reused": True,
+    }
 
 
 def graph_from_neighbors(
@@ -245,6 +419,7 @@ def main() -> None:
     max_nn = max(nns)
     tag = sample_tag(args.sample_n)
     x, cell_ids, row_index, n_full, input_meta = load_reference_matrix(args)
+    threading = threading_report(args)
 
     neighbor_path = args.outdir / f"knn_neighbors_maxnn{max_nn}_{args.metric}_{tag}.npz"
     if args.force or not neighbor_path.exists():
@@ -261,11 +436,18 @@ def main() -> None:
             n_features=np.int64(x.shape[1]),
             max_n_neighbors=np.int64(max_nn),
             metric=args.metric,
+            threading_json=json.dumps(threading),
         )
     else:
-        with np.load(neighbor_path, allow_pickle=True) as zf:
-            indices = np.asarray(zf["indices"], dtype=np.int32)
-            distances = np.asarray(zf["distances"], dtype=np.float32)
+        indices, distances = validate_neighbor_cache(
+            path=neighbor_path,
+            max_nn=max_nn,
+            metric=args.metric,
+            cell_ids=cell_ids,
+            row_index=row_index,
+            n_full=n_full,
+            n_features=x.shape[1],
+        )
         print(f"[reuse] {neighbor_path}", flush=True)
 
     graph_rows = []
@@ -273,15 +455,20 @@ def main() -> None:
         affinity_path = args.outdir / f"leiden_affinity_nn{nn}_{args.metric}_{tag}.npz"
         graph_path = args.outdir / f"leiden_igraph_edges_nn{nn}_{args.metric}_{tag}.npz"
         if not args.force and affinity_path.exists() and graph_path.exists():
-            print(f"[reuse] nn={nn}: {affinity_path} / {graph_path}", flush=True)
-            graph_rows.append(
-                {
-                    "n_neighbors": nn,
-                    "affinity_npz": relative_or_string(affinity_path),
-                    "igraph_edges_npz": relative_or_string(graph_path),
-                    "reused": True,
-                }
+            cached_row = validate_graph_cache(
+                affinity_path=affinity_path,
+                graph_path=graph_path,
+                nn=nn,
+                metric=args.metric,
+                weight_mode=args.weight_mode,
+                tag=tag,
+                cell_ids=cell_ids,
+                row_index=row_index,
+                n_features=x.shape[1],
+                input_meta=input_meta,
             )
+            print(f"[reuse] nn={nn}: {affinity_path} / {graph_path}", flush=True)
+            graph_rows.append(cached_row)
             continue
         graph, meta = graph_from_neighbors(indices, distances, nn, args.weight_mode, args.metric)
         meta.update(
@@ -292,6 +479,7 @@ def main() -> None:
                 "z_npz": relative_or_string(args.z_npz),
                 "input_matrix_key": args.matrix_key,
                 "n_features": int(x.shape[1]),
+                "threading": threading,
                 **input_meta,
             }
         )
@@ -323,6 +511,7 @@ def main() -> None:
         "metric": args.metric,
         "weight_mode": args.weight_mode,
         "neighbor_cache": relative_or_string(neighbor_path),
+        "threading": threading,
         "outputs": graph_rows,
         "input": {
             "z_npz": relative_or_string(args.z_npz),

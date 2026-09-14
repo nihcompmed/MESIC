@@ -11,6 +11,7 @@ dependencies:
   - scikit-learn
   - matplotlib
   - seaborn
+  - pillow
   - jax
   - jaxlib
   - optax
@@ -30,3 +31,4 @@ dependencies:
       - mygene
       - requests
       - beautifulsoup4
+      - html2text

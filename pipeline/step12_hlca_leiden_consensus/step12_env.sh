@@ -129,7 +129,7 @@ export LEIDEN_FINAL_N_NEIGHBORS="${LEIDEN_FINAL_N_NEIGHBORS:-40}"
 export LEIDEN_FINAL_RESOLUTION="${LEIDEN_FINAL_RESOLUTION:-0.275}"
 export LEIDEN_FINAL_K="${LEIDEN_FINAL_K:-6}"
 export UNCERTAIN_THRESHOLDS="${UNCERTAIN_THRESHOLDS:-0.90,0.95}"
-export METADATA_NPZ="${METADATA_NPZ:-${REPO_ROOT}/external_artifacts/hlca_banovich_kropski/banovich_hlca_log_normalized_X_matched_genes_with_annlevels_csr.npz}"
+export METADATA_NPZ="${METADATA_NPZ:-}"
 export Z49_METADATA_TSV="${Z49_METADATA_TSV:-}"
 
 export SWARM_GB="${SWARM_GB:-8}"

@@ -1,5 +1,29 @@
 #!/usr/bin/env python3
-"""Cache Banovich reference rows from HLCA core obsm/X_scanvi_emb."""
+"""Cache Banovich/Kropski reference scANVI rows for Step14.
+
+This script generates the reference-side cache for the Step14 scANVI
+expression-space comparator. It reads row indices, cell IDs, and HLCA
+``ann_level_2`` labels from the Step09-prepared Banovich/Kropski CSR NPZ, then
+extracts those rows from ``obsm/X_scanvi_emb`` in the versioned HLCA core H5AD.
+
+Default inputs:
+
+- ``external_artifacts/hlca_core/hlca_lung_v1_0_core_584944cells.h5ad``
+- ``external_artifacts/hlca_banovich_kropski/
+  banovich_hlca_log_normalized_X_matched_genes_with_annlevels_csr.npz``
+
+Default outputs:
+
+- ``results/step14_hlca_unknown_transfer/reference_scanvi/
+  banovich_reference_obsm_cache.npz``
+- ``results/step14_hlca_unknown_transfer/reference_scanvi/
+  banovich_reference_labels.tsv``
+- compact label-count and summary files in the same directory.
+
+The generated reference cache is a local Step14 intermediate and is
+intentionally not tracked by Git. Existing caches are schema-checked and reused
+unless ``--force 1`` or ``FORCE_REBUILD_REFERENCE_CACHE=1`` is set.
+"""
 
 from __future__ import annotations
 
@@ -72,6 +96,62 @@ def resolve_path(path_text: str) -> Path:
     raise FileNotFoundError(path_text)
 
 
+def expected_reference_summary(args: argparse.Namespace) -> dict[str, object]:
+    expected: dict[str, object] = {
+        "h5ad": display_path(Path(args.h5ad)),
+        "embedding_key": args.embedding_key,
+        "label_col": args.label_col,
+    }
+    if args.reference_csr_npz:
+        reference_csr = Path(args.reference_csr_npz)
+        expected["row_indices_source"] = f"{display_path(reference_csr)}:row_index"
+        expected["metadata_source"] = display_path(reference_csr)
+    elif args.row_indices_npy and args.metadata_tsv:
+        expected["row_indices_source"] = display_path(Path(args.row_indices_npy))
+        expected["metadata_source"] = display_path(Path(args.metadata_tsv))
+    return expected
+
+
+def validate_existing_cache(
+    *,
+    summary_path: Path,
+    reference_npz: Path,
+    labels_tsv: Path,
+    args: argparse.Namespace,
+) -> dict[str, object]:
+    summary = json.loads(summary_path.read_text())
+    expected = expected_reference_summary(args)
+    mismatches = {
+        key: {"expected": value, "observed": summary.get(key)}
+        for key, value in expected.items()
+        if summary.get(key) != value
+    }
+    if mismatches:
+        raise RuntimeError(
+            "Existing Step14 reference scANVI cache does not match requested inputs/settings. "
+            f"Use --force 1 or FORCE_REBUILD_REFERENCE_CACHE=1 to rebuild. Mismatches: {mismatches}"
+        )
+    labels = pd.read_csv(labels_tsv, sep="\t", usecols=["cell_id", args.label_col])
+    with np.load(reference_npz, allow_pickle=False) as zf:
+        required = {args.embedding_key, "cell_ids", "row_indices_in_hlca_core", "labels"}
+        missing = required.difference(zf.files)
+        if missing:
+            raise RuntimeError(f"Existing Step14 reference scANVI cache NPZ is missing keys: {sorted(missing)}")
+        shape = tuple(np.asarray(zf[args.embedding_key]).shape)
+        n_cell_ids = int(np.asarray(zf["cell_ids"]).shape[0])
+    if shape[0] != len(labels) or n_cell_ids != len(labels):
+        raise RuntimeError(
+            "Existing Step14 reference scANVI cache row counts disagree: "
+            f"labels={len(labels):,}, embedding_rows={shape[0]:,}, cell_ids={n_cell_ids:,}"
+        )
+    if "n_reference_cells" in summary and int(summary["n_reference_cells"]) != len(labels):
+        raise RuntimeError(
+            f"Existing Step14 reference summary has n_reference_cells={summary['n_reference_cells']}, "
+            f"but labels have {len(labels):,} rows."
+        )
+    return summary
+
+
 def extract_obsm_rows(ds: h5py.Dataset, row_indices: np.ndarray, block_size: int, key: str) -> np.ndarray:
     n_full, n_dim = int(ds.shape[0]), int(ds.shape[1])
     order = np.argsort(row_indices, kind="mergesort")
@@ -111,8 +191,14 @@ def main() -> None:
     metadata_out = outdir / "banovich_reference_metadata.tsv"
     summary_path = outdir / "banovich_reference_obsm_cache_summary.json"
     if out_npz.exists() and labels_tsv.exists() and summary_path.exists() and not args.force:
-        print(f"[skip] reference cache already exists: {out_npz}", flush=True)
-        print(summary_path.read_text(), flush=True)
+        summary = validate_existing_cache(
+            summary_path=summary_path,
+            reference_npz=out_npz,
+            labels_tsv=labels_tsv,
+            args=args,
+        )
+        print(f"[skip] reference cache already exists and matches requested settings: {out_npz}", flush=True)
+        print(json.dumps(summary, indent=2), flush=True)
         return
 
     if args.reference_csr_npz:

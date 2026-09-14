@@ -1,5 +1,19 @@
 #!/usr/bin/env python3
-"""Panel-A style Leiden seed-outcome summaries for all n_neighbors values."""
+"""Summarize Step12a Leiden seed outcomes across graph sizes.
+
+Inputs:
+    ``LEIDEN_CATALOG_TSV`` from Step12b, with one row per completed Leiden
+    partition metadata JSON.
+
+Outputs:
+    Tracked compact tables under ``SEED_OUTCOME_TABLE_DIR`` plus optional
+    diagnostic figures under ``SEED_OUTCOME_FIGURE_DIR``. The run summary JSON
+    records the catalog dimensions and generated paths.
+
+Role:
+    This is a generating/collection script. It does not rerun Leiden; it
+    reduces the Step12a sweep catalog into seed-stability summaries.
+"""
 
 from __future__ import annotations
 
